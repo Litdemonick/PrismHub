@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { esLiviano, esTactil } from '../../lib/aparato';
 
 /** Logos de PrismHub flotando en el agua del fondo, en toda la página.
  *
@@ -19,6 +20,9 @@ const LOGOS = [
   { x: 62, y: 40, tam: 34, dur: 6, retraso: -5, alfa: 0.45 },
 ];
 
+/** En modo liviano flotan tres, los más grandes, con una sola onda cada uno. */
+const VISIBLES = esLiviano ? LOGOS.filter((l) => l.tam >= 52) : LOGOS;
+
 const ALCANCE = 220; // px: desde qué distancia el mouse los empuja
 const EMPUJE = 70; // px: cuánto se corren como máximo
 
@@ -27,7 +31,8 @@ export default function LogosEnElAgua() {
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Sin mouse (pantalla táctil) no hay nada de qué apartarse.
+    if (esTactil || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let pendiente = 0;
     let ultimo: PointerEvent | null = null;
 
@@ -35,7 +40,7 @@ export default function LogosEnElAgua() {
       pendiente = 0;
       const e = ultimo;
       if (!e) return;
-      LOGOS.forEach((l, i) => {
+      VISIBLES.forEach((l, i) => {
         const el = refs.current[i];
         if (!el) return;
         const cx = (l.x / 100) * window.innerWidth;
@@ -65,7 +70,7 @@ export default function LogosEnElAgua() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {LOGOS.map((l, i) => (
+      {VISIBLES.map((l, i) => (
         <div
           key={`${l.x}-${l.y}`}
           ref={(el) => {
@@ -81,10 +86,12 @@ export default function LogosEnElAgua() {
           }}
         >
           <span className="onda-de-boya" style={{ animationDuration: `${l.dur * 0.6}s`, animationDelay: `${l.retraso}s` }} />
-          <span
-            className="onda-de-boya"
-            style={{ animationDuration: `${l.dur * 0.6}s`, animationDelay: `${l.retraso + l.dur * 0.3}s` }}
-          />
+          {!esLiviano && (
+            <span
+              className="onda-de-boya"
+              style={{ animationDuration: `${l.dur * 0.6}s`, animationDelay: `${l.retraso + l.dur * 0.3}s` }}
+            />
+          )}
           <img
             src={`${base}brand/mark.png`}
             alt=""

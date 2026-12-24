@@ -1,6 +1,8 @@
 import { useMemo, useState, type ComponentType } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Search, MessageSquarePlus, RefreshCw, Trash2 } from 'lucide-react';
+import PaginaConIndice from '../components/PaginaConIndice';
+import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { WindowsIcon, LinuxIcon, AndroidIcon } from '../components/PlatformIcons';
 import { useLang } from '../lib/i18n';
@@ -378,44 +380,44 @@ export default function Faq() {
       : `Question, suggestion, bug or improvement related to:\n\n> ${cleanQuery}\n\n(I couldn't find this in the site FAQ.)`,
   }).toString()}`;
 
+  // El buscador va arriba de las preguntas, y en una PC ancha en la
+  // columna del índice (PaginaConIndice): el mismo estado en los dos.
+  const buscador = (
+    <div className="surface flex items-center gap-3 rounded-2xl px-4 py-3">
+      <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={c.searchPlaceholder}
+        aria-label={c.searchPlaceholder}
+        maxLength={200}
+        className="w-full bg-transparent text-sm placeholder:opacity-60"
+      />
+    </div>
+  );
+
   return (
     <Layout>
       <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-2xl lg:max-w-3xl">
+        <div className="mx-auto max-w-6xl">
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-6 text-center font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-4xl"
+            className="text-spectrum-anim mb-6 text-center font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-4xl"
           >
             {c.title}
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="surface mb-8 flex items-center gap-3 rounded-2xl px-4 py-3"
-          >
-            <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--text-faint)' }} />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={c.searchPlaceholder}
-              maxLength={200}
-              className="w-full bg-transparent text-sm placeholder:opacity-60"
-            />
-          </motion.div>
-
-          <div className="flex flex-col gap-3">
+          <PaginaConIndice extra={buscador}>
+          <div className="mb-8 xl:hidden">{buscador}</div>
+          <div data-indice={c.title} className="flex scroll-mt-28 flex-col gap-3">
             {filtered.map((faq, i) => (
               <motion.div
                 key={faq.q}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.3) }}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: Math.min(i * 0.05, 0.3) }}
               >
                 <FaqItem question={faq.q} answer={faq.a} />
               </motion.div>
@@ -447,11 +449,9 @@ export default function Faq() {
           )}
 
           <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5 }}
-            className="mb-4 mt-14 text-center font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-3xl"
+            {...fadeUp}
+            data-indice={c.tutorialsTitle}
+            className="text-spectrum-anim mb-4 mt-14 scroll-mt-28 text-center font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-3xl"
           >
             {c.tutorialsTitle}
           </motion.h2>
@@ -459,15 +459,14 @@ export default function Faq() {
             {c.tutorials.map((tut, i) => (
               <motion.div
                 key={tut.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.3) }}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: Math.min(i * 0.05, 0.3) }}
               >
                 <TutorialItem Icon={tut.Icon} title={tut.title} steps={tut.steps} />
               </motion.div>
             ))}
           </div>
+          </PaginaConIndice>
         </div>
       </section>
     </Layout>

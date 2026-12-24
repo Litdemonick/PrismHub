@@ -93,7 +93,7 @@ export default function Windows() {
               <span style={{ color: 'var(--accent)' }}>
                 <WindowsIcon className="h-6 w-6" />
               </span>
-              <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">{c.title}</h1>
+              <h1 className="text-spectrum-anim font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">{c.title}</h1>
             </div>
 
             {/* ── Primero el aviso, después cómo instalar ──────────────────

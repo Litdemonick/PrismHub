@@ -17,6 +17,9 @@ import { fadeUp } from '../../lib/animaciones';
 
 /** Lo que trae la app, en nueve tarjetas parejas (tres filas de tres, sin
  * huecos). Cada una describe algo que ya está en la app — nada de planes. */
+/** Los íconos van turnando los tres colores del logo. */
+const COLORES = ['var(--accent)', 'var(--accent-2)', 'var(--accent-3)'];
+
 const FUNCIONES: { n: number; Icono: LucideIcon }[] = [
   { n: 1, Icono: Puzzle },
   { n: 2, Icono: Cpu },
@@ -32,7 +35,7 @@ const FUNCIONES: { n: number; Icono: LucideIcon }[] = [
 export default function Funciones() {
   const { t } = useLang();
   return (
-    <section className="px-5 py-16 md:px-10 md:py-24" style={{ background: 'color-mix(in srgb, var(--bg-soft) 70%, transparent)' }}>
+    <section className="px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div {...fadeUp}>
           <TituloDeSeccion etiqueta={t('features.eyebrow')} titulo={t('features.title')} />
@@ -46,10 +49,10 @@ export default function Funciones() {
               className="surface tarjeta-viva group rounded-3xl p-6"
             >
               <span
-                className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                className="icono-vivo mb-5 flex h-11 w-11 items-center justify-center rounded-2xl"
                 style={{
-                  background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent-2) 18%, transparent))',
-                  color: 'var(--accent)',
+                  background: `linear-gradient(135deg, color-mix(in srgb, ${COLORES[i % 3]} 24%, transparent), color-mix(in srgb, var(--accent-2) 14%, transparent))`,
+                  color: COLORES[i % 3],
                 }}
               >
                 <Icono className="h-5 w-5" />

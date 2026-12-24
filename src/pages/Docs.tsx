@@ -1,4 +1,6 @@
 import { motion } from 'motion/react';
+import PaginaConIndice from '../components/PaginaConIndice';
+import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import ConsoleCommand from '../components/ConsoleCommand';
 import { useLang } from '../lib/i18n';
@@ -78,13 +80,7 @@ const copy = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4 }}
-      className="surface rounded-2xl px-6 py-5"
-    >
+    <motion.div {...fadeUp} data-indice={title} className="surface scroll-mt-28 rounded-2xl px-6 py-5">
       <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold md:text-lg">{title}</h2>
       <div className="text-xs leading-relaxed md:text-sm" style={{ color: 'var(--text-muted)' }}>
         {children}
@@ -100,9 +96,9 @@ export default function Docs() {
   return (
     <Layout>
       <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-10 text-center">
-            <h1 className="mb-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-5xl">{copy[lang].title}</h1>
+        <div className="mx-auto max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mx-auto mb-10 max-w-3xl text-center">
+            <h1 className="text-spectrum-anim mb-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-5xl">{copy[lang].title}</h1>
             <p className="text-sm" style={{ color: 'var(--text-faint)' }}>
               {copy[lang].subtitle} ·{' '}
               <a href="https://github.com/Litdemonick/PrismHub" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
@@ -111,6 +107,7 @@ export default function Docs() {
             </p>
           </motion.div>
 
+          <PaginaConIndice>
           <div className="flex flex-col gap-4">
             <Section title={s.s1}>
               <div className="space-y-3">
@@ -179,6 +176,7 @@ export default function Docs() {
             </Section>
 
           </div>
+          </PaginaConIndice>
         </div>
       </section>
     </Layout>

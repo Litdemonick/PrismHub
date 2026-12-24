@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Code2, Puzzle, GitPullRequest, Bug } from 'lucide-react';
+import PaginaConIndice from '../components/PaginaConIndice';
+import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { useLang } from '../lib/i18n';
 
@@ -111,9 +113,9 @@ export default function Developers() {
   return (
     <Layout>
       <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-10 text-center">
-            <h1 className="mb-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-5xl">
+        <div className="mx-auto max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mx-auto mb-10 max-w-3xl text-center">
+            <h1 className="text-spectrum-anim mb-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-5xl">
               {c.title} <span className="text-spectrum">{c.titleAccent}</span>
             </h1>
             <p className="text-sm" style={{ color: 'var(--text-faint)' }}>{c.subtitle}</p>
@@ -131,12 +133,13 @@ export default function Developers() {
             </p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="surface mb-4 rounded-2xl px-6 py-5">
+          <PaginaConIndice>
+          <motion.div {...fadeUp} data-indice={c.templateTitle} className="surface scroll-mt-28 mb-4 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.templateTitle}</h2>
             <pre className="scrollbar-thin overflow-x-auto text-xs leading-relaxed" style={{ color: 'var(--accent)' }}>{template}</pre>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.05 }} className="surface mb-4 rounded-2xl px-6 py-5">
+          <motion.div {...fadeUp} data-indice={c.typesTitle} className="surface scroll-mt-28 mb-4 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.typesTitle}</h2>
             <div className="flex flex-col gap-3">
               {extensionTypes.map((et) => (
@@ -151,13 +154,13 @@ export default function Developers() {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.1 }} className="surface mb-8 rounded-2xl px-6 py-5">
+          <motion.div {...fadeUp} data-indice={c.failoverTitle} className="surface scroll-mt-28 mb-8 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.failoverTitle}</h2>
             <pre className="scrollbar-thin overflow-x-auto text-xs leading-relaxed" style={{ color: 'var(--accent)' }}>{failover}</pre>
             <p className="mt-3 text-xs" style={{ color: 'var(--text-faint)' }}>{c.failoverDesc}</p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.15 }}>
+          <motion.div {...fadeUp} data-indice={c.contributeTitle} className="scroll-mt-28">
             <h2 className="mb-4 text-center font-[family-name:var(--font-display)] text-base font-semibold">{c.contributeTitle}</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {c.contribute.map(({ icon: Icon, title, desc, href }) => (
@@ -166,7 +169,7 @@ export default function Developers() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="surface group block rounded-2xl px-5 py-4 transition-transform hover:scale-[1.015]"
+                  className="surface tarjeta-viva group block rounded-2xl px-5 py-4"
                 >
                   <div className="mb-2 flex items-center gap-3">
                     <div className="rounded-lg p-2" style={{ background: 'var(--surface-2)', color: 'var(--accent)' }}>
@@ -180,6 +183,7 @@ export default function Developers() {
               ))}
             </div>
           </motion.div>
+          </PaginaConIndice>
         </div>
       </section>
     </Layout>

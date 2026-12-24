@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { esLiviano, esTactil } from '../../lib/aparato';
 
 /** El fondo de toda la web: agua de noche con la luz del logo (violeta,
  * azul y coral) quebrándose en el fondo, como en una pileta iluminada.
@@ -9,11 +10,15 @@ import { useEffect, useRef, useState } from 'react';
  *   · el mouse deja ondas al moverse, y un clic (o un toque) una más fuerte;
  *   · al bajar por la página, el agua se corre con el scroll;
  *   · con la pestaña escondida no dibuja nada.
+ * En un celular, una tablet o una PC modesta (ver lib/aparato) va en modo
+ * liviano: una sola capa de luz, un tercio de la resolución y 24 cuadros;
+ * en pantallas táctiles además se queda quieta mientras se desliza la
+ * página, para que el scroll vaya suelto, y las ondas salen al tocar.
  * Con "menos movimiento" pedido en el sistema se dibuja un solo cuadro
  * quieto. Sin WebGL queda un degradado del mismo color, nada se rompe. */
 
 const MAX_ONDAS = 10;
-const CUADROS_POR_SEGUNDO = 40;
+const CUADROS_POR_SEGUNDO = esLiviano ? 24 : 40;
 
 const VERTICES = `
 attribute vec2 p;
@@ -87,8 +92,13 @@ void main() {
   vec2 n = px / uRes;
   vec3 color;
   if (uClaro > 0.5) {
-    vec3 fondo = mix(vec3(0.95, 0.95, 1.0), vec3(0.88, 0.91, 0.99), n.y);
-    color = mix(fondo, tinte, clamp(luz * 0.3 + brillo * 0.3 + cerca * 0.06, 0.0, 0.5));
+    // Agua de día: turquesa más hondo abajo, más claro arriba, con la luz
+    // del sol quebrándose en líneas blancas — como una pileta.
+    float vaiven = sin(uv.x * 2.0 + uTiempo * 0.22) * sin(uv.y * 1.6 - uTiempo * 0.18);
+    vec3 fondo = mix(vec3(0.62, 0.83, 0.94), vec3(0.83, 0.93, 0.98), n.y) + vec3(-0.02, 0.0, 0.015) * vaiven;
+    color = fondo + vec3(1.0) * clamp(luz * 0.42 + max(brillo, 0.0) * 0.4, 0.0, 0.6);
+    // Un toque de los colores del logo en los reflejos, sin teñir el agua.
+    color = mix(color, tinte, clamp(luz * 0.08 + cerca * 0.05, 0.0, 0.15));
   } else {
     // Agua profunda: azul noche abajo, violeta arriba, con un vaivén lento.
     float ola = sin(uv.x * 2.2 + uTiempo * 0.25) * sin(uv.y * 1.7 - uTiempo * 0.2);
@@ -100,6 +110,13 @@ void main() {
   gl_FragColor = vec4(color, 1.0);
 }
 `;
+
+/** En modo liviano la segunda capa de luz no se calcula: es la mitad del
+ * trabajo de cada píxel, y en una pantalla chica casi no se nota. */
+const FRAGMENTOS_LIVIANO = FRAGMENTOS.replace(
+  'float c2 = caustica(agua * 1.7 + 3.1, t * 1.3);',
+  'float c2 = c;',
+);
 
 function compilar(gl: WebGLRenderingContext, tipo: number, fuente: string) {
   const s = gl.createShader(tipo);
@@ -124,7 +141,7 @@ export default function FondoDeAgua() {
     if (!canvas) return;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     const vs = gl && compilar(gl, gl.VERTEX_SHADER, VERTICES);
-    const fs = gl && compilar(gl, gl.FRAGMENT_SHADER, FRAGMENTOS);
+    const fs = gl && compilar(gl, gl.FRAGMENT_SHADER, esLiviano ? FRAGMENTOS_LIVIANO : FRAGMENTOS);
     const prog = gl && vs && fs ? gl.createProgram() : null;
     if (!gl || !vs || !fs || !prog) {
       setSinWebGL(true);
@@ -157,7 +174,7 @@ export default function FondoDeAgua() {
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Algo más de media resolución: el agua es borrosa y la placa trabaja
     // poco más de un tercio, sin que las líneas de luz se empasten.
-    const escala = 0.6;
+    const escala = esLiviano ? 0.33 : 0.6;
     let ancho = 1;
     let alto = 1;
     const medir = () => {
@@ -213,10 +230,16 @@ export default function FondoDeAgua() {
 
     let raf = 0;
     let ultimo = 0;
+    let ultimoScroll = -1000;
+    const alDeslizar = () => {
+      ultimoScroll = performance.now();
+    };
     const paso = 1000 / CUADROS_POR_SEGUNDO;
     const bucle = (ms: number) => {
       raf = requestAnimationFrame(bucle);
       if (document.hidden || ms - ultimo < paso) return;
+      // Con el dedo deslizando la página, el agua espera: el scroll primero.
+      if (esTactil && ms - ultimoScroll < 200) return;
       ultimo = ms;
       dibujar(ahora());
     };
@@ -238,11 +261,14 @@ export default function FondoDeAgua() {
       };
     }
 
-    window.addEventListener('pointermove', alMover, { passive: true });
+    // Sin mouse no hay nada que seguir: las ondas salen solo al tocar.
+    if (!esTactil) window.addEventListener('pointermove', alMover, { passive: true });
     window.addEventListener('pointerdown', alTocar, { passive: true });
+    if (esTactil) window.addEventListener('scroll', alDeslizar, { passive: true });
     raf = requestAnimationFrame(bucle);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', alDeslizar);
       window.removeEventListener('resize', alRedimensionar);
       window.removeEventListener('pointermove', alMover);
       window.removeEventListener('pointerdown', alTocar);

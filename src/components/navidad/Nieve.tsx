@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { esLiviano } from '../../lib/aparato';
 
 /** Nieve que cae sobre toda la página, en un canvas fijo que no se puede
  * tocar (pointer-events: none): nunca tapa un botón ni un enlace.
@@ -41,13 +42,15 @@ export default function Nieve() {
     });
 
     const medir = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // En modo liviano, a resolución 1: los copos son puntos borrosos y la
+      // pantalla de un celular multiplica por 3 o 4 los píxeles a pintar.
+      const dpr = esLiviano ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       ancho = window.innerWidth;
       alto = window.innerHeight;
       canvas.width = ancho * dpr;
       canvas.height = alto * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cuantos = Math.min(140, Math.max(35, Math.round((ancho * alto) / 14000)));
+      const cuantos = Math.min(esLiviano ? 60 : 140, Math.max(30, Math.round((ancho * alto) / 14000)));
       copos = Array.from({ length: cuantos }, () => nuevo(false));
     };
 

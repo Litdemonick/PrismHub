@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Moon, Sun, Menu, X, Languages, Star } from 'lucide-react';
+import { ArrowUpRight, Moon, Sun, Languages, Star } from 'lucide-react';
 import { useTheme } from '../lib/theme';
 import { useLang, type DictKey } from '../lib/i18n';
 import { useGithubStars } from '../lib/githubRelease';
@@ -19,11 +18,10 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
   const { lang, setLang, t } = useLang();
   const stars = useGithubStars();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 backdrop-blur-xl md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 72%, transparent)', borderColor: 'var(--border)' }}>
-      <Link to="/" className="group flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
+    <nav className="barra-superior sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 backdrop-blur-xl md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 72%, transparent)', borderColor: 'var(--border)' }}>
+      <Link to="/" className="group flex items-center gap-2.5 shrink-0">
         <span className="relative block h-9 w-9">
           <img
             src={`${import.meta.env.BASE_URL}brand/prismhub.png`}
@@ -63,8 +61,8 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
           onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
           aria-label={t('nav.lang')}
           title={t('nav.lang')}
-          className="flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold uppercase tracking-wide transition-colors hover:opacity-80"
-          style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          className="btn-neon flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold uppercase tracking-wide"
+          style={{ color: 'var(--text-muted)' }}
         >
           <Languages className="h-3.5 w-3.5" />
           {lang}
@@ -74,8 +72,8 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
           onClick={toggle}
           aria-label={t('nav.theme')}
           title={t('nav.theme')}
-          className="flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:opacity-80"
-          style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          className="btn-neon flex h-9 w-9 items-center justify-center rounded-full"
+          style={{ color: 'var(--text-muted)' }}
         >
           {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
@@ -83,8 +81,8 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
           href="https://github.com/Litdemonick/PrismHub"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-full border py-1.5 pl-3 pr-2 text-xs font-semibold transition-transform hover:scale-[1.03] active:scale-[0.98]"
-          style={{ borderColor: 'var(--border)', color: 'var(--text)' }}
+          className="btn-neon flex items-center gap-2 rounded-full py-1.5 pl-3 pr-2 text-xs font-semibold hover:scale-[1.03] active:scale-[0.98]"
+          style={{ color: 'var(--text)' }}
         >
           {t('nav.github')}
           {stars != null && (
@@ -99,61 +97,29 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
         </a>
       </div>
 
-      <button
-        type="button"
-        className="flex h-9 w-9 items-center justify-center rounded-full border md:hidden"
-        style={{ borderColor: 'var(--border)' }}
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Menu"
-        aria-expanded={open}
-      >
-        {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-      </button>
-
-      {open && (
-        <div
-          className="surface absolute left-4 right-4 top-[calc(100%-0.5rem)] z-30 flex flex-col gap-1 rounded-2xl p-3 shadow-xl md:hidden"
+      {/* En el celular los destinos van en la barra de abajo (BarraInferior):
+          acá quedan solo idioma y tema, con tamaño cómodo para el dedo. */}
+      <div className="flex items-center gap-2 md:hidden">
+        <button
+          type="button"
+          onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+          aria-label={t('nav.lang')}
+          className="btn-neon flex h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold uppercase active:scale-95"
+          style={{ color: 'var(--text-muted)' }}
         >
-          {items.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-3 text-sm font-medium"
-              style={{ color: pathname === item.to ? 'var(--text)' : 'var(--text-muted)', background: pathname === item.to ? 'var(--surface-2)' : 'transparent' }}
-            >
-              {t(item.key)}
-            </Link>
-          ))}
-          <div className="mt-1 flex items-center gap-2 border-t px-1 pt-3" style={{ borderColor: 'var(--border)' }}>
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-              className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border text-xs font-semibold uppercase"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              <Languages className="h-3.5 w-3.5" /> {lang}
-            </button>
-            <button
-              type="button"
-              onClick={toggle}
-              className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border text-xs font-semibold"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <a
-              href="https://github.com/Litdemonick/PrismHub"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border text-xs font-semibold"
-              style={{ borderColor: 'var(--border)' }}
-            >
-              GitHub <ArrowUpRight className="h-3 w-3" />
-            </a>
-          </div>
-        </div>
-      )}
+          <Languages className="h-4 w-4" />
+          {lang}
+        </button>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={t('nav.theme')}
+          className="btn-neon flex h-10 w-10 items-center justify-center rounded-full active:scale-95"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
+      </div>
     </nav>
   );
 }

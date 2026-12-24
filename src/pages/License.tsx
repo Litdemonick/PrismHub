@@ -1,4 +1,6 @@
 import { motion } from 'motion/react';
+import PaginaConIndice from '../components/PaginaConIndice';
+import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { useLang } from '../lib/i18n';
 
@@ -88,9 +90,9 @@ export default function License() {
   return (
     <Layout>
       <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-3xl">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-10 text-center">
-            <h1 className="mb-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-4xl">{c.title}</h1>
+        <div className="mx-auto max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mx-auto mb-10 max-w-3xl text-center">
+            <h1 className="text-spectrum-anim mb-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-4xl">{c.title}</h1>
             <p className="text-sm" style={{ color: 'var(--text-faint)' }}>{c.version}</p>
             <div className="surface mt-4 rounded-2xl px-5 py-4 text-left">
               <p className="mb-1 text-sm font-semibold" style={{ color: 'var(--accent)' }}>{c.project}</p>
@@ -107,32 +109,27 @@ export default function License() {
             </div>
           </motion.div>
 
+          <PaginaConIndice>
           <div className="flex flex-col gap-4">
             {c.sections.map((section, i) => (
               <motion.div
                 key={section.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24) }}
-                className="surface rounded-2xl px-6 py-5"
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: Math.min(i * 0.04, 0.24) }}
+                data-indice={section.title}
+                className="surface scroll-mt-28 rounded-2xl px-6 py-5"
               >
                 <h2 className="mb-3 text-base font-semibold">{section.title}</h2>
                 <p className="text-xs leading-relaxed md:text-sm" style={{ color: 'var(--text-muted)' }}>{section.content}</p>
               </motion.div>
             ))}
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="surface rounded-2xl px-6 py-5"
-            >
+            <motion.div {...fadeUp} data-indice={c.fullTextTitle} className="surface scroll-mt-28 rounded-2xl px-6 py-5">
               <h2 className="mb-3 text-base font-semibold">{c.fullTextTitle}</h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>{c.fullTextDesc}</p>
             </motion.div>
           </div>
+          </PaginaConIndice>
         </div>
       </section>
     </Layout>

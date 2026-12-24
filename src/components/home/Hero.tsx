@@ -66,7 +66,6 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden px-5 pb-20 pt-10 md:px-10 md:pt-16 lg:pb-28">
-      <div className="grain absolute inset-x-0 top-0 h-[620px]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
         <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <motion.div {...aparece(0)}>
@@ -122,8 +121,7 @@ export default function Hero() {
               href="https://github.com/Litdemonick/PrismHub"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold backdrop-blur transition-transform hover:scale-[1.03] active:scale-[0.98]"
-              style={{ borderColor: 'var(--border-strong)', background: 'color-mix(in srgb, var(--surface) 50%, transparent)' }}
+              className="btn-neon flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold hover:scale-[1.03] active:scale-[0.98]"
             >
               <GitFork className="h-4 w-4" />
               {t('hero.cta.source')}
@@ -177,8 +175,7 @@ export default function Hero() {
 function Dato({ valor, etiqueta }: { valor: React.ReactNode; etiqueta: string }) {
   return (
     <div
-      className="rounded-2xl border px-3 py-3 text-center backdrop-blur lg:text-left"
-      style={{ borderColor: 'var(--border)', background: 'color-mix(in srgb, var(--surface) 55%, transparent)' }}
+      className="surface tarjeta-viva rounded-2xl px-3 py-3 text-center lg:text-left"
     >
       <div className="font-[family-name:var(--font-display)] text-lg font-bold sm:text-xl">{valor}</div>
       <div className="mt-0.5 text-[11px] leading-tight" style={{ color: 'var(--text-faint)' }}>

@@ -7,6 +7,8 @@ import { fadeUp } from '../../lib/animaciones';
 
 // `foto`: la captura real de esa zona en la app (la misma de la galería).
 // En vivo no tiene, así que su tarjeta queda solo con el brillo.
+const MASCARA = 'linear-gradient(180deg, #000 35%, transparent 100%)';
+
 const ZONAS: { clave: ZonaDelCatalogo; Icono: LucideIcon; color: string; foto?: string }[] = [
   { clave: 'anime', Icono: Sparkles, color: 'var(--accent)', foto: 'anime.webp' },
   { clave: 'peliculas', Icono: Clapperboard, color: 'var(--accent-3)', foto: 'peliculas.webp' },
@@ -55,28 +57,28 @@ export default function Zonas() {
                 {foto && (
                   // Un recorte de la grilla real de esa zona: se corre a la
                   // derecha para saltear la barra lateral de la app, y se
-                  // funde con la tarjeta hacia abajo.
-                  <div className="relative h-36 overflow-hidden sm:h-40">
+                  // desvanece hacia abajo con una máscara — sin pintar un
+                  // color encima, así no queda ninguna franja ni sombra que
+                  // no coincida con el vidrio de la tarjeta. El celular baja
+                  // la versión de 960 px.
+                  <div
+                    className="relative h-36 overflow-hidden sm:h-40"
+                    style={{ maskImage: MASCARA, WebkitMaskImage: MASCARA }}
+                  >
                     <img
                       src={`${base}screenshots/windows/${foto}`}
+                      srcSet={`${base}screenshots/windows/chico/${foto} 960w, ${base}screenshots/windows/${foto} 1920w`}
+                      sizes="(max-width: 768px) 180vw, 1100px"
                       alt=""
-                      loading="lazy"
+                      decoding="async"
                       className="absolute left-[-42%] top-[-14%] w-[180%] max-w-none transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{ background: 'linear-gradient(180deg, transparent 20%, var(--surface) 96%)' }}
                     />
                   </div>
                 )}
-                <div
-                  className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-3xl"
-                  style={{ background: `color-mix(in srgb, ${color} 30%, transparent)` }}
-                />
                 <div className={`relative p-6 ${foto ? '-mt-10' : ''}`}>
                   <div className="mb-5 flex items-center justify-between gap-3">
                     <span
-                      className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                      className="icono-vivo flex h-12 w-12 items-center justify-center rounded-2xl"
                       style={{ background: `color-mix(in srgb, ${color} 16%, transparent)`, color }}
                     >
                       <Icono className="h-6 w-6" />

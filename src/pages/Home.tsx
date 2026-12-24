@@ -13,7 +13,7 @@ import { useLang } from '../lib/i18n';
 function Requisitos() {
   const { t } = useLang();
   return (
-    <section className="px-5 py-16 md:px-10 md:py-24" style={{ background: 'color-mix(in srgb, var(--bg-soft) 70%, transparent)' }}>
+    <section className="px-5 py-16 md:px-10 md:py-24">
       <motion.div {...fadeUp} className="mx-auto mb-10 max-w-4xl text-center">
         <Eyebrow>{t('requirements.eyebrow')}</Eyebrow>
       </motion.div>

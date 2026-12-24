@@ -108,6 +108,9 @@ export default function Galeria() {
                 <motion.img
                   key={captura.clave}
                   src={`${base}screenshots/windows/${captura.archivo}`}
+                  srcSet={`${base}screenshots/windows/chico/${captura.archivo} 960w, ${base}screenshots/windows/${captura.archivo} 1920w`}
+                  sizes="(max-width: 1100px) 100vw, 1100px"
+                  decoding="async"
                   alt={nombre(captura)}
                   initial={{ opacity: 0, scale: 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}

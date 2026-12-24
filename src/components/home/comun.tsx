@@ -32,7 +32,7 @@ export function TituloDeSeccion({
   return (
     <div className={centrado ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-12 max-w-2xl'}>
       <Eyebrow>{etiqueta}</Eyebrow>
-      <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl">{titulo}</h2>
+      <h2 className="text-spectrum-anim font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl">{titulo}</h2>
       {bajada && (
         <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-muted)' }}>
           {bajada}

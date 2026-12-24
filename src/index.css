@@ -48,8 +48,10 @@
   --border: rgba(214, 200, 255, 0.10);
   --border-strong: rgba(214, 200, 255, 0.20);
   --text: #f5f3ff;
-  --text-muted: #aaa4c8;
-  --text-faint: #7a7497;
+  /* Nada de grises que se pierden sobre el agua: lavanda clara. */
+  --text-muted: #cfc8f2;
+  --text-faint: #a9a1d8;
+  --sombra-tarjeta: rgb(0 0 0 / 0.65);
   --accent: #a46cff;
   --accent-ink: #12061f;
   --accent-2: #3792ff;
@@ -60,15 +62,18 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f7f5ff;
-  --bg-soft: #efebfd;
-  --surface: #ffffff;
-  --surface-2: #f1edfd;
-  --border: rgba(30, 18, 70, 0.10);
-  --border-strong: rgba(30, 18, 70, 0.20);
-  --text: #17122e;
-  --text-muted: #5b5478;
-  --text-faint: #8b85a6;
+  /* Agua de día: turquesa claro, y vidrio apenas azulado encima — nada
+   * de blanco puro, que sobre el agua encandila. */
+  --bg: #d9eef9;
+  --bg-soft: #cfe7f6;
+  --surface: #f4f9fe;
+  --surface-2: #e4eff9;
+  --border: rgba(16, 52, 104, 0.12);
+  --border-strong: rgba(16, 52, 104, 0.22);
+  --text: #0e1a33;
+  --text-muted: #2d3a5c;
+  --text-faint: #4a5a80;
+  --sombra-tarjeta: rgb(24 70 130 / 0.16);
   --accent: #7b3fe4;
   --accent-ink: #fbf7ff;
   --accent-2: #1f6fe0;
@@ -85,6 +90,7 @@ html[data-theme="light"] { color-scheme: light; }
 
 body {
   margin: 0;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
@@ -110,15 +116,103 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* ── Superficie de tarjeta ── */
-.surface {
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
+/* ── Tarjetas de vidrio con borde neón ─────────────────────────────────
+ * Todas las tarjetas del sitio usan .surface, así que el diseño vive acá
+ * una sola vez. En la capa de componentes, para que las utilidades de cada
+ * tarjeta (absolute, overflow-hidden…) sigan mandando.
+ *   · El fondo deja ver un poco el agua, sin desenfoque (un blur sobre un
+ *     fondo que se mueve se recalcula en cada cuadro y traba al celular).
+ *   · Un brillo sigue al mouse: --mx/--my los pone useBrilloQueSigue.
+ *   · Al pasar el mouse (o tocar, o llegar con Tab) se enciende un borde
+ *     neón con los tres colores del logo que recorre la tarjeta. Solo se
+ *     anima la tarjeta activa: nada corre en las demás.
+ *   · --neon cambia el primer color: cada zona enciende el suyo. */
+@layer components {
+  .surface,
+  .surface-2 {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--neon, var(--accent)) 18%, var(--border));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent),
+      0 14px 36px -24px var(--sombra-tarjeta);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .surface {
+    background:
+      radial-gradient(380px circle at var(--mx, 50%) var(--my, -60%), color-mix(in srgb, var(--neon, var(--accent)) 16%, transparent), transparent 65%),
+      linear-gradient(160deg, color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--surface) 76%, transparent));
+  }
+  .surface-2 {
+    background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  }
+  .surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(110deg, var(--neon, var(--accent)), var(--accent-2), var(--accent-3), var(--neon, var(--accent)));
+    background-size: 300% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .surface:hover::before,
+  .surface:focus-within::before,
+  .surface:active::before {
+    opacity: 1;
+    animation: neon-corre 3.2s linear infinite;
+  }
+  .surface:hover,
+  .surface:focus-within {
+    border-color: transparent;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent),
+      0 22px 50px -26px color-mix(in srgb, var(--neon, var(--accent)) 75%, transparent),
+      0 0 34px -14px color-mix(in srgb, var(--accent-2) 60%, transparent);
+  }
 
-.surface-2 {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  /* Botón de contorno: en reposo es vidrio, al pasar se enciende en neón. */
+  .btn-neon {
+    position: relative;
+    isolation: isolate;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    border: 1px solid var(--border-strong);
+    transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .btn-neon::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(110deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    background-size: 300% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .btn-neon:hover,
+  .btn-neon:focus-visible,
+  .btn-neon:active {
+    border-color: transparent;
+    box-shadow: 0 0 26px -8px color-mix(in srgb, var(--accent-2) 70%, transparent);
+  }
+  .btn-neon:hover::before,
+  .btn-neon:focus-visible::before,
+  .btn-neon:active::before {
+    opacity: 1;
+    animation: neon-corre 2.6s linear infinite;
+  }
 }
+@keyframes neon-corre { to { background-position: 300% 0; } }
 
 /* ── Texto con el espectro del prisma, para un titular puntual ──────────
  * A propósito NO se usa en todos los títulos: es la firma de la marca, y
@@ -149,17 +243,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
     radial-gradient(45% 40% at 15% 10%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 70%),
     radial-gradient(40% 36% at 90% 30%, color-mix(in srgb, var(--accent-2) 16%, transparent) 0%, transparent 70%),
     var(--bg);
-}
-
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--text) 3%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--text) 3%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(80% 60% at 50% 0%, black, transparent);
 }
 
 /* ── Scrollbar ── */
@@ -194,15 +277,31 @@ pre, code { font-family: var(--font-mono); }
   animation: espectro 9s linear infinite;
 }
 @keyframes espectro { to { background-position: -220% 0; } }
+/* En las fiestas, los títulos se prenden como luces de Navidad. */
+:root.navidad .text-spectrum-anim {
+  background-image: linear-gradient(100deg, #ff5d6c 0%, var(--gold) 25%, var(--pine) 50%, var(--accent-2) 75%, #ff5d6c 100%);
+}
 
 /* ── Botón principal con el degradado del prisma y un brillo que cruza ── */
 .btn-prisma {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(110deg, var(--accent) 0%, var(--accent-2) 100%);
+  /* Los tres colores del logo corriendo por el botón, con su resplandor. */
+  background: linear-gradient(110deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  background-size: 300% 100%;
+  animation: neon-corre 7s linear infinite;
   color: #fff;
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.25);
+  box-shadow:
+    0 10px 34px -8px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--accent-2) 60%, transparent);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+.btn-prisma:hover {
+  box-shadow:
+    0 14px 40px -8px color-mix(in srgb, var(--accent) 90%, transparent),
+    0 0 36px -4px color-mix(in srgb, var(--accent-2) 80%, transparent);
 }
 .btn-prisma::after {
   content: "";
@@ -219,10 +318,34 @@ pre, code { font-family: var(--font-mono); }
 .tarjeta-viva {
   transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.tarjeta-viva:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--accent) 60%, transparent);
+/* Solo con mouse: en una pantalla táctil el hover se queda "pegado"
+ * después de tocar, y la tarjeta quedaría levantada. */
+@media (hover: hover) {
+  .tarjeta-viva:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+  }
+  /* El ícono de una tarjeta viva se enciende y gira un poco al pasar. */
+  .tarjeta-viva:hover .icono-vivo {
+    transform: rotate(-8deg) scale(1.12);
+    box-shadow: 0 0 22px -4px currentColor;
+  }
+}
+.tarjeta-viva:active { transform: scale(0.985); }
+.icono-vivo { transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease; }
+
+/* ── Pantallas táctiles ───────────────────────────────────────────────── */
+@media (pointer: coarse) {
+  /* Ningún desenfoque de fondo: sobre el agua que se mueve, el celular
+   * tendría que recalcularlo en cada cuadro — era lo que trababa el scroll. */
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .barra-superior { background: color-mix(in srgb, var(--bg) 94%, transparent) !important; }
+  /* Los colores quedan, el movimiento no: en el celular cada animación de
+   * fondo de texto o botón es pintar de nuevo en cada cuadro. */
+  .text-spectrum-anim,
+  .btn-prisma { animation: none; }
 }
 
 /* ── El logo flotando, con su halo que respira ── */
@@ -262,6 +385,49 @@ pre, code { font-family: var(--font-mono); }
   0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.7; }
   100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
 }
+
+/* ── El puntero: el logo de PrismHub ────────────────────────────────────
+ * Lo dibuja el sistema (cursor con imagen), así que no se atrasa nunca; la
+ * punta del prisma es el punto que hace clic. Solo con mouse. Los campos
+ * de texto conservan su cursor de escribir. */
+@media (pointer: fine) {
+  html, body { cursor: url("/PrismHub/brand/cursor.png") 15 4, auto; }
+  a, button, [role="button"], summary, label, select {
+    cursor: url("/PrismHub/brand/cursor-mano.png") 15 4, pointer;
+  }
+  input, textarea { cursor: text; }
+}
+
+/* El aro neón que sigue al puntero (CursorNeon). */
+.cursor-neon {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+.cursor-neon > span {
+  position: absolute;
+  left: -17px;
+  top: -13px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    conic-gradient(from 0deg, #ff4d6d, #ffd24d, #4dff88, #4dd2ff, #8a4dff, #ff4d6d) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 6px rgb(160 110 255 / 0.8));
+  animation: aro-gira 2.4s linear infinite;
+  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), opacity 0.25s ease;
+  opacity: 0.75;
+}
+.cursor-neon.cursor-neon-activo > span { transform: scale(1.45); opacity: 1; }
+@keyframes aro-gira { to { rotate: 360deg; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

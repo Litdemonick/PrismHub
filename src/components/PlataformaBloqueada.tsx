@@ -43,7 +43,7 @@ export default function PlataformaBloqueada({
             >
               {icono}
             </span>
-            <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-3xl">{titulo}</h1>
+            <h1 className="text-spectrum-anim font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-3xl">{titulo}</h1>
             <span
               className="mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
               style={{ background: 'var(--surface-2)', color: 'var(--text-faint)' }}
