@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Code2, Puzzle, GitPullRequest, Bug } from 'lucide-react';
-import PaginaConIndice from '../components/PaginaConIndice';
 import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { useLang } from '../lib/i18n';
@@ -70,7 +69,7 @@ const copy = {
     title: 'Cómo funcionan',
     titleAccent: 'las extensiones',
     subtitle: 'Documentación técnica de prism+, el repositorio oficial que arma y mantiene el catálogo de PrismHub. Instalar una extensión de ese catálogo es una acción normal dentro de la app; escribir una propia por fuera de prism+ no lo es.',
-    repoNote: 'Todo el contenido que ves en PrismHub sale de acá:',
+    repoNote: 'El contenido es de cada sitio de internet; las extensiones que se conectan a ellos salen de acá:',
     repoLink: 'github.com/Litdemonick/prism-plus →',
     templateTitle: 'Plantilla base',
     typesTitle: 'Tipos de extensión (@type)',
@@ -89,7 +88,7 @@ const copy = {
     title: 'How',
     titleAccent: 'extensions work',
     subtitle: "Technical documentation for prism+, the official repository that builds and maintains PrismHub's catalog. Installing an extension from that catalog is a normal in-app action; writing your own outside of prism+ isn't.",
-    repoNote: 'Every piece of content you see in PrismHub comes from here:',
+    repoNote: 'Content belongs to each website; the extensions that connect to them come from here:',
     repoLink: 'github.com/Litdemonick/prism-plus →',
     templateTitle: 'Base template',
     typesTitle: 'Extension types (@type)',
@@ -133,13 +132,13 @@ export default function Developers() {
             </p>
           </motion.div>
 
-          <PaginaConIndice>
-          <motion.div {...fadeUp} data-indice={c.templateTitle} className="surface scroll-mt-28 mb-4 rounded-2xl px-6 py-5">
+          <div className="mx-auto max-w-4xl">
+          <motion.div {...fadeUp} className="surface mb-4 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.templateTitle}</h2>
             <pre className="scrollbar-thin overflow-x-auto text-xs leading-relaxed" style={{ color: 'var(--accent)' }}>{template}</pre>
           </motion.div>
 
-          <motion.div {...fadeUp} data-indice={c.typesTitle} className="surface scroll-mt-28 mb-4 rounded-2xl px-6 py-5">
+          <motion.div {...fadeUp} className="surface mb-4 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.typesTitle}</h2>
             <div className="flex flex-col gap-3">
               {extensionTypes.map((et) => (
@@ -154,13 +153,13 @@ export default function Developers() {
             </div>
           </motion.div>
 
-          <motion.div {...fadeUp} data-indice={c.failoverTitle} className="surface scroll-mt-28 mb-8 rounded-2xl px-6 py-5">
+          <motion.div {...fadeUp} className="surface mb-8 rounded-2xl px-6 py-5">
             <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold">{c.failoverTitle}</h2>
             <pre className="scrollbar-thin overflow-x-auto text-xs leading-relaxed" style={{ color: 'var(--accent)' }}>{failover}</pre>
             <p className="mt-3 text-xs" style={{ color: 'var(--text-faint)' }}>{c.failoverDesc}</p>
           </motion.div>
 
-          <motion.div {...fadeUp} data-indice={c.contributeTitle} className="scroll-mt-28">
+          <motion.div {...fadeUp}>
             <h2 className="mb-4 text-center font-[family-name:var(--font-display)] text-base font-semibold">{c.contributeTitle}</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {c.contribute.map(({ icon: Icon, title, desc, href }) => (
@@ -183,7 +182,7 @@ export default function Developers() {
               ))}
             </div>
           </motion.div>
-          </PaginaConIndice>
+          </div>
         </div>
       </section>
     </Layout>

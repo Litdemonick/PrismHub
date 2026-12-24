@@ -118,8 +118,7 @@ export default function Windows() {
               href={exeHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
-              style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
+              className="btn-prisma flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               <Download className="h-4 w-4 shrink-0" />
               <span>

@@ -89,7 +89,7 @@ export default function DeveloperNote() {
         <div className="flex flex-wrap gap-2">
           <a
             href="mailto:badleon2744@gmail.com"
-            className="surface-2 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-opacity hover:opacity-80"
+            className="btn-neon flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium hover:scale-[1.03] active:scale-[0.97]"
           >
             <Mail className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
             {c.contactEmail}
@@ -98,7 +98,7 @@ export default function DeveloperNote() {
             href="https://github.com/Litdemonick/PrismHub/issues"
             target="_blank"
             rel="noopener noreferrer"
-            className="surface-2 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-opacity hover:opacity-80"
+            className="btn-neon flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium hover:scale-[1.03] active:scale-[0.97]"
           >
             <GitFork className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
             {c.contactIssues}
@@ -107,7 +107,7 @@ export default function DeveloperNote() {
             href="https://discord.gg/a9vBhQwqHa"
             target="_blank"
             rel="noopener noreferrer"
-            className="surface-2 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-opacity hover:opacity-80"
+            className="btn-neon flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium hover:scale-[1.03] active:scale-[0.97]"
           >
             <MessageCircle className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
             {c.contactDiscord}
@@ -116,7 +116,7 @@ export default function DeveloperNote() {
             href="https://www.linkedin.com/in/carlos-miranda-89239339b/"
             target="_blank"
             rel="noopener noreferrer"
-            className="surface-2 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-opacity hover:opacity-80"
+            className="btn-neon flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium hover:scale-[1.03] active:scale-[0.97]"
           >
             <Contact className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
             {c.contactLinkedin}

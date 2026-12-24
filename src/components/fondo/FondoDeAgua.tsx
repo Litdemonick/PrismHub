@@ -10,15 +10,16 @@ import { esLiviano, esTactil } from '../../lib/aparato';
  *   · el mouse deja ondas al moverse, y un clic (o un toque) una más fuerte;
  *   · al bajar por la página, el agua se corre con el scroll;
  *   · con la pestaña escondida no dibuja nada.
- * En un celular, una tablet o una PC modesta (ver lib/aparato) va en modo
- * liviano: una sola capa de luz, un tercio de la resolución y 24 cuadros;
- * en pantallas táctiles además se queda quieta mientras se desliza la
- * página, para que el scroll vaya suelto, y las ondas salen al tocar.
+ * En un celular, una tablet o una PC modesta (ver lib/aparato) se ve igual
+ * — las dos capas de luz, sin pausas al deslizar — pero a 30 cuadros.
+ * Menos que media resolución escalonaba las líneas de luz (se veía
+ * pixelado), y lo que trababa el scroll eran los desenfoques, no el agua.
+ * Sin mouse, las ondas salen al tocar.
  * Con "menos movimiento" pedido en el sistema se dibuja un solo cuadro
  * quieto. Sin WebGL queda un degradado del mismo color, nada se rompe. */
 
 const MAX_ONDAS = 10;
-const CUADROS_POR_SEGUNDO = esLiviano ? 24 : 40;
+const CUADROS_POR_SEGUNDO = esLiviano ? 30 : 40;
 
 const VERTICES = `
 attribute vec2 p;
@@ -111,13 +112,6 @@ void main() {
 }
 `;
 
-/** En modo liviano la segunda capa de luz no se calcula: es la mitad del
- * trabajo de cada píxel, y en una pantalla chica casi no se nota. */
-const FRAGMENTOS_LIVIANO = FRAGMENTOS.replace(
-  'float c2 = caustica(agua * 1.7 + 3.1, t * 1.3);',
-  'float c2 = c;',
-);
-
 function compilar(gl: WebGLRenderingContext, tipo: number, fuente: string) {
   const s = gl.createShader(tipo);
   if (!s) return null;
@@ -141,7 +135,7 @@ export default function FondoDeAgua() {
     if (!canvas) return;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     const vs = gl && compilar(gl, gl.VERTEX_SHADER, VERTICES);
-    const fs = gl && compilar(gl, gl.FRAGMENT_SHADER, esLiviano ? FRAGMENTOS_LIVIANO : FRAGMENTOS);
+    const fs = gl && compilar(gl, gl.FRAGMENT_SHADER, FRAGMENTOS);
     const prog = gl && vs && fs ? gl.createProgram() : null;
     if (!gl || !vs || !fs || !prog) {
       setSinWebGL(true);
@@ -174,7 +168,7 @@ export default function FondoDeAgua() {
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Algo más de media resolución: el agua es borrosa y la placa trabaja
     // poco más de un tercio, sin que las líneas de luz se empasten.
-    const escala = esLiviano ? 0.33 : 0.6;
+    const escala = esLiviano ? 0.5 : 0.6;
     let ancho = 1;
     let alto = 1;
     const medir = () => {
@@ -230,16 +224,10 @@ export default function FondoDeAgua() {
 
     let raf = 0;
     let ultimo = 0;
-    let ultimoScroll = -1000;
-    const alDeslizar = () => {
-      ultimoScroll = performance.now();
-    };
     const paso = 1000 / CUADROS_POR_SEGUNDO;
     const bucle = (ms: number) => {
       raf = requestAnimationFrame(bucle);
       if (document.hidden || ms - ultimo < paso) return;
-      // Con el dedo deslizando la página, el agua espera: el scroll primero.
-      if (esTactil && ms - ultimoScroll < 200) return;
       ultimo = ms;
       dibujar(ahora());
     };
@@ -264,11 +252,9 @@ export default function FondoDeAgua() {
     // Sin mouse no hay nada que seguir: las ondas salen solo al tocar.
     if (!esTactil) window.addEventListener('pointermove', alMover, { passive: true });
     window.addEventListener('pointerdown', alTocar, { passive: true });
-    if (esTactil) window.addEventListener('scroll', alDeslizar, { passive: true });
     raf = requestAnimationFrame(bucle);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', alDeslizar);
       window.removeEventListener('resize', alRedimensionar);
       window.removeEventListener('pointermove', alMover);
       window.removeEventListener('pointerdown', alTocar);

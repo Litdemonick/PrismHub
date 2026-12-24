@@ -342,10 +342,6 @@ pre, code { font-family: var(--font-mono); }
     backdrop-filter: none !important;
   }
   .barra-superior { background: color-mix(in srgb, var(--bg) 94%, transparent) !important; }
-  /* Los colores quedan, el movimiento no: en el celular cada animación de
-   * fondo de texto o botón es pintar de nuevo en cada cuadro. */
-  .text-spectrum-anim,
-  .btn-prisma { animation: none; }
 }
 
 /* ── El logo flotando, con su halo que respira ── */

@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import PaginaConIndice from '../components/PaginaConIndice';
 import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import ConsoleCommand from '../components/ConsoleCommand';
@@ -80,7 +79,7 @@ const copy = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <motion.div {...fadeUp} data-indice={title} className="surface scroll-mt-28 rounded-2xl px-6 py-5">
+    <motion.div {...fadeUp} className="surface rounded-2xl px-6 py-5">
       <h2 className="mb-4 font-[family-name:var(--font-display)] text-base font-semibold md:text-lg">{title}</h2>
       <div className="text-xs leading-relaxed md:text-sm" style={{ color: 'var(--text-muted)' }}>
         {children}
@@ -107,7 +106,7 @@ export default function Docs() {
             </p>
           </motion.div>
 
-          <PaginaConIndice>
+          <div className="mx-auto max-w-4xl">
           <div className="flex flex-col gap-4">
             <Section title={s.s1}>
               <div className="space-y-3">
@@ -176,7 +175,7 @@ export default function Docs() {
             </Section>
 
           </div>
-          </PaginaConIndice>
+          </div>
         </div>
       </section>
     </Layout>

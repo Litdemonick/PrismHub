@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import PaginaConIndice from '../components/PaginaConIndice';
 import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { useLang } from '../lib/i18n';
@@ -109,27 +108,27 @@ export default function License() {
             </div>
           </motion.div>
 
-          <PaginaConIndice>
+          <div className="mx-auto max-w-4xl">
           <div className="flex flex-col gap-4">
             {c.sections.map((section, i) => (
               <motion.div
                 key={section.title}
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: Math.min(i * 0.04, 0.24) }}
-                data-indice={section.title}
-                className="surface scroll-mt-28 rounded-2xl px-6 py-5"
+               
+                className="surface rounded-2xl px-6 py-5"
               >
                 <h2 className="mb-3 text-base font-semibold">{section.title}</h2>
                 <p className="text-xs leading-relaxed md:text-sm" style={{ color: 'var(--text-muted)' }}>{section.content}</p>
               </motion.div>
             ))}
 
-            <motion.div {...fadeUp} data-indice={c.fullTextTitle} className="surface scroll-mt-28 rounded-2xl px-6 py-5">
+            <motion.div {...fadeUp} className="surface rounded-2xl px-6 py-5">
               <h2 className="mb-3 text-base font-semibold">{c.fullTextTitle}</h2>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>{c.fullTextDesc}</p>
             </motion.div>
           </div>
-          </PaginaConIndice>
+          </div>
         </div>
       </section>
     </Layout>

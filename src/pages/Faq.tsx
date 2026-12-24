@@ -1,7 +1,6 @@
 import { useMemo, useState, type ComponentType } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Search, MessageSquarePlus, RefreshCw, Trash2 } from 'lucide-react';
-import PaginaConIndice from '../components/PaginaConIndice';
 import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
 import { WindowsIcon, LinuxIcon, AndroidIcon } from '../components/PlatformIcons';
@@ -380,8 +379,7 @@ export default function Faq() {
       : `Question, suggestion, bug or improvement related to:\n\n> ${cleanQuery}\n\n(I couldn't find this in the site FAQ.)`,
   }).toString()}`;
 
-  // El buscador va arriba de las preguntas, y en una PC ancha en la
-  // columna del índice (PaginaConIndice): el mismo estado en los dos.
+  // El buscador, arriba de las preguntas.
   const buscador = (
     <div className="surface flex items-center gap-3 rounded-2xl px-4 py-3">
       <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
@@ -410,9 +408,9 @@ export default function Faq() {
             {c.title}
           </motion.h1>
 
-          <PaginaConIndice extra={buscador}>
-          <div className="mb-8 xl:hidden">{buscador}</div>
-          <div data-indice={c.title} className="flex scroll-mt-28 flex-col gap-3">
+          <div className="mx-auto max-w-4xl">
+          <div className="mb-8">{buscador}</div>
+          <div className="flex flex-col gap-3">
             {filtered.map((faq, i) => (
               <motion.div
                 key={faq.q}
@@ -440,8 +438,7 @@ export default function Faq() {
                 href={issueUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
+                className="btn-prisma mt-1 flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 {c.noResultsButton}
               </a>
@@ -450,8 +447,8 @@ export default function Faq() {
 
           <motion.h2
             {...fadeUp}
-            data-indice={c.tutorialsTitle}
-            className="text-spectrum-anim mb-4 mt-14 scroll-mt-28 text-center font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-3xl"
+           
+            className="text-spectrum-anim mb-4 mt-14 text-center font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight md:text-3xl"
           >
             {c.tutorialsTitle}
           </motion.h2>
@@ -466,7 +463,7 @@ export default function Faq() {
               </motion.div>
             ))}
           </div>
-          </PaginaConIndice>
+          </div>
         </div>
       </section>
     </Layout>
