@@ -10,6 +10,7 @@ import License from './pages/License';
 import { ThemeProvider } from './lib/theme';
 import { LangProvider } from './lib/i18n';
 import ScrollToTop from './components/ScrollToTop';
+import FondoDelSitio from './components/fondo/FondoDelSitio';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <LangProvider>
         <HashRouter>
           <ScrollToTop />
+          <FondoDelSitio />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/linux" element={<Linux />} />

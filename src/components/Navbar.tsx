@@ -3,6 +3,7 @@ import { ArrowUpRight, Moon, Sun, Languages, Star } from 'lucide-react';
 import { useTheme } from '../lib/theme';
 import { useLang, type DictKey } from '../lib/i18n';
 import { useGithubStars } from '../lib/githubRelease';
+import { subirSiYaEstas } from '../lib/navegacion';
 import Gorrito from './navidad/Gorrito';
 
 const items: { key: DictKey; to: string }[] = [
@@ -21,7 +22,7 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
 
   return (
     <nav className="barra-superior sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 backdrop-blur-xl md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 72%, transparent)', borderColor: 'var(--border)' }}>
-      <Link to="/" className="group flex items-center gap-2.5 shrink-0">
+      <Link to="/" onClick={() => subirSiYaEstas(pathname, '/')} className="group flex items-center gap-2.5 shrink-0">
         <span className="relative block h-9 w-9">
           <img
             src={`${import.meta.env.BASE_URL}brand/prismhub.png`}
@@ -42,6 +43,7 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
             <li key={item.to}>
               <Link
                 to={item.to}
+                onClick={() => subirSiYaEstas(pathname, item.to)}
                 className="relative py-1 text-sm font-medium transition-colors"
                 style={{ color: active ? 'var(--text)' : 'var(--text-muted)' }}
               >

@@ -384,48 +384,47 @@ pre, code { font-family: var(--font-mono); }
   100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
 }
 
-/* ── El puntero: el logo de PrismHub ────────────────────────────────────
- * Lo dibuja el sistema (cursor con imagen), así que no se atrasa nunca; la
- * punta del prisma es el punto que hace clic. Solo con mouse. Los campos
- * de texto conservan su cursor de escribir. */
-@media (pointer: fine) {
-  html, body { cursor: url("/PrismHub/brand/cursor.png") 15 4, auto; }
-  a, button, [role="button"], summary, label, select {
-    cursor: url("/PrismHub/brand/cursor-mano.png") 15 4, pointer;
-  }
-  input, textarea { cursor: text; }
-}
+/* ── El puntero: el logo de PrismHub cambiando de colores (CursorLogo) ──
+ * La clase cursor-propio la pone el componente cuando ya está andando: así
+ * el cursor del sistema solo se esconde si el logo lo reemplaza. */
+html.cursor-propio,
+html.cursor-propio * { cursor: none !important; }
+html.cursor-propio input,
+html.cursor-propio textarea,
+html.cursor-propio [contenteditable="true"] { cursor: text !important; }
 
-/* El aro neón que sigue al puntero (CursorNeon). */
-.cursor-neon {
+.cursor-logo {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 60;
+  z-index: 70;
   pointer-events: none;
-  transition: opacity 0.3s ease;
   will-change: transform;
 }
-.cursor-neon > span {
-  position: absolute;
-  left: -17px;
-  top: -13px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  background:
-    conic-gradient(from 0deg, #ff4d6d, #ffd24d, #4dff88, #4dd2ff, #8a4dff, #ff4d6d) border-box;
-  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
-  filter: drop-shadow(0 0 6px rgb(160 110 255 / 0.8));
-  animation: aro-gira 2.4s linear infinite;
-  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), opacity 0.25s ease;
-  opacity: 0.75;
+.cursor-logo img {
+  display: block;
+  transform-origin: 50% 12%;
+  animation: cursor-arcoiris 3s linear infinite;
+  transition: transform 0.18s cubic-bezier(.2,.8,.2,1), opacity 0.15s ease;
 }
-.cursor-neon.cursor-neon-activo > span { transform: scale(1.45); opacity: 1; }
-@keyframes aro-gira { to { rotate: 360deg; } }
+@keyframes cursor-arcoiris {
+  from { filter: hue-rotate(0deg) drop-shadow(0 0 4px rgb(164 108 255 / 0.85)); }
+  to { filter: hue-rotate(360deg) drop-shadow(0 0 4px rgb(164 108 255 / 0.85)); }
+}
+/* Sobre un botón o enlace: más grande, inclinado como señalando y con más
+ * brillo; el giro de colores se acelera. */
+.cursor-logo[data-estado="boton"] img {
+  transform: rotate(-18deg) scale(1.3);
+  animation-duration: 1.2s;
+  animation-name: cursor-arcoiris-fuerte;
+}
+@keyframes cursor-arcoiris-fuerte {
+  from { filter: hue-rotate(0deg) drop-shadow(0 0 7px rgb(255 255 255 / 0.9)) drop-shadow(0 0 12px rgb(55 146 255 / 0.8)); }
+  to { filter: hue-rotate(360deg) drop-shadow(0 0 7px rgb(255 255 255 / 0.9)) drop-shadow(0 0 12px rgb(55 146 255 / 0.8)); }
+}
+.cursor-logo.cursor-logo-aprieta img { transform: rotate(-18deg) scale(0.85); }
+.cursor-logo[data-estado="texto"] img,
+.cursor-logo[data-estado="fuera"] img { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

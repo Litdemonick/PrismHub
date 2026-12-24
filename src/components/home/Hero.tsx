@@ -140,7 +140,7 @@ export default function Hero() {
             <Dato valor={extensiones != null ? String(extensiones) : '—'} etiqueta={t('hero.stat.extensions')} />
             <Dato
               valor={
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex flex-col items-center gap-1 sm:flex-row sm:gap-1.5">
                   <WindowsIcon className="h-4 w-4" />
                   Windows
                 </span>
@@ -175,9 +175,9 @@ export default function Hero() {
 function Dato({ valor, etiqueta }: { valor: React.ReactNode; etiqueta: string }) {
   return (
     <div
-      className="surface tarjeta-viva rounded-2xl px-3 py-3 text-center lg:text-left"
+      className="surface tarjeta-viva min-w-0 rounded-2xl px-2 py-3 text-center sm:px-3 lg:text-left"
     >
-      <div className="font-[family-name:var(--font-display)] text-lg font-bold sm:text-xl">{valor}</div>
+      <div className="break-words font-[family-name:var(--font-display)] text-base font-bold leading-tight min-[400px]:text-lg sm:text-xl">{valor}</div>
       <div className="mt-0.5 text-[11px] leading-tight" style={{ color: 'var(--text-faint)' }}>
         {etiqueta}
       </div>

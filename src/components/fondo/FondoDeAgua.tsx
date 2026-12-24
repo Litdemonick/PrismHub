@@ -36,7 +36,17 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }
 `;
 
 const FRAGMENTOS = `
+// Precisión alta siempre que la placa la tenga. En un celular "mediump" es
+// de 16 bits: los cálculos de la luz (números cerca de 250) y el tiempo se
+// redondeaban a saltos y el agua salía en bloques, como píxeles gigantes.
+// En PC mediump ya es de 32 bits, por eso allá se veía bien.
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#define DESPLAZO 250.0
+#else
 precision mediump float;
+#define DESPLAZO 12.0
+#endif
 uniform vec2 uRes;      // tamaño en píxeles CSS
 uniform float uEscala;  // píxeles del lienzo por píxel CSS
 uniform float uTiempo;
@@ -49,7 +59,7 @@ const float TAU = 6.28318530718;
 
 // Cáusticas: la luz que se concentra en líneas al atravesar la superficie.
 float caustica(vec2 uv, float t) {
-  vec2 p = mod(uv * TAU, TAU) - 250.0;
+  vec2 p = mod(uv * TAU, TAU) - DESPLAZO;
   vec2 i = p;
   float c = 1.0;
   float fuerza = 0.005;
@@ -130,6 +140,9 @@ function compilar(gl: WebGLRenderingContext, tipo: number, fuente: string) {
   gl.shaderSource(s, fuente);
   gl.compileShader(s);
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    // Queda en la consola por qué: sin esto, el agua cae al degradado de
+    // respaldo sin decir nada.
+    console.warn('FondoDeAgua: no compiló el shader —', gl.getShaderInfoLog(s));
     gl.deleteShader(s);
     return null;
   }
@@ -141,11 +154,16 @@ const esClaro = () => document.documentElement.getAttribute('data-theme') === 'l
 export default function FondoDeAgua() {
   const lienzo = useRef<HTMLCanvasElement>(null);
   const [sinWebGL, setSinWebGL] = useState(false);
+  // Android le quita el contexto de WebGL a la página cuando la app se va
+  // al fondo o le falta memoria. Cada vez que el sistema lo devuelve, se
+  // arma todo de nuevo sobre un lienzo nuevo (la clave del <canvas>).
+  const [generacion, setGeneracion] = useState(0);
 
   useEffect(() => {
     const canvas = lienzo.current;
     if (!canvas) return;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (gl?.isContextLost()) return;
     const vs = gl && compilar(gl, gl.VERTEX_SHADER, VERTICES);
     const fs = gl && compilar(gl, gl.FRAGMENT_SHADER, FRAGMENTOS);
     const prog = gl && vs && fs ? gl.createProgram() : null;
@@ -203,8 +221,12 @@ export default function FondoDeAgua() {
     };
     medir();
 
+    // Sin precisión alta, un reloj que crece sin parar pierde decimales y
+    // la animación se volvería a saltos: ahí se reinicia cada 2 minutos.
+    const alta = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    const periodo = alta && alta.precision > 0 ? Infinity : 120;
     const inicio = performance.now();
-    const ahora = () => (performance.now() - inicio) / 1000;
+    const ahora = () => ((performance.now() - inicio) / 1000) % periodo;
     const ondas = new Float32Array(MAX_ONDAS * 4);
     let proxima = 0;
     let mouse = [anchoCss / 2, altoCss * 0.3];
@@ -316,8 +338,24 @@ export default function FondoDeAgua() {
         window.removeEventListener('resize', alRedimensionar);
         window.removeEventListener('scroll', alScroll);
         vigiaTema.disconnect();
+        gl.deleteProgram(prog);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+        gl.deleteBuffer(buf);
       };
     }
+
+    // Si el sistema quita el contexto, se para todo y se espera a que lo
+    // devuelva; preventDefault es lo que le pide al navegador devolverlo.
+    function alPerderContexto(e: Event) {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+    }
+    function alRecuperarContexto() {
+      setGeneracion((g) => g + 1);
+    }
+    canvas.addEventListener('webglcontextlost', alPerderContexto);
+    canvas.addEventListener('webglcontextrestored', alRecuperarContexto);
 
     // Sin mouse no hay nada que seguir: las ondas salen solo al tocar.
     if (!esTactil) window.addEventListener('pointermove', alMover, { passive: true });
@@ -329,9 +367,18 @@ export default function FondoDeAgua() {
       window.removeEventListener('pointermove', alMover);
       window.removeEventListener('pointerdown', alTocar);
       vigiaTema.disconnect();
+      // Soltar lo que se creó en la placa. (No se suelta el contexto: React
+      // en desarrollo vuelve a montar sobre el mismo lienzo y lo encontraría
+      // perdido.)
+      canvas.removeEventListener('webglcontextlost', alPerderContexto);
+      canvas.removeEventListener('webglcontextrestored', alRecuperarContexto);
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      gl.deleteBuffer(buf);
     };
-  }, []);
+  }, [generacion]);
 
   if (sinWebGL) return <div aria-hidden="true" className="agua-respaldo pointer-events-none fixed inset-0 -z-20" />;
-  return <canvas ref={lienzo} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] w-full" />;
+  return <canvas key={generacion} ref={lienzo} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] w-full" />;
 }

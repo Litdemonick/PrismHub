@@ -46,11 +46,11 @@ export default function RequirementsTable({ compact = false }: { compact?: boole
       <motion.div {...fadeUp} className="surface overflow-x-auto rounded-2xl">
         <div className="grid grid-cols-3 text-sm">
           <div className="min-w-0 p-4" />
-          <div className="min-w-0 border-b border-l p-4 text-center font-semibold" style={{ borderColor: 'var(--border)' }}>
+          <div className="min-w-0 border-b border-l px-1.5 py-4 text-center text-xs font-semibold [overflow-wrap:anywhere] sm:p-4 sm:text-sm" style={{ borderColor: 'var(--border)' }}>
             {t('requirements.min')}
           </div>
           <div
-            className="min-w-0 border-b border-l p-4 text-center font-semibold"
+            className="min-w-0 border-b border-l px-1.5 py-4 text-center text-xs font-semibold [overflow-wrap:anywhere] sm:p-4 sm:text-sm"
             style={{ borderColor: 'var(--border)', color: 'var(--accent)' }}
           >
             {t('requirements.rec')}

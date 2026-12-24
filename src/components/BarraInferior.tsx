@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { BookOpen, CircleHelp, House, Puzzle, Scale, type LucideIcon } from 'lucide-react';
 import { useLang, type DictKey } from '../lib/i18n';
+import { subirSiYaEstas } from '../lib/navegacion';
 
 /** La navegación del celular, abajo y al alcance del pulgar, como en una
  * app de Android: cinco destinos con ícono y nombre, y una pastilla que se
@@ -40,6 +41,7 @@ export default function BarraInferior() {
             <li key={a} className="flex-1">
               <Link
                 to={a}
+                onClick={() => subirSiYaEstas(pathname, a)}
                 aria-current={activo ? 'page' : undefined}
                 className="flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors active:opacity-70"
                 style={{ color: activo ? 'var(--text)' : 'var(--text-muted)' }}
