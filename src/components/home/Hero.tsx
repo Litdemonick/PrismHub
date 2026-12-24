@@ -5,7 +5,6 @@ import { useLang } from '../../lib/i18n';
 import { APP_VERSION, detectPlatform, useExtensionCount, useLatestRelease } from '../../lib/githubRelease';
 import { WindowsIcon } from '../PlatformIcons';
 import Gorrito from '../navidad/Gorrito';
-import Paisaje from '../navidad/Paisaje';
 import { esNavidad } from '../../lib/temporada';
 import { Eyebrow } from './comun';
 
@@ -66,9 +65,8 @@ export default function Hero() {
   });
 
   return (
-    <section className="relative overflow-hidden px-5 pb-44 pt-10 sm:pb-56 md:px-10 md:pt-16 lg:pb-72">
+    <section className="relative overflow-hidden px-5 pb-20 pt-10 md:px-10 md:pt-16 lg:pb-28">
       <div className="grain absolute inset-x-0 top-0 h-[620px]" />
-      {navidad && <Paisaje />}
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6">
         <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
           <motion.div {...aparece(0)}>
