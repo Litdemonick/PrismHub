@@ -353,10 +353,12 @@ pre, code { font-family: var(--font-mono); }
 @keyframes girar { to { transform: rotate(360deg); } }
 
 /* ── Navidad: los focos de la guirnalda titilan en ondas ── */
-.foco { animation: titilar 2.4s ease-in-out infinite; }
+/* Solo se anima la opacidad (la resuelve la placa de video): animar el
+ * brillo (filter) repintaba los 28 focos en cada cuadro. */
+.foco { filter: drop-shadow(0 0 5px currentColor); animation: titilar 2.4s ease-in-out infinite; }
 @keyframes titilar {
-  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
-  50% { opacity: 0.35; filter: drop-shadow(0 0 1px currentColor); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 /* ── Logos que flotan en el agua: se mecen y abren ondas debajo ── */

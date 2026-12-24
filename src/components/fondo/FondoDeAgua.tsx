@@ -10,16 +10,25 @@ import { esLiviano, esTactil } from '../../lib/aparato';
  *   · el mouse deja ondas al moverse, y un clic (o un toque) una más fuerte;
  *   · al bajar por la página, el agua se corre con el scroll;
  *   · con la pestaña escondida no dibuja nada.
- * En un celular, una tablet o una PC modesta (ver lib/aparato) se ve igual
- * — las dos capas de luz, sin pausas al deslizar — pero a 30 cuadros.
- * Menos que media resolución escalonaba las líneas de luz (se veía
- * pixelado), y lo que trababa el scroll eran los desenfoques, no el agua.
- * Sin mouse, las ondas salen al tocar.
+ * Se ve igual en PC y en el celular: la resolución se calcula sobre los
+ * píxeles REALES de la pantalla (un celular tiene 3 por cada píxel CSS;
+ * medirla en píxeles CSS la dejaba al 15 % y se veía pixelada), con un tope
+ * por aparato y una calidad que se ajusta sola según los cuadros que
+ * logra. Sin mouse, las ondas salen al tocar.
  * Con "menos movimiento" pedido en el sistema se dibuja un solo cuadro
  * quieto. Sin WebGL queda un degradado del mismo color, nada se rompe. */
 
 const MAX_ONDAS = 10;
-const CUADROS_POR_SEGUNDO = esLiviano ? 30 : 40;
+/** Hasta 60 cuadros por segundo en cualquier aparato (en pantallas de
+ * 120 Hz se dibuja uno de cada dos). */
+const CUADRO_MINIMO_MS = 15;
+/** Tope de píxeles del lienzo: ningún aparato dibuja más que esto, por
+ * grande o densa que sea su pantalla. */
+const PIXELES_MAX = esLiviano ? 450_000 : 1_100_000;
+/** Calidad: qué fracción de los píxeles REALES de la pantalla (por lado)
+ * se dibujan. Arranca en el máximo y se ajusta sola (ver el bucle). */
+const CALIDAD_MAX = esLiviano ? 0.55 : 0.6;
+const CALIDAD_MIN = 0.22;
 
 const VERTICES = `
 attribute vec2 p;
@@ -28,7 +37,8 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }
 
 const FRAGMENTOS = `
 precision mediump float;
-uniform vec2 uRes;
+uniform vec2 uRes;      // tamaño en píxeles CSS
+uniform float uEscala;  // píxeles del lienzo por píxel CSS
 uniform float uTiempo;
 uniform float uScroll;
 uniform float uClaro;
@@ -54,7 +64,9 @@ float caustica(vec2 uv, float t) {
 }
 
 void main() {
-  vec2 px = gl_FragCoord.xy;
+  // Todo se calcula en píxeles CSS: el agua se ve igual a cualquier
+  // resolución del lienzo, y las ondas miden lo mismo en PC y celular.
+  vec2 px = gl_FragCoord.xy / uEscala;
   vec2 uv = px / uRes.y;
 
   // Las ondas que dejó el mouse: anillos que se abren y se apagan.
@@ -66,9 +78,9 @@ void main() {
     if (o.w <= 0.0 || edad < 0.0 || edad > 4.0) continue;
     vec2 d = px - o.xy;
     float dist = length(d);
-    float frente = edad * 240.0;
-    float anillo = exp(-pow((dist - frente) / 40.0, 2.0));
-    float ola = sin(dist * 0.09 - edad * 12.0) * anillo * exp(-edad * 1.1) * o.w;
+    float frente = edad * 400.0;
+    float anillo = exp(-pow((dist - frente) / 67.0, 2.0));
+    float ola = sin(dist * 0.054 - edad * 12.0) * anillo * exp(-edad * 1.1) * o.w;
     desvio += (dist > 0.0 ? d / dist : vec2(0.0)) * ola * 0.035;
     brillo += ola * 0.5;
   }
@@ -159,6 +171,7 @@ export default function FondoDeAgua() {
 
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const uRes = u('uRes');
+    const uEscala = u('uEscala');
     const uTiempo = u('uTiempo');
     const uScroll = u('uScroll');
     const uClaro = u('uClaro');
@@ -166,17 +179,27 @@ export default function FondoDeAgua() {
     const uOndas = u('uOndas');
 
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Algo más de media resolución: el agua es borrosa y la placa trabaja
-    // poco más de un tercio, sin que las líneas de luz se empasten.
-    const escala = esLiviano ? 0.5 : 0.6;
-    let ancho = 1;
-    let alto = 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    let calidad = CALIDAD_MAX;
+    let escala = 1; // píxeles del lienzo por píxel CSS
+    let anchoCss = 1;
+    let altoCss = 1;
+
     const medir = () => {
-      ancho = Math.max(1, Math.round(window.innerWidth * escala));
-      alto = Math.max(1, Math.round(window.innerHeight * escala));
-      canvas.width = ancho;
-      canvas.height = alto;
-      gl.viewport(0, 0, ancho, alto);
+      anchoCss = window.innerWidth;
+      // En el celular la barra de direcciones aparece y se esconde al
+      // deslizar: se toma la altura grande (100lvh) para no rehacer el
+      // lienzo con cada vaivén — rehacerlo era un tirón por vez.
+      altoCss = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      const tope = Math.sqrt(PIXELES_MAX / (anchoCss * altoCss));
+      escala = Math.min(calidad * dpr, tope);
+      const ancho = Math.max(1, Math.round(anchoCss * escala));
+      const alto = Math.max(1, Math.round(altoCss * escala));
+      if (canvas.width !== ancho || canvas.height !== alto) {
+        canvas.width = ancho;
+        canvas.height = alto;
+        gl.viewport(0, 0, ancho, alto);
+      }
     };
     medir();
 
@@ -184,18 +207,17 @@ export default function FondoDeAgua() {
     const ahora = () => (performance.now() - inicio) / 1000;
     const ondas = new Float32Array(MAX_ONDAS * 4);
     let proxima = 0;
-    let mouse = [ancho / 2, alto * 0.7];
+    let mouse = [anchoCss / 2, altoCss * 0.3];
     let ultimaOnda = { x: -999, y: -999, t: -1 };
 
-    const agregarOnda = (xCss: number, yCss: number, fuerza: number) => {
-      const x = xCss * escala;
-      const y = alto - yCss * escala; // WebGL cuenta desde abajo
-      ondas.set([x, y, ahora(), fuerza], proxima * 4);
+    // Ondas y mouse se guardan en píxeles CSS (y desde abajo, como WebGL).
+    const agregarOnda = (x: number, y: number, fuerza: number) => {
+      ondas.set([x, altoCss - y, ahora(), fuerza], proxima * 4);
       proxima = (proxima + 1) % MAX_ONDAS;
     };
 
     const alMover = (e: PointerEvent) => {
-      mouse = [e.clientX * escala, alto - e.clientY * escala];
+      mouse = [e.clientX, altoCss - e.clientY];
       const t = ahora();
       const lejos = Math.hypot(e.clientX - ultimaOnda.x, e.clientY - ultimaOnda.y);
       if (lejos > 70 && t - ultimaOnda.t > 0.12) {
@@ -213,7 +235,8 @@ export default function FondoDeAgua() {
     vigiaTema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     function dibujar(t: number) {
-      gl!.uniform2f(uRes, ancho, alto);
+      gl!.uniform2f(uRes, anchoCss, altoCss);
+      gl!.uniform1f(uEscala, escala);
       gl!.uniform1f(uTiempo, t);
       gl!.uniform1f(uScroll, window.scrollY);
       gl!.uniform1f(uClaro, claro);
@@ -222,18 +245,65 @@ export default function FondoDeAgua() {
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     }
 
+    // Calidad que se ajusta sola: cada 45 cuadros mira cuánto tardaron en
+    // promedio. Si el aparato no llega a ~48 cuadros por segundo, baja la
+    // resolución un 15 %; si va sobrado dos tandas seguidas, la sube un 10 %
+    // hasta el máximo. Así un celular potente se ve nítido y uno modesto
+    // sigue fluido, sin adivinar por el modelo.
     let raf = 0;
     let ultimo = 0;
-    const paso = 1000 / CUADROS_POR_SEGUNDO;
+    let suma = 0;
+    let cuadros = 0;
+    let sobrado = 0;
+    const ajustar = (promedio: number) => {
+      if (promedio > 21 && calidad > CALIDAD_MIN) {
+        calidad = Math.max(CALIDAD_MIN, calidad * 0.85);
+        sobrado = 0;
+        medir();
+      } else if (promedio < 17.5 && calidad < CALIDAD_MAX) {
+        sobrado += 1;
+        if (sobrado >= 2) {
+          calidad = Math.min(CALIDAD_MAX, calidad * 1.1);
+          sobrado = 0;
+          medir();
+        }
+      } else {
+        sobrado = 0;
+      }
+    };
     const bucle = (ms: number) => {
       raf = requestAnimationFrame(bucle);
-      if (document.hidden || ms - ultimo < paso) return;
+      if (document.hidden) {
+        ultimo = 0;
+        return;
+      }
+      const dt = ms - ultimo;
+      if (ultimo && dt < CUADRO_MINIMO_MS) return;
+      // Una pausa larga (pestaña que vuelve, aparato que despierta) no
+      // cuenta como lentitud.
+      if (ultimo && dt < 250) {
+        suma += dt;
+        cuadros += 1;
+        if (cuadros === 45) {
+          ajustar(suma / cuadros);
+          suma = 0;
+          cuadros = 0;
+        }
+      }
       ultimo = ms;
       dibujar(ahora());
     };
 
+    // Solo se rehace el lienzo si cambia el ancho (girar el teléfono,
+    // achicar la ventana) o la altura de verdad, no por la barra de Chrome.
+    let anchoAntes = window.innerWidth;
     const alRedimensionar = () => {
-      medir();
+      const cambioAncho = window.innerWidth !== anchoAntes;
+      const crecio = window.innerHeight > altoCss;
+      if (!esTactil || cambioAncho || crecio) {
+        anchoAntes = window.innerWidth;
+        medir();
+      }
       if (quieto) dibujar(0);
     };
     window.addEventListener('resize', alRedimensionar);
@@ -263,5 +333,5 @@ export default function FondoDeAgua() {
   }, []);
 
   if (sinWebGL) return <div aria-hidden="true" className="agua-respaldo pointer-events-none fixed inset-0 -z-20" />;
-  return <canvas ref={lienzo} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 h-full w-full" />;
+  return <canvas ref={lienzo} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] w-full" />;
 }

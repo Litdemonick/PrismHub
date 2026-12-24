@@ -46,7 +46,7 @@ export default function Nieve() {
       // pantalla de un celular multiplica por 3 o 4 los píxeles a pintar.
       const dpr = esLiviano ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       ancho = window.innerWidth;
-      alto = window.innerHeight;
+      alto = Math.max(window.innerHeight, document.documentElement.clientHeight);
       canvas.width = ancho * dpr;
       canvas.height = alto * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -56,7 +56,8 @@ export default function Nieve() {
 
     const dibujar = (t: number) => {
       cuadro = requestAnimationFrame(dibujar);
-      if (t - ultimo < 33) return;
+      // Hasta 60 cuadros: a 30 la caída se veía a saltitos en el celular.
+      if (t - ultimo < 15) return;
       const paso = Math.min((t - ultimo) / 16.7, 3);
       ultimo = t;
       ctx.clearRect(0, 0, ancho, alto);
@@ -84,13 +85,24 @@ export default function Nieve() {
       }
     };
 
-    medir();
+    // En el celular la barra de direcciones aparece y se esconde al
+    // deslizar, y eso es un "resize": rehacer la nieve con cada vaivén hacía
+    // saltar todos los copos. Solo se rehace si cambia el ancho o la altura
+    // crece de verdad (girar el teléfono, achicar la ventana).
+    let anchoAntes = 0;
+    const alRedimensionar = () => {
+      if (window.innerWidth === anchoAntes && window.innerHeight <= alto) return;
+      anchoAntes = window.innerWidth;
+      medir();
+    };
+
+    alRedimensionar();
     cuadro = requestAnimationFrame(dibujar);
-    window.addEventListener('resize', medir);
+    window.addEventListener('resize', alRedimensionar);
     document.addEventListener('visibilitychange', alCambiarVisibilidad);
     return () => {
       cancelAnimationFrame(cuadro);
-      window.removeEventListener('resize', medir);
+      window.removeEventListener('resize', alRedimensionar);
       document.removeEventListener('visibilitychange', alCambiarVisibilidad);
     };
   }, []);
@@ -99,7 +111,7 @@ export default function Nieve() {
     <canvas
       ref={lienzo}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 h-full w-full"
+      className="pointer-events-none fixed left-0 top-0 z-40 h-[100lvh] w-full"
     />
   );
 }

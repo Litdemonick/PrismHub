@@ -66,7 +66,7 @@ export default function LogosEnElAgua() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 -z-10 h-[100lvh] w-full overflow-hidden">
       {LOGOS.map((l, i) => (
         <div
           key={`${l.x}-${l.y}`}
