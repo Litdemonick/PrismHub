@@ -54,11 +54,11 @@ const copy = {
     faqs: [
       {
         q: '¿Qué es PrismHub?',
-        a: 'Una aplicación multiplataforma (Windows y Android; Linux sin verificar todavía) para ver anime, series y películas, y leer manga. Todo el contenido sale de prism+, el repositorio oficial de extensiones — no es algo que cada usuario arme por su cuenta.',
+        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows; Android se está rediseñando y Linux todavía está sin verificar. Todo el contenido sale de prism+, el repositorio oficial de extensiones — no es algo que cada usuario arme por su cuenta.',
       },
       {
-        q: '¿Es compatible con Windows, Linux y Android?',
-        a: 'Windows y Android sí, con instalador propio: por consola o instalador .exe en Windows, APK en Android. Linux todavía está sin verificar y por ahora no se puede instalar. El APK Universal sirve para teléfono y tablet. La versión para Android TV está en pausa por ahora.',
+        q: '¿En qué sistemas se puede instalar?',
+        a: 'Hoy, en Windows 10 y 11 (64 bits): por consola o con el instalador .exe. Android se está rediseñando y vuelve cuando esté terminado y probado. Linux todavía está sin verificar y por ahora no se puede instalar. Android TV sigue en pausa.',
       },
       {
         q: '¿En qué idioma está el contenido?',
@@ -82,11 +82,11 @@ const copy = {
       },
       {
         q: '¿Necesito internet todo el tiempo?',
-        a: 'Sí para ver o buscar contenido nuevo, porque se transmite en vivo desde cada sitio — no hay descargas para ver sin conexión. Sin internet, la app te avisa en vez de quedarse esperando: podés seguir viendo tu historial y favoritos guardados una vez que vuelva la conexión.',
+        a: 'Para ver o buscar contenido nuevo, sí: se transmite en vivo desde cada sitio. Pero podés descargar episodios y capítulos (eligiendo servidor y calidad) y verlos o leerlos sin conexión desde la sección Descargas. Sin internet, la app te avisa en vez de quedarse esperando y te muestra lo que ya descargaste.',
       },
       {
         q: '¿Cómo actualizo la app?',
-        a: 'Si ya la tenés instalada, la propia app te avisa cuando hay una versión nueva y te ofrece actualizar con un botón, sin salir de ahí. Si preferís hacerlo por consola (Windows/Linux) o bajando el instalador de nuevo, también funciona — es la misma versión, dos caminos.',
+        a: 'Si ya la tenés instalada, la propia app te avisa cuando hay una versión nueva y te ofrece actualizar con un botón, sin salir de ahí. Si preferís hacerlo por consola o bajando el instalador de nuevo, también funciona — es la misma versión, dos caminos.',
       },
       {
         q: '¿Cómo la desinstalo?',
@@ -98,11 +98,11 @@ const copy = {
       },
       {
         q: '¿PrismHub cobra algo o guarda mis datos?',
-        a: 'No. No hay cuentas, ni pagos, ni servidores propios registrando qué mirás — el historial y los favoritos viven en el aparato donde los usás. El código es público, así que esto se puede verificar leyéndolo, no hay que confiar a ciegas.',
+        a: 'No. No hay cuentas, ni pagos, ni servidores propios registrando qué mirás — el historial, los favoritos y los perfiles viven en el aparato donde los usás. Las extensiones, que son las que hablan con cada sitio, son públicas: se puede leer exactamente qué piden y a dónde.',
       },
       {
         q: '¿Por qué confiar en PrismHub si no tiene firma digital todavía?',
-        a: 'Porque el código es completamente auditable: cualquiera puede leerlo, compilarlo desde cero y comparar el resultado. La firma digital es un trámite pago que todavía no se hizo, no una garantía de seguridad en sí misma — la garantía real es que no hay nada escondido, y está publicado para probarlo.',
+        a: 'Porque la parte que habla con cada sitio —las extensiones de prism+— es pública y se puede leer entera, y la app no pide cuentas, datos ni pagos. La firma digital es un trámite pago que todavía no se hizo, no una garantía de seguridad en sí misma. Si algo te parece raro, el soporte está abierto: Issues, Discord o correo.',
       },
     ],
     tutorialsTitle: 'Tutoriales paso a paso',
@@ -128,12 +128,10 @@ const copy = {
       },
       {
         Icon: AndroidIcon,
-        title: 'Instalar en Android',
+        title: 'Android: en rediseño',
         steps: [
-          'Descargá el APK Universal desde la página de Android.',
-          'Habilitá "Orígenes desconocidos" cuando el sistema lo pida (solo la primera vez).',
-          'Abrí el archivo descargado. Si Play Protect avisa "esta app puede dañar tu dispositivo", tocá "Más detalles" → "Instalar de todas formas" — es el aviso genérico para cualquier app sin firmar de Google, no un análisis real.',
-          'Confirmá la instalación.',
+          'La app de Android se está rediseñando, así que por ahora no se puede instalar desde la página.',
+          'Cuando el rediseño esté terminado y probado, acá van a estar los pasos para instalarla.',
         ],
       },
       {
@@ -141,15 +139,14 @@ const copy = {
         title: 'Actualizar a la última versión',
         steps: [
           'Si ya la tenés instalada y abierta: la propia app avisa cuando hay una versión nueva y ofrece actualizar con un botón, ahí mismo.',
-          'Por consola en Windows o Linux: corré el mismo comando de instalación de arriba y elegí la opción [2] Actualizar en el menú.',
-          'En Android: descargá el APK de nuevo desde la página y abrilo — se instala encima de la versión anterior, sin borrar historial ni favoritos.',
+          'Por consola en Windows: corré el mismo comando de instalación de arriba y elegí la opción [2] Actualizar en el menú.',
         ],
       },
       {
         Icon: Trash2,
         title: 'Desinstalar',
         steps: [
-          'En Windows o Linux: corré el mismo comando de instalación y elegí la opción [3] Desinstalar en el menú.',
+          'En Windows: corré el mismo comando de instalación y elegí la opción [3] Desinstalar en el menú, o desde Configuración → Aplicaciones.',
           'En Android: mantené presionado el ícono de la app y elegí desinstalar, o andá a Ajustes → Aplicaciones → PrismHub → Desinstalar.',
         ],
       },
@@ -164,11 +161,11 @@ const copy = {
     faqs: [
       {
         q: 'What is PrismHub?',
-        a: 'A cross-platform app (Windows and Android; Linux not verified yet) for watching anime, series and movies, and reading manga. All the content comes from prism+, the official extensions repository — it\'s not something each user assembles on their own.',
+        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows; Android is being redesigned and Linux isn\'t verified yet. All the content comes from prism+, the official extensions repository — it\'s not something each user assembles on their own.',
       },
       {
-        q: 'Does it support Windows, Linux and Android?',
-        a: "Windows and Android yes, with their own installer: via console or a .exe installer on Windows, an APK on Android. Linux isn't verified yet and can't be installed for now. The Universal APK works on phone and tablet. The Android TV version is on hold for now.",
+        q: 'Which systems can I install it on?',
+        a: "Today, Windows 10 and 11 (64-bit): via console or with the .exe installer. Android is being redesigned and comes back once it's finished and tested. Linux isn't verified yet and can't be installed for now. Android TV stays on hold.",
       },
       {
         q: 'What language is the content in?',
@@ -192,11 +189,11 @@ const copy = {
       },
       {
         q: 'Do I need internet all the time?',
-        a: "Yes to watch or search for new content, since it streams live from each site — there are no offline downloads. Without internet, the app tells you instead of hanging: you can still browse your saved history and favorites once the connection is back.",
+        a: "To watch or search for new content, yes: it streams live from each site. But you can download episodes and chapters (picking server and quality) and watch or read them offline from the Downloads section. Without internet, the app tells you instead of hanging and shows you what you've already downloaded.",
       },
       {
         q: 'How do I update the app?',
-        a: "If it's already installed, the app itself notifies you when a new version is out and offers to update with a button, without leaving it. If you'd rather do it via console (Windows/Linux) or by downloading the installer again, that works too — same version, two paths.",
+        a: "If it's already installed, the app itself notifies you when a new version is out and offers to update with a button, without leaving it. If you'd rather do it via console or by downloading the installer again, that works too — same version, two paths.",
       },
       {
         q: 'How do I uninstall it?',
@@ -208,11 +205,11 @@ const copy = {
       },
       {
         q: 'Does PrismHub charge anything or store my data?',
-        a: "No. There are no accounts, no payments, and no servers of ours logging what you watch — history and favorites live on the device you use them on. The code is public, so this can be checked by reading it, not taken on faith.",
+        a: "No. There are no accounts, no payments, and no servers of ours logging what you watch — history, favorites and profiles live on the device you use them on. Extensions, the part that talks to each site, are public: you can read exactly what they request and where.",
       },
       {
         q: "Why trust PrismHub if it doesn't have a digital signature yet?",
-        a: "Because the code is fully auditable: anyone can read it, build it from scratch and compare the result. A digital signature is a paid step that hasn't happened yet, not a security guarantee in itself — the real guarantee is that nothing is hidden, and it's published so that can be checked.",
+        a: "Because the part that talks to each site —the prism+ extensions— is public and can be read in full, and the app asks for no accounts, data or payments. A digital signature is a paid step that hasn't happened yet, not a security guarantee in itself. If something looks off, support is open: Issues, Discord or email.",
       },
     ],
     tutorialsTitle: 'Step-by-step tutorials',
@@ -238,12 +235,10 @@ const copy = {
       },
       {
         Icon: AndroidIcon,
-        title: 'Install on Android',
+        title: 'Android: being redesigned',
         steps: [
-          'Download the Universal APK from the Android page.',
-          'Enable "Unknown sources" when the system asks (only the first time).',
-          'Open the downloaded file. If Play Protect warns "this app can harm your device", tap "More details" → "Install anyway" — that\'s Google\'s generic warning for any unsigned app, not a real scan result.',
-          'Confirm the install.',
+          "The Android app is being redesigned, so it can't be installed from the site for now.",
+          "Once the redesign is finished and tested, the install steps will be here.",
         ],
       },
       {
@@ -251,15 +246,14 @@ const copy = {
         title: 'Update to the latest version',
         steps: [
           "If it's already installed and open: the app itself notifies you when a new version is out and offers to update with a button, right there.",
-          'Via console on Windows or Linux: run the same install command above and choose option [2] Update in the menu.',
-          "On Android: download the APK again from the page and open it — it installs over the previous version, without deleting history or favorites.",
+          'Via console on Windows: run the same install command above and choose option [2] Update in the menu.',
         ],
       },
       {
         Icon: Trash2,
         title: 'Uninstall',
         steps: [
-          'On Windows or Linux: run the same install command and choose option [3] Uninstall in the menu.',
+          'On Windows: run the same install command and choose option [3] Uninstall in the menu, or go to Settings → Apps.',
           'On Android: long-press the app icon and choose uninstall, or go to Settings → Apps → PrismHub → Uninstall.',
         ],
       },

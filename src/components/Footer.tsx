@@ -19,8 +19,6 @@ export default function Footer() {
       title: t('footer.install'),
       links: [
         { label: t('platforms.windows'), to: '/windows' },
-        { label: t('platforms.linux'), to: '/linux' },
-        { label: t('platforms.android'), to: '/android' },
         { label: t('footer.allReleases'), to: 'https://github.com/Litdemonick/PrismHub/releases', external: true },
       ],
     },
@@ -41,7 +39,7 @@ export default function Footer() {
         <div className="mb-12 grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-2.5">
-              <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="PrismHub" className="h-8 w-8 rounded-lg" />
+              <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="PrismHub" className="h-9 w-9 rounded-[10px]" />
               <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-tight">PrismHub</span>
             </div>
             <p className="max-w-[220px] text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>

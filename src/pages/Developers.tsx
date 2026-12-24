@@ -11,6 +11,7 @@ const template = `// ==PrismHubExtension==
 // @license      MIT
 // @package      com.tudominio.miextension
 // @type         bangumi
+// @contentKind  anime
 // @webSite      https://sitio.com
 // ==/PrismHubExtension==
 
@@ -58,7 +59,8 @@ const failover = `async watch(url) {
 const extensionTypes = [
   { type: 'bangumi', watch: "{ type: 'hls'|'mp4', url, headers }" },
   { type: 'manga', watch: "{ urls: ['img1', 'img2'], headers }" },
-  { type: 'fikushon', watch: "{ title, content: ['párrafo...'] }" },
+  { type: 'mixed', watch: 'vídeo + lectura en la misma extensión' },
+  { type: 'live', watch: 'schedule() · channels() · resolveSignal(id)' },
 ];
 
 const copy = {
@@ -70,7 +72,7 @@ const copy = {
     repoLink: 'github.com/Litdemonick/prism-plus →',
     templateTitle: 'Plantilla base',
     typesTitle: 'Tipos de extensión (@type)',
-    typeLabels: { bangumi: 'Anime / Series', manga: 'Manga / Cómic', fikushon: 'Novela' } as Record<string, string>,
+    typeLabels: { bangumi: 'Anime / Películas y series', manga: 'Manga / Cómic', mixed: 'Mixta', live: 'En vivo' } as Record<string, string>,
     failoverTitle: 'Varios servidores por episodio',
     failoverDesc: 'El reproductor lee X-Servers y arma la lista sola — cambiar de uno a otro es un toque del usuario, nunca algo que la app decida por su cuenta.',
     contributeTitle: 'Cómo contribuir',
@@ -89,7 +91,7 @@ const copy = {
     repoLink: 'github.com/Litdemonick/prism-plus →',
     templateTitle: 'Base template',
     typesTitle: 'Extension types (@type)',
-    typeLabels: { bangumi: 'Anime / Series', manga: 'Manga / Comic', fikushon: 'Novel' } as Record<string, string>,
+    typeLabels: { bangumi: 'Anime / Movies & series', manga: 'Manga / Comic', mixed: 'Mixed', live: 'Live' } as Record<string, string>,
     failoverTitle: 'Several servers per episode',
     failoverDesc: 'The player reads X-Servers and builds the list on its own — switching from one to another is a tap from the user, never something the app decides by itself.',
     contributeTitle: 'How to contribute',

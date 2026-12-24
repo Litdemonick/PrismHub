@@ -5,9 +5,9 @@ import { useLang } from '../lib/i18n';
 const copy = {
   es: {
     badge: 'Antes de instalar — de parte del desarrollador',
-    trustTitle: '¿Windows o Android dicen que esta app puede ser peligrosa?',
+    trustTitle: '¿Windows dice que esta app puede ser peligrosa?',
     trustBody:
-      'Es un falso positivo, y tiene una explicación simple: el instalador todavía no tiene una firma digital (ese certificado cuesta dinero, y este proyecto no cobra nada). Sin firma, Windows (SmartScreen) y Android (Play Protect) desconfían de cualquier programa nuevo, lo hagan bien o mal.',
+      'Es un falso positivo, y tiene una explicación simple: el instalador todavía no tiene una firma digital (ese certificado cuesta dinero, y este proyecto no cobra nada). Sin firma, Windows (SmartScreen) desconfía de cualquier programa nuevo, lo haga bien o mal.',
     trustList: [
       'PrismHub no instala nada oculto ni recolecta datos de quien lo usa: no hay cuentas, no hay servidores propios registrando qué mirás.',
       'Todo el contenido sale de extensiones que leen sitios web públicos y lo unifican en una sola app — PrismHub no aloja ni distribuye nada por su cuenta.',
@@ -17,7 +17,7 @@ const copy = {
       'Nada de esto es un "confiá porque sí": las extensiones están publicadas para que cualquiera las revise, y el soporte —Issues, Discord, correo— está abierto de verdad. Y esto sigue siendo trabajo en curso — cada versión apunta a que la app sea cada vez más segura, no menos.',
     personalTitle: 'Un mensaje personal',
     personalBody:
-      'Este proyecto lo hago solo — programo, diseño y pruebo todo yo, a veces hasta tarde, para que la calidad y la estabilidad estén a la altura. Todavía es una beta: es funcional, pero seguro faltan cosas por pulir. Tu feedback y tu paciencia probando ayudan más de lo que parece, hasta que salga la primera versión 1.1.0.',
+      'Este proyecto lo hago solo — programo, diseño y pruebo todo yo, a veces hasta tarde, para que la calidad y la estabilidad estén a la altura. Todavía es una beta: es funcional, pero seguro faltan cosas por pulir. Tu feedback y tu paciencia probando ayudan más de lo que parece.',
     contactTitle: 'Reportá cualquier error, sin vueltas',
     contactEmail: 'Correo',
     contactIssues: 'Issues en GitHub',
@@ -26,9 +26,9 @@ const copy = {
   },
   en: {
     badge: 'Before installing — a note from the developer',
-    trustTitle: 'Does Windows or Android say this app might be dangerous?',
+    trustTitle: 'Does Windows say this app might be dangerous?',
     trustBody:
-      "It's a false positive, and the reason is simple: the installer doesn't have a digital signature yet (that certificate costs money, and this project charges nothing). Without a signature, Windows (SmartScreen) and Android (Play Protect) distrust any new program, good or bad.",
+      "It's a false positive, and the reason is simple: the installer doesn't have a digital signature yet (that certificate costs money, and this project charges nothing). Without a signature, Windows (SmartScreen) distrusts any new program, good or bad.",
     trustList: [
       "PrismHub doesn't install anything hidden or collect data from whoever uses it: no accounts, no servers of ours logging what you watch.",
       "All content comes from extensions that read public websites and bring it together in one app — PrismHub doesn't host or distribute anything on its own.",
@@ -38,7 +38,7 @@ const copy = {
       "None of this is a \"just trust me\": extensions are published so anyone can check them, and support —Issues, Discord, email— is genuinely open. And this is still ongoing work — every release aims to make the app more secure, never less.",
     personalTitle: 'A personal note',
     personalBody:
-      "I build this alone — I code, design and test everything myself, sometimes staying up late so the quality and stability hold up. It's still a beta: functional, but there's surely rough edges left. Your feedback and patience testing it help more than you'd think, until the first 1.1.0 release ships.",
+      "I build this alone — I code, design and test everything myself, sometimes staying up late so the quality and stability hold up. It's still a beta: functional, but there's surely rough edges left. Your feedback and patience testing it help more than you'd think.",
     contactTitle: 'Report any bug, no red tape',
     contactEmail: 'Email',
     contactIssues: 'GitHub Issues',

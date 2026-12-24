@@ -4,6 +4,7 @@ import { ArrowUpRight, Moon, Sun, Menu, X, Languages, Star } from 'lucide-react'
 import { useTheme } from '../lib/theme';
 import { useLang, type DictKey } from '../lib/i18n';
 import { useGithubStars } from '../lib/githubRelease';
+import Gorrito from './navidad/Gorrito';
 
 const items: { key: DictKey; to: string }[] = [
   { key: 'nav.home', to: '/' },
@@ -13,7 +14,7 @@ const items: { key: DictKey; to: string }[] = [
   { key: 'nav.license', to: '/license' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ navidad = false }: { navidad?: boolean }) {
   const { theme, toggle } = useTheme();
   const { lang, setLang, t } = useLang();
   const stars = useGithubStars();
@@ -21,9 +22,16 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="relative z-20 flex items-center justify-between gap-4 px-5 py-5 md:px-10 md:py-6">
-      <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
-        <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="PrismHub" className="h-8 w-8 rounded-lg" />
+    <nav className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 backdrop-blur-xl md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 72%, transparent)', borderColor: 'var(--border)' }}>
+      <Link to="/" className="group flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
+        <span className="relative block h-9 w-9">
+          <img
+            src={`${import.meta.env.BASE_URL}brand/logo.png`}
+            alt="PrismHub"
+            className="h-9 w-9 rounded-[10px] shadow-lg transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105"
+          />
+          {navidad && <Gorrito punta="24%" ancho="72%" inclinacion={-10} />}
+        </span>
         <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">
           PrismHub
         </span>

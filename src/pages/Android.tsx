@@ -1,254 +1,46 @@
-import { motion } from 'motion/react';
-import { Download, Settings2, ShieldCheck, FolderDown, AlertTriangle, Tv, Lock } from 'lucide-react';
-import Layout from '../components/Layout';
-import DeveloperNote from '../components/DeveloperNote';
+import { Clock, Tv } from 'lucide-react';
+import PlataformaBloqueada from '../components/PlataformaBloqueada';
 import { AndroidIcon } from '../components/PlatformIcons';
 import { useLang } from '../lib/i18n';
-import {
-  useLatestRelease,
-  formatSize,
-  getAndroidDownloadHref,
-  getAndroidAsset,
-  useArquitecturaAndroid,
-  formatDate,
-  type AndroidVariant,
-} from '../lib/githubRelease';
 
+// Android se está REDISEÑANDO: esta página no ofrece ningún APK mientras
+// tanto. La instalación vuelve cuando el rediseño esté terminado y probado
+// (la versión anterior de esta página, con los APK por arquitectura, quedó
+// en el historial del repo para recuperarla entonces).
 const copy = {
   es: {
-    title: 'Instalar en Android',
-    tvTitle: 'Android TV — en pausa',
-    tvDesc:
-      'Por ahora no se ofrece para televisor: esa versión no se está probando ni corrigiendo. Cuando vuelva, las instrucciones para instalarla van a estar acá.',
-    beforeTitle: 'Antes de instalar',
-    installTitle: 'Instalar',
-    mainLabel: 'Universal (todos los aparatos)',
-    mainLabelDetectado: 'Descargar para tu celular',
-    version: 'Versión',
-    publicada: 'publicada el',
-    trabada: '¿La descarga se queda trabada? Abrí esta página en Chrome (no desde el navegador de adentro de WhatsApp, Telegram u otra app) y tocá de nuevo. Si igual no avanza, probá el botón de tu arquitectura de abajo: pesa casi un tercio.',
-    androidVersion: 'Android 7.0 o superior · sin Google Play',
-    otherArch: 'Otras arquitecturas — para instalar el archivo más liviano y específico de tu aparato:',
-    variants: [
-      { label: 'ARM64 (arm64-v8a)', hint: 'celulares y tablets nuevos, desde 2017 en adelante', key: 'arm64-v8a' as AndroidVariant },
-      { label: 'ARM32 (armeabi-v7a)', hint: 'celulares viejos, de antes de 2017', key: 'armeabi-v7a' as AndroidVariant },
-      { label: 'x86_64', hint: 'PCs con Android, tablets Intel/AMD o emuladores (BlueStacks, etc.)', key: 'x86_64' as AndroidVariant },
-    ],
-    steps: [
-      {
-        Icon: Settings2,
-        title: 'Habilitá "Orígenes desconocidos"',
-        desc: 'Ajustes → Seguridad (o Aplicaciones) → permitir instalar desde el navegador/archivos. Android lo pide solo la primera vez.',
-      },
-      {
-        Icon: FolderDown,
-        title: 'Descargá el APK correcto',
-        desc: 'arm64-v8a cubre casi todos los celulares desde 2017. Si no arranca, probá armeabi-v7a.',
-      },
-      {
-        Icon: AlertTriangle,
-        title: '¿Play Protect dice "esta app puede dañar tu dispositivo"?',
-        desc: 'Es el aviso genérico para cualquier app sin firmar de Google — no un análisis real. Tocá "Más detalles" (o los tres puntitos) → "Instalar de todas formas".',
-      },
-      {
-        Icon: ShieldCheck,
-        title: 'Instalá y listo',
-        desc: 'Abrí el archivo descargado y confirmá — sin Play Store, sin cuentas, sin anuncios.',
-      },
-    ],
+    title: 'PrismHub en Android',
+    badge: 'Próximamente',
+    body: 'La app de Android se está rediseñando, así que por ahora no se puede instalar desde acá. Vuelve cuando el rediseño esté terminado y probado — mientras tanto, PrismHub está disponible en Windows.',
+    tv: 'Android TV sigue en pausa: no se está probando ni corrigiendo por ahora.',
+    back: 'Ver dónde se puede instalar',
   },
   en: {
-    title: 'Install on Android',
-    tvTitle: 'Android TV — on hold',
-    tvDesc:
-      "It isn't offered for TVs right now: that version isn't being tested or fixed. When it's back, the install instructions will be here.",
-    beforeTitle: 'Before installing',
-    installTitle: 'Install',
-    mainLabel: 'Universal (any device)',
-    mainLabelDetectado: 'Download for your phone',
-    version: 'Version',
-    publicada: 'released on',
-    trabada: "Is the download stuck? Open this page in Chrome (not in the built-in browser of WhatsApp, Telegram or another app) and tap again. If it still won't move, try your architecture's button below — it's about a third of the size.",
-    androidVersion: 'Android 7.0 or later · no Google Play',
-    otherArch: 'Other architectures — for the lightest file matching your specific device:',
-    variants: [
-      { label: 'ARM64 (arm64-v8a)', hint: 'new phones and tablets, from 2017 onward', key: 'arm64-v8a' as AndroidVariant },
-      { label: 'ARM32 (armeabi-v7a)', hint: 'older phones, from before 2017', key: 'armeabi-v7a' as AndroidVariant },
-      { label: 'x86_64', hint: 'Android PCs, Intel/AMD tablets, or emulators (BlueStacks, etc.)', key: 'x86_64' as AndroidVariant },
-    ],
-    steps: [
-      {
-        Icon: Settings2,
-        title: 'Enable "Unknown sources"',
-        desc: 'Settings → Security (or Apps) → allow installing from your browser/files app. Android only asks once.',
-      },
-      {
-        Icon: FolderDown,
-        title: 'Download the right APK',
-        desc: "arm64-v8a covers almost every phone from 2017 onward. If it won't launch, try armeabi-v7a.",
-      },
-      {
-        Icon: AlertTriangle,
-        title: 'Does Play Protect say "this app can harm your device"?',
-        desc: "That's Google's generic warning for any unsigned app — not a real scan result. Tap \"More details\" (or the three-dot menu) → \"Install anyway\".",
-      },
-      {
-        Icon: ShieldCheck,
-        title: 'Install and done',
-        desc: 'Open the downloaded file and confirm — no Play Store, no accounts, no ads.',
-      },
-    ],
+    title: 'PrismHub on Android',
+    badge: 'Coming soon',
+    body: "The Android app is being redesigned, so it can't be installed from here for now. It comes back once the redesign is finished and tested — meanwhile, PrismHub is available on Windows.",
+    tv: "Android TV stays on hold: it isn't being tested or fixed for now.",
+    back: 'See where it can be installed',
   },
 } as const;
 
 export default function Android() {
   const { lang } = useLang();
   const c = copy[lang];
-  const release = useLatestRelease();
-  // El botón principal: si el navegador dice qué procesador tiene el
-  // celular (ver useArquitecturaAndroid), el APK justo para él — casi un
-  // tercio del universal, que es la descarga que se trababa. Si no lo dice,
-  // el universal, que anda en cualquier aparato sin adivinar nada.
-  const arquitectura = useArquitecturaAndroid();
-  const variantePrincipal: AndroidVariant = arquitectura ?? 'auto';
-  const mainHref = getAndroidDownloadHref(release, variantePrincipal);
-  const mainAsset = getAndroidAsset(release, variantePrincipal);
-  const detectada = c.variants.find((v) => v.key === arquitectura);
-  const mainLabel = detectada ? `${c.mainLabelDetectado} (${detectada.label})` : c.mainLabel;
-  const otherVariants = c.variants.filter((v) => v.key !== arquitectura);
-
   return (
-    <Layout>
-      <section className="px-5 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-lg lg:max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto max-w-lg"
-          >
-            <div className="mb-6 flex items-center justify-center gap-2.5">
-              <span style={{ color: 'var(--accent)' }}>
-                <AndroidIcon className="h-6 w-6" />
-              </span>
-              <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">{c.title}</h1>
-            </div>
-
-            {/* Primero el aviso, después cómo instalar — mismo orden que
-                Windows y Linux. Se había quedado a medio mover acá. */}
-            <p
-              className="mb-3 text-center text-xs font-bold uppercase tracking-wide"
-              style={{ color: 'var(--accent)' }}
-            >
-              {c.beforeTitle}
-            </p>
-            <DeveloperNote />
-
-            <p
-              className="mb-3 mt-10 text-center text-xs font-bold uppercase tracking-wide"
-              style={{ color: 'var(--accent)' }}
-            >
-              {c.installTitle}
-            </p>
-
-            {/* Sin target="_blank": abrir la descarga en una pestaña nueva
-                dejaba en el celular una pantalla en blanco "cargando" que
-                parecía trabada. En la misma pestaña, el navegador la pasa
-                directo a su gestor de descargas. */}
-            <a
-              href={mainHref}
-              rel="noopener"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98]"
-              style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
-            >
-              <Download className="h-4 w-4 shrink-0" />
-              <span>{mainAsset?.size ? `${mainLabel} · ${formatSize(mainAsset.size)}` : mainLabel}</span>
-            </a>
-            {/* Qué versión se descarga — antes no se decía en ningún lado. */}
-            {release?.tag && (
-              <p className="mt-3 text-center text-sm font-semibold" style={{ color: 'var(--text)' }}>
-                {c.version} {release.tag.replace(/^v/, '')}
-                {release.publishedAt ? ` · ${c.publicada} ${formatDate(release.publishedAt)}` : ''}
-              </p>
-            )}
-            <p className="mt-1 text-center text-xs" style={{ color: 'var(--text-faint)' }}>{c.androidVersion}</p>
-            <p className="mt-3 text-center text-[11px] leading-relaxed" style={{ color: 'var(--text-faint)' }}>{c.trabada}</p>
-
-            {otherVariants.length > 0 && (
-              <div className="mt-5 flex flex-col gap-2">
-                <p className="text-center text-[11px]" style={{ color: 'var(--text-faint)' }}>{c.otherArch}</p>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {otherVariants.map((v) => {
-                    const href = getAndroidDownloadHref(release, v.key);
-                    const asset = getAndroidAsset(release, v.key);
-                    return (
-                      <a
-                        key={v.key}
-                        href={href}
-                        rel="noopener"
-                        className="surface flex flex-col items-center gap-1 rounded-xl px-4 py-2.5 text-center text-xs transition-opacity hover:opacity-80"
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <Download className="h-3 w-3 shrink-0" />
-                          {asset?.size ? `${v.label} · ${formatSize(asset.size)}` : v.label}
-                        </span>
-                        <span className="text-[10px]" style={{ color: 'var(--text-faint)' }}>{v.hint}</span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-          {/* En PC hay lugar de sobra: los pasos van de a dos por fila en
-              vez de una sola tira angosta en el medio de la pantalla. */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {c.steps.map((s, i) => (
-              <motion.div
-                key={s.title}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
-                className="surface flex items-start gap-3 rounded-2xl p-4"
-              >
-                <div
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                  style={{ background: 'var(--surface-2)', color: 'var(--accent)' }}
-                >
-                  <s.Icon className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="mb-0.5 text-[13px] font-semibold">{s.title}</div>
-                  <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-faint)' }}>{s.desc}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Android TV: se dice que está en pausa, sin código de Downloader ni
-              pasos para instalar — no se está probando ni corrigiendo. */}
-          <div className="surface mt-4 flex items-start gap-3 rounded-2xl p-5 opacity-80" aria-disabled="true">
-            <div
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-              style={{ background: 'var(--surface-2)', color: 'var(--text-faint)' }}
-            >
-              <Tv className="h-4 w-4" />
-            </div>
-            <div className="flex-1">
-              <div className="mb-1 flex items-center gap-2 text-[13px] font-semibold">
-                <Lock className="h-3.5 w-3.5" style={{ color: 'var(--text-faint)' }} />
-                {c.tvTitle}
-              </div>
-              <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-faint)' }}>{c.tvDesc}</div>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-4 max-w-lg">
-            <DeveloperNote />
-          </div>
-        </div>
-      </section>
-    </Layout>
+    <PlataformaBloqueada
+      icono={<AndroidIcon className="h-7 w-7" />}
+      titulo={c.title}
+      etiqueta={c.badge}
+      iconoEtiqueta={<Clock className="h-3.5 w-3.5" />}
+      cuerpo={c.body}
+      extra={
+        <p className="mx-auto mt-5 flex max-w-md items-start justify-center gap-2 text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>
+          <Tv className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          {c.tv}
+        </p>
+      }
+      volver={c.back}
+    />
   );
 }

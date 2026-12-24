@@ -5,7 +5,7 @@ export const REPO = 'Litdemonick/PrismHub';
 // encuentra nada — este repo recién empieza a recibir releases, así que
 // hasta que llegue la primera acá, esto es lo único que hay para mostrar.
 // Actualizar a mano cada vez que cambie la última versión real publicada.
-export const APP_VERSION = 'v1.0.142';
+export const APP_VERSION = 'v1.0.166';
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type ReleaseInfo = {
@@ -207,18 +207,30 @@ export function useLatestRelease() {
   return releases?.[0] ?? null;
 }
 
+/** El índice de prism+, pedido UNA sola vez por carga de la página: la cuenta
+ * del héroe y las zonas lo leen del mismo pedido en vez de bajarlo dos veces. */
+let indice: Promise<EntradaDelIndice[]> | null = null;
+function traerIndice() {
+  indice ??= fetch('https://raw.githubusercontent.com/Litdemonick/prism-plus/main/index.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((data) => (Array.isArray(data) ? data : data.extensions || []) as EntradaDelIndice[])
+    .catch((e) => {
+      // Si falló, el próximo componente que lo pida vuelve a intentar.
+      indice = null;
+      throw e;
+    });
+  return indice;
+}
+
 /** Cuenta real de extensiones del repo oficial (no un número fijo en el código
  * que se desactualiza solo — se lee el catálogo real en cada carga). */
 export function useExtensionCount() {
   const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
     let cancelled = false;
-    fetch('https://raw.githubusercontent.com/Litdemonick/prism-plus/main/index.json')
-      .then((r) => r.json())
-      .then((data) => {
-        if (cancelled) return;
-        const list = Array.isArray(data) ? data : data.extensions || [];
-        setCount(list.length);
+    traerIndice()
+      .then((lista) => {
+        if (!cancelled) setCount(lista.length);
       })
       .catch(() => {});
     return () => {
@@ -285,4 +297,65 @@ export function useArquitecturaAndroid(): AndroidVariant | null {
     };
   }, []);
   return arq;
+}
+
+export type ZonaDelCatalogo = 'anime' | 'peliculas' | 'mangas' | 'comics' | 'envivo';
+export type CatalogoPorZona = Record<ZonaDelCatalogo, string[]>;
+
+type EntradaDelIndice = {
+  name: string;
+  type?: string;
+  contentKind?: string;
+  // En el índice llega a veces como texto ("false"/"true") y no como
+  // booleano: un texto no vacío es verdadero en JS y escondía extensiones
+  // normales (ManhwaWeb, ShadeManga). Por eso se compara explícito.
+  nsfw?: boolean | string;
+};
+
+const esAdulto = (e: EntradaDelIndice) => e.nsfw === true || e.nsfw === 'true';
+
+/** En qué zonas de la app aparece una extensión, con la MISMA lectura que
+ * hace la app de `type` y `contentKind` del índice de prism+.
+ *
+ * Lo marcado como +18 (`nsfw`) no se lista nunca en la web: ni el nombre ni
+ * la cuenta por zona. La cifra total del héroe sí lo incluye, porque es el
+ * número real de extensiones del catálogo. */
+function zonasDe(e: EntradaDelIndice): ZonaDelCatalogo[] {
+  if (esAdulto(e)) return [];
+  const tipo = e.type ?? '';
+  const clase = e.contentKind ?? '';
+  if (tipo === 'live') return ['envivo'];
+  const zonas: ZonaDelCatalogo[] = [];
+  const esVideo = tipo === 'bangumi' || tipo === 'mixed';
+  const esLectura = tipo === 'manga' || tipo === 'mixedReading' || tipo === 'mixed';
+  if (esVideo && clase === 'accion-real') zonas.push('peliculas');
+  else if (esVideo) zonas.push('anime');
+  if (esLectura) {
+    if (clase === 'comic') zonas.push('comics');
+    else if (clase === 'manga-y-comic') zonas.push('mangas', 'comics');
+    else zonas.push('mangas');
+  }
+  return zonas;
+}
+
+/** El catálogo real de prism+, repartido por zona — leído en cada carga, no
+ * una lista escrita a mano que se queda vieja cuando se suma una extensión. */
+export function useCatalogoPorZona() {
+  const [porZona, setPorZona] = useState<CatalogoPorZona | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    traerIndice()
+      .then((lista) => {
+        if (cancelled) return;
+        const vacio: CatalogoPorZona = { anime: [], peliculas: [], mangas: [], comics: [], envivo: [] };
+        for (const e of lista) for (const z of zonasDe(e)) vacio[z].push(e.name);
+        for (const z of Object.keys(vacio) as ZonaDelCatalogo[]) vacio[z].sort((a, b) => a.localeCompare(b));
+        setPorZona(vacio);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return porZona;
 }

@@ -20,6 +20,7 @@ const extensionSample = `// ==PrismHubExtension==
 // @license      MIT
 // @package      com.tudominio.miextension
 // @type         bangumi
+// @contentKind  anime
 // @webSite      https://sitio.com
 // ==/PrismHubExtension==
 
@@ -37,13 +38,12 @@ const copy = {
     sections: {
       s1: '1. ¿Qué es PrismHub?',
       s1p1:
-        'Una aplicación multiplataforma de streaming y lectura para anime, manga y series/películas. Su arquitectura se basa en extensiones JavaScript que permiten agregar cualquier fuente de contenido sin modificar la app.',
+        'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo, ordenada en zonas. Su arquitectura se basa en extensiones JavaScript que permiten sumar fuentes de contenido sin modificar la app. Hoy se instala en Windows.',
       s1p2: 'Es gratuita y se mantiene activamente. El repositorio oficial de extensiones (prism+) sí es público y auditable.',
       repoLink: 'El proyecto en GitHub →',
       s2: '2. Instalación',
-      androidNote: 'Android: descargá el APK desde',
+      androidNote: 'Android: se está rediseñando y por ahora no se puede instalar.',
     linuxSinVerificar: 'Sin verificar: todavía no se probó que funcione en Linux, así que por ahora no se puede instalar.',
-      releasesLink: 'Releases →',
       s3: '3. Formato de extensión',
       s4: '4. API disponible en extensiones',
       apiMethod: 'Método',
@@ -59,13 +59,12 @@ const copy = {
     sections: {
       s1: '1. What is PrismHub?',
       s1p1:
-        'A cross-platform streaming and reading app for anime, manga and series/movies. Its architecture is built on JavaScript extensions that let you add any content source without touching the app.',
+        'A native app for watching anime, movies and series, reading manga and comics, and following live channels, organized into zones. Its architecture is built on JavaScript extensions that let you add content sources without touching the app. Today it installs on Windows.',
       s1p2: 'Free to use, actively maintained. The official extensions repository (prism+) is public and auditable.',
       repoLink: 'The project on GitHub →',
       s2: '2. Installation',
-      androidNote: 'Android: download the APK from',
+      androidNote: "Android: it's being redesigned and can't be installed for now.",
     linuxSinVerificar: "Not verified: it hasn't been tested on Linux yet, so it can't be installed for now.",
-      releasesLink: 'Releases →',
       s3: '3. Extension format',
       s4: '4. API available inside extensions',
       apiMethod: 'Method',
@@ -142,12 +141,7 @@ export default function Docs() {
                   <p className="mb-2 font-mono text-xs" style={{ color: 'var(--text-faint)' }}>Windows (PowerShell)</p>
                   <ConsoleCommand command="irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 | iex" />
                 </div>
-                <p className="text-xs" style={{ color: 'var(--text-faint)' }}>
-                  {s.androidNote}{' '}
-                  <a href="https://github.com/Litdemonick/PrismHub/releases/latest" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: 'var(--accent)' }}>
-                    {s.releasesLink}
-                  </a>
-                </p>
+                <p className="text-xs" style={{ color: 'var(--text-faint)' }}>{s.androidNote}</p>
               </div>
             </Section>
 

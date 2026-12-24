@@ -34,38 +34,60 @@
  * (HomeTheme.accentPink: D777ED en oscuro, 9B3BB8 en claro) — no un violeta
  * genérico de plantilla: quien usa la app reconoce el color en la web.
  */
+/* ── Tokens ─────────────────────────────────────────────────────────────
+ * Los colores salen del logo nuevo (el prisma): violeta #9e56f7 a la
+ * izquierda, azul #3792ff a la derecha y coral #ff7b6f abajo, sobre el
+ * mismo azul noche del ícono (#0c091c → #251448). Oscuro es el default,
+ * claro está terminado con el mismo cuidado.
+ */
 :root {
-  --bg: #0a0a10;
-  --bg-soft: #0d0d14;
-  --surface: #15151e;
-  --surface-2: #1c1c28;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --text: #f4f3f9;
-  --text-muted: #a19eb0;
-  --text-faint: #706d80;
-  --accent: #d777ed;
-  --accent-ink: #1a0620;
-  --accent-2: #7c6cf6;
-  --accent-3: #22d3ee;
-  --shadow-color: 270deg 60% 3%;
+  --bg: #0b0918;
+  --bg-soft: #100c22;
+  --surface: #161230;
+  --surface-2: #1f1a3d;
+  --border: rgba(214, 200, 255, 0.10);
+  --border-strong: rgba(214, 200, 255, 0.20);
+  --text: #f5f3ff;
+  --text-muted: #aaa4c8;
+  --text-faint: #7a7497;
+  --accent: #a46cff;
+  --accent-ink: #12061f;
+  --accent-2: #3792ff;
+  --accent-3: #ff7b6f;
+  --gold: #ffd27a;
+  --pine: #3ccf8e;
+  --cerro-atras: #1d1740;
+  --pino-atras: #2a2156;
+  --cerro-medio: #2b2160;
+  --pino-medio: #362a74;
+  --cabana: #241c45;
+  --techo: #2e2457;
+  --shadow-color: 255deg 60% 3%;
 }
 
 :root[data-theme="light"] {
-  --bg: #f8f7fb;
-  --bg-soft: #f1eef8;
+  --bg: #f7f5ff;
+  --bg-soft: #efebfd;
   --surface: #ffffff;
-  --surface-2: #f2eff9;
-  --border: rgba(23, 18, 34, 0.10);
-  --border-strong: rgba(23, 18, 34, 0.20);
-  --text: #17131f;
-  --text-muted: #5d5868;
-  --text-faint: #8d899b;
-  --accent: #9b3bb8;
-  --accent-ink: #fdf3ff;
-  --accent-2: #6d28d9;
-  --accent-3: #0891b2;
-  --shadow-color: 270deg 30% 80%;
+  --surface-2: #f1edfd;
+  --border: rgba(30, 18, 70, 0.10);
+  --border-strong: rgba(30, 18, 70, 0.20);
+  --text: #17122e;
+  --text-muted: #5b5478;
+  --text-faint: #8b85a6;
+  --accent: #7b3fe4;
+  --accent-ink: #fbf7ff;
+  --accent-2: #1f6fe0;
+  --accent-3: #e2554a;
+  --gold: #c58a12;
+  --pine: #1c9a62;
+  --cerro-atras: #ddd6f6;
+  --pino-atras: #bcb0e2;
+  --cerro-medio: #cbc1f1;
+  --pino-medio: #9b8cd6;
+  --cabana: #8c7ec8;
+  --techo: #7768ba;
+  --shadow-color: 255deg 30% 80%;
 }
 
 * { border-color: var(--border); }
@@ -135,12 +157,20 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 /* ── Fondo ambiental, sutil y fijo ─────────────────────────────────────── */
 .ambient-glow {
   position: fixed;
-  inset: 0;
+  inset: -10%;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 40% at 15% -5%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 65%),
-    radial-gradient(50% 40% at 100% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent) 0%, transparent 60%);
+    radial-gradient(40% 35% at 12% 0%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(38% 34% at 95% 8%, color-mix(in srgb, var(--accent-2) 18%, transparent) 0%, transparent 70%),
+    radial-gradient(45% 40% at 60% 105%, color-mix(in srgb, var(--accent-3) 12%, transparent) 0%, transparent 70%);
+  animation: aurora 26s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.04); }
+  100% { transform: translate3d(2%, -1%, 0) scale(1.02); }
 }
 
 .grain {
@@ -174,6 +204,81 @@ pre, code { font-family: var(--font-mono); }
   border: 1px solid var(--border-strong);
   background: var(--surface);
   box-shadow: 0 30px 80px -30px hsl(var(--shadow-color) / 0.6);
+}
+
+/* ── Texto con el espectro, que se desliza muy despacio ── */
+.text-spectrum-anim {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 35%, var(--accent-3) 65%, var(--accent) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: espectro 9s linear infinite;
+}
+@keyframes espectro { to { background-position: -220% 0; } }
+
+/* ── Botón principal con el degradado del prisma y un brillo que cruza ── */
+.btn-prisma {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(110deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.btn-prisma::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: brillo 4.5s ease-in-out infinite;
+}
+@keyframes brillo { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* ── Tarjeta que se levanta un poco al pasar el mouse ── */
+.tarjeta-viva {
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.tarjeta-viva:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* ── El logo flotando, con su halo que respira ── */
+.logo-flota { animation: flotar 6s ease-in-out infinite; }
+@keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.halo-respira { animation: respirar 5s ease-in-out infinite; }
+@keyframes respirar { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 0.9; transform: scale(1.04); } }
+.anillo-gira { animation: girar 28s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ── Navidad: los focos de la guirnalda titilan en ondas ── */
+.foco { animation: titilar 2.4s ease-in-out infinite; }
+@keyframes titilar {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50% { opacity: 0.35; filter: drop-shadow(0 0 1px currentColor); }
+}
+
+/* ── Paisaje: ventanas con luz que tiembla y prismas-farol que flotan ── */
+.ventana { animation: vela 3.2s ease-in-out infinite; filter: drop-shadow(0 0 5px var(--gold)); }
+@keyframes vela { 0%, 100% { opacity: 1; } 45% { opacity: 0.75; } 55% { opacity: 0.95; } }
+.farol { animation: farol 5.5s ease-in-out infinite; }
+@keyframes farol {
+  0%, 100% { transform: translateY(0) rotate(-4deg); filter: brightness(1); }
+  50% { transform: translateY(-8px) rotate(4deg); filter: brightness(1.35); }
+}
+
+/* ── Prismas que suben despacio por todo el fondo ── */
+.prisma-sube { animation-name: subir; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes subir {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: var(--alfa); }
+  50% { transform: translate3d(var(--deriva), -55vh, 0) rotate(160deg); }
+  90% { opacity: var(--alfa); }
+  100% { transform: translate3d(0, -115vh, 0) rotate(320deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
