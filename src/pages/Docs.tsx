@@ -50,7 +50,7 @@ const copy = {
       apiDesc: 'Descripción',
       s5: '5. Repositorios de extensiones',
       officialRepo: 'prism+ — el único repositorio, configurado por defecto',
-      ownRepo: 'PrismHub no instala extensiones de otro lado: todo el catálogo sale de prism+, y el equipo es quien lo arma y lo firma.',
+      ownRepo: 'PrismHub no instala extensiones de otro lado: el catálogo de extensiones sale de prism+. El contenido no: es de cada sitio de internet, y cada extensión conserva su nombre y su dirección reales.',
     },
   },
   en: {
@@ -71,7 +71,7 @@ const copy = {
       apiDesc: 'Description',
       s5: '5. Extension repositories',
       officialRepo: 'prism+ — the only repository, configured by default',
-      ownRepo: "PrismHub doesn't install extensions from anywhere else: the whole catalog comes from prism+, built and signed by its own team.",
+      ownRepo: "PrismHub doesn't install extensions from anywhere else: the extension catalog comes from prism+. The content doesn't: it belongs to each website, and every extension keeps the site's real name and address.",
     },
   },
 } as const;

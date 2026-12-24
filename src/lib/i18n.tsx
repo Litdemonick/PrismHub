@@ -50,7 +50,7 @@ export const dict = {
     'features.title': 'Todo lo que trae, sin vueltas',
     'features.f1.title': 'El contenido no está incrustado en la app',
     'features.f1.desc':
-      'Cada fuente es una extensión que mantiene prism+, el repositorio oficial. Sitios nuevos y arreglos llegan actualizando el catálogo, sin esperar una versión nueva de la app entera.',
+      'El contenido es de cada sitio de internet y de quienes lo crearon: PrismHub no lo aloja ni le cambia el nombre. Cada fuente es una extensión de prism+ que se conecta a ese sitio, siempre con su nombre y su dirección reales. Sitios nuevos y arreglos llegan actualizando el catálogo, sin esperar una versión nueva de la app.',
     'features.f2.title': 'Nativo de verdad',
     'features.f2.desc':
       'Flutter compilado a binario en cada plataforma — no es una página web empaquetada. Arranca rápido y usa la memoria que el aparato realmente tiene.',
@@ -65,7 +65,7 @@ export const dict = {
       'Varios perfiles en la misma PC, cada uno con su historial y sus favoritos, con PIN si querés. Sin cuentas ni servidores propios que guarden qué mirás.',
     'features.f6.title': 'Extensiones abiertas, sin caja negra',
     'features.f6.desc':
-      'prism+, el repositorio oficial de extensiones, es público y MIT: cualquiera puede leer exactamente qué hace cada sitio que instala, o sumar uno propio.',
+      'prism+, el repositorio oficial de extensiones, es público y MIT: cualquiera puede leer exactamente qué hace cada extensión con el sitio al que se conecta, o proponer una nueva.',
 
     'showcase.eyebrow': 'La app, tal cual se ve',
     'showcase.title': 'El nuevo diseño en Windows',
@@ -106,6 +106,7 @@ export const dict = {
     'footer.extensionsRepo': 'Extensiones (prism+)',
     'footer.reportBug': 'Reportar un bug',
     'footer.allReleases': 'Releases en GitHub',
+    'footer.fiestas': '¡Felices fiestas de parte de PrismHub!',
     'platforms.soon': 'Próximamente',
     'platforms.soonDesc': 'Android se está rediseñando. Por ahora no se puede instalar: vuelve cuando esté terminado y probado.',
     'features.f7.title': 'Un buscador para todo',
@@ -173,7 +174,7 @@ export const dict = {
     'features.title': 'Everything it does, no fluff',
     'features.f1.title': "Content isn't baked into the app",
     'features.f1.desc':
-      "Every source is an extension maintained by prism+, the official repository. New sites and fixes ship by updating the catalog, with no need to wait for a whole new app version.",
+      "Content belongs to each website on the internet and to the people who made it: PrismHub doesn't host it or rename it. Each source is a prism+ extension that connects to that site, always under its real name and address. New sites and fixes ship by updating the catalog, with no need to wait for a new app version.",
     'features.f2.title': 'Actually native',
     'features.f2.desc':
       'Flutter compiled to a binary on every platform — not a packaged web page. Starts fast and uses the memory the device actually has.',
@@ -188,7 +189,7 @@ export const dict = {
       'Several profiles on the same PC, each with its own history and favorites, with a PIN if you want. No accounts, no servers of ours tracking what you watch.',
     'features.f6.title': 'Open extensions, no black box',
     'features.f6.desc':
-      "prism+, the official extensions repository, is public and MIT: anyone can read exactly what each installed site does, or add their own.",
+      "prism+, the official extensions repository, is public and MIT: anyone can read exactly what each extension does with the site it connects to, or propose a new one.",
 
     'showcase.eyebrow': 'The app, as it looks',
     'showcase.title': 'The new design on Windows',
@@ -229,6 +230,7 @@ export const dict = {
     'footer.extensionsRepo': 'Extensions (prism+)',
     'footer.reportBug': 'Report a bug',
     'footer.allReleases': 'Releases on GitHub',
+    'footer.fiestas': 'Happy holidays from PrismHub!',
     'platforms.soon': 'Coming soon',
     'platforms.soonDesc': 'Android is being redesigned. It can\'t be installed for now: it comes back once it\'s finished and tested.',
     'features.f7.title': 'One search for everything',

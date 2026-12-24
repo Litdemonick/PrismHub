@@ -54,7 +54,7 @@ const copy = {
     faqs: [
       {
         q: '¿Qué es PrismHub?',
-        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows; Android se está rediseñando y Linux todavía está sin verificar. Todo el contenido sale de prism+, el repositorio oficial de extensiones — no es algo que cada usuario arme por su cuenta.',
+        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows; Android se está rediseñando y Linux todavía está sin verificar. El contenido es de cada sitio de internet y de quienes lo crearon; las extensiones de prism+, el repositorio oficial, solo se conectan a esos sitios, y cada una muestra siempre de dónde viene, con su nombre real.',
       },
       {
         q: '¿En qué sistemas se puede instalar?',
@@ -66,7 +66,7 @@ const copy = {
       },
       {
         q: '¿De dónde salen las extensiones? ¿Puedo agregar mi propio repositorio?',
-        a: 'De un solo lugar: prism+, el repositorio oficial, que ya viene configurado — no hay que agregar ni configurar nada. Las extensiones las arma y firma ese mismo equipo; no es algo que el usuario instale por su cuenta desde otro repositorio.',
+        a: 'De un solo lugar: prism+, el repositorio oficial, que ya viene configurado — no hay que agregar ni configurar nada. Ese equipo mantiene y firma las extensiones, pero el contenido sigue siendo de cada sitio: la extensión lleva su nombre y su dirección reales. No es algo que el usuario instale por su cuenta desde otro repositorio.',
       },
       {
         q: '¿Puedo escribir mi propia extensión?',
@@ -161,7 +161,7 @@ const copy = {
     faqs: [
       {
         q: 'What is PrismHub?',
-        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows; Android is being redesigned and Linux isn\'t verified yet. All the content comes from prism+, the official extensions repository — it\'s not something each user assembles on their own.',
+        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows; Android is being redesigned and Linux isn\'t verified yet. Content belongs to each website on the internet and to the people who made it; prism+ extensions, from the official repository, only connect to those sites, and each one always shows where it comes from, under its real name.',
       },
       {
         q: 'Which systems can I install it on?',
@@ -173,7 +173,7 @@ const copy = {
       },
       {
         q: 'Where do extensions come from? Can I add my own repository?',
-        a: "From a single place: prism+, the official repository, already configured out of the box — nothing to add or set up. Extensions are built and signed by that same team; it's not something a user installs on their own from a different repository.",
+        a: "From a single place: prism+, the official repository, already configured out of the box — nothing to add or set up. That team maintains and signs the extensions, but the content still belongs to each site: every extension carries the site's real name and address. It's not something a user installs on their own from a different repository.",
       },
       {
         q: 'Can I write my own extension?',

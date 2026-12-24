@@ -85,7 +85,7 @@ export default function Galeria() {
           {/* La barra de una ventana de Windows, para que se lea como app. */}
           <div className="flex items-center justify-between border-b px-4 py-2.5" style={{ borderColor: 'var(--border)' }}>
             <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
-              <img src={`${base}brand/logo.png`} alt="" className="h-4 w-4 rounded" />
+              <img src={`${base}brand/prismhub.png`} alt="" className="h-4 w-4 rounded" />
               PrismHub · {nombre(captura)}
             </div>
             <div className="flex items-center gap-4" style={{ color: 'var(--text-faint)' }} aria-hidden="true">

@@ -1,9 +1,19 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Puzzle, Tag } from 'lucide-react';
 import { useLang } from '../lib/i18n';
+import { APP_VERSION, useExtensionCount, useLatestRelease } from '../lib/githubRelease';
+import { esNavidad } from '../lib/temporada';
+import { WindowsIcon } from './PlatformIcons';
+import Gorrito from './navidad/Gorrito';
 
 export default function Footer() {
   const { t } = useLang();
+  const navidad = esNavidad();
+  // Los mismos datos reales que el inicio: la cuenta sale del índice de
+  // prism+ y la versión de la última publicación del repo.
+  const extensiones = useExtensionCount();
+  const release = useLatestRelease();
 
   const columns = [
     {
@@ -38,13 +48,35 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <div className="mb-3 flex items-center gap-2.5">
-              <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="PrismHub" className="h-9 w-9 rounded-[10px]" />
-              <span className="font-[family-name:var(--font-display)] text-base font-semibold tracking-tight">PrismHub</span>
-            </div>
-            <p className="max-w-[220px] text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>
+            <Link to="/" className="group mb-4 flex items-center gap-3">
+              <span className="relative inline-block h-11 w-11">
+                <span
+                  className="halo-respira absolute -inset-2 rounded-2xl blur-md"
+                  style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%)' }}
+                  aria-hidden
+                />
+                <img
+                  src={`${import.meta.env.BASE_URL}brand/prismhub.png`}
+                  alt="PrismHub"
+                  className="relative h-11 w-11 rounded-xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"
+                />
+                {navidad && <Gorrito punta="24%" ancho="72%" inclinacion={-10} />}
+              </span>
+              <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">PrismHub</span>
+            </Link>
+            <p className="mb-5 max-w-[240px] text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>
               {t('footer.tagline')}
             </p>
+            <div className="flex max-w-[260px] flex-wrap gap-2">
+              <Chip icono={<WindowsIcon className="h-3 w-3" />} texto="Windows 10 / 11" />
+              <Chip icono={<Tag className="h-3 w-3" />} texto={release?.tag ?? APP_VERSION} />
+              {extensiones != null && (
+                <Chip icono={<Puzzle className="h-3 w-3" />} texto={`${extensiones} ${t('hero.stat.extensions')}`} />
+              )}
+            </div>
+            {navidad && (
+              <p className="mt-4 text-xs font-medium text-spectrum-anim">{t('footer.fiestas')}</p>
+            )}
           </div>
           {columns.map((col) => (
             <div key={col.title}>
@@ -102,5 +134,17 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function Chip({ icono, texto }: { icono: ReactNode; texto: string }) {
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px]"
+      style={{ borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'color-mix(in srgb, var(--surface) 60%, transparent)' }}
+    >
+      {icono}
+      {texto}
+    </span>
   );
 }

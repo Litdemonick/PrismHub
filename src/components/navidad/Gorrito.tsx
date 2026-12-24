@@ -8,7 +8,7 @@ import { useId, type CSSProperties } from 'react';
  * la banda. Así queda igual en el ícono chico de la barra y en el logo
  * grande del héroe, sin cortarse ni correrse.
  *
- * Las puntas medidas en las imágenes: logo.png (ícono cuadrado) al 24 %,
+ * Las puntas medidas en las imágenes: prismhub.png (ícono cuadrado) al 24 %,
  * mark.png (el prisma suelto) al 12 % de su propio alto. */
 export default function Gorrito({
   punta,

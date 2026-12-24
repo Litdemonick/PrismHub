@@ -1,15 +1,15 @@
 <div align="center">
 
-<img width="220" src=".github/assets/logo.png" alt="PrismHub" />
+<img width="180" src=".github/assets/logo.png" alt="PrismHub" />
 
 # PrismHub
 
-**Anime, manga, novelas, series y películas — streaming en vivo, sin límites de catálogo, gratis.**
+**Anime, películas y series, mangas, cómics y canales en vivo — en una sola app nativa. Gratis, sin cuentas y sin anuncios.**
 
 [![Releases](https://img.shields.io/github/v/release/Litdemonick/PrismHub?style=for-the-badge&label=versi%C3%B3n)](https://github.com/Litdemonick/PrismHub/releases)
 [![Descargas](https://img.shields.io/github/downloads/Litdemonick/PrismHub/total?style=for-the-badge)](https://github.com/Litdemonick/PrismHub/releases)
-[![Licencia](https://img.shields.io/badge/licencia-freeware-informational?style=for-the-badge)](https://litdemonick.github.io/PrismHub/license)
-[![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Android-informational?style=for-the-badge)](#instalación)
+[![Licencia](https://img.shields.io/badge/licencia-freeware-informational?style=for-the-badge)](https://litdemonick.github.io/PrismHub/#/license)
+[![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-informational?style=for-the-badge)](#instalación)
 
 **[🌐 Sitio oficial](https://litdemonick.github.io/PrismHub/) · [⬇️ Descargar](https://github.com/Litdemonick/PrismHub/releases/latest) · [💬 Discord](https://discord.gg/a9vBhQwqHa)**
 
@@ -23,7 +23,7 @@
 - [Capturas](#capturas)
 - [Por qué existe](#por-qué-existe)
 - [Instalación](#instalación)
-- [Extensiones](#extensiones)
+- [Extensiones y de dónde sale el contenido](#extensiones-y-de-dónde-sale-el-contenido)
 - [¿Es seguro?](#es-seguro)
 - [Reportar un fallo](#reportar-un-fallo)
 - [Licencia](#licencia)
@@ -33,35 +33,40 @@
 ## Qué es PrismHub
 
 Una aplicación **nativa** — no una página web empaquetada — para ver anime,
-series y películas en streaming en vivo, leer manga y novelas, todo desde
-un mismo lugar. Corre igual de bien en una PC que en un celular.
+películas y series, leer mangas y cómics, y seguir canales en vivo, todo
+desde un mismo lugar. Hoy se instala en **Windows 10 y 11 (64 bits)**.
 
-- **Streaming en vivo, sin descargas y sin límite de catálogo.** El
-  contenido sale de extensiones que hablan con cada sitio en el momento —
-  no hay un catálogo fijo que se quede corto ni archivos que ocupen
-  espacio.
+- **Cinco zonas:** Anime, Películas y series, Mangas, Cómics y En vivo.
 - **El catálogo crece sin esperar una versión nueva de la app.** Los
   sitios nuevos y los arreglos llegan actualizando el repositorio de
   extensiones, no reinstalando PrismHub.
 - **Varios servidores por episodio.** Si uno falla, cambiar al siguiente
   es un toque — la app ya trae la lista completa, no hay que salir a
   buscarla.
-- **Lector de manga y novela integrado**, con modo página y modo cascada
-  (scroll continuo, tipo webtoon).
-- **Tu progreso, en tu aparato.** Sin cuentas, sin servidores propios
-  registrando qué mirás: el historial y los favoritos viven donde los
-  usás.
 - **Descargas para ver sin conexión.** Episodios y capítulos sueltos o
-  temporadas enteras, para mirar o leer sin internet desde la misma app.
+  temporadas enteras, eligiendo servidor y calidad, para mirar o leer sin
+  internet desde la misma app.
+- **Lector integrado** para mangas y cómics.
+- **Perfiles.** Varios en la misma PC, cada uno con su historial y sus
+  favoritos, con PIN si querés.
+- **Tu progreso, en tu aparato.** Sin cuentas ni servidores propios
+  registrando qué mirás.
+- **Se actualiza desde adentro.** La app avisa cuando hay una versión
+  nueva y se instala sin salir a buscarla.
 - **Sin anuncios.** En ningún lado.
 
 ## Capturas
 
+Capturas reales de la app en Windows, sin retoques.
+
 <div align="center">
-<img src="public/screenshots/desktop-home.png" alt="PrismHub en escritorio" width="720" />
+<img src="public/screenshots/windows/inicio.webp" alt="Inicio de PrismHub en Windows" width="820" />
 <br /><br />
-<img src="public/screenshots/mobile-home.jpeg" alt="PrismHub en Android" width="260" />
-<img src="public/screenshots/mobile-search.jpeg" alt="Buscador de PrismHub" width="260" />
+<img src="public/screenshots/windows/anime.webp" alt="Zona Anime" width="405" />
+<img src="public/screenshots/windows/peliculas.webp" alt="Zona Películas" width="405" />
+<br />
+<img src="public/screenshots/windows/mangas.webp" alt="Zona Mangas" width="405" />
+<img src="public/screenshots/windows/extensiones.webp" alt="Extensiones" width="405" />
 </div>
 
 ## Por qué existe
@@ -74,24 +79,25 @@ historial o los favoritos que ya tenías.
 
 ## Instalación
 
-| Plataforma | Cómo |
+| Plataforma | Estado |
 |---|---|
-| **Windows** | `irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 \| iex` |
-| **Linux** | Sin verificar — todavía no se probó que funcione en Linux, así que por ahora no se puede instalar |
-| **Android** | Descargá el APK desde [Releases](https://github.com/Litdemonick/PrismHub/releases/latest) |
+| **Windows 10 / 11 (64 bits)** | Disponible. Instalador en [Releases](https://github.com/Litdemonick/PrismHub/releases/latest), o desde PowerShell: `irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 \| iex` |
+| **Android** | Próximamente — se está rediseñando |
+| **Linux** | Sin verificar — todavía no se probó que funcione, así que por ahora no se puede instalar |
 | **Android TV** | En pausa por ahora — no se ofrece para instalar |
 
-## Extensiones
+## Extensiones y de dónde sale el contenido
 
-Todo el catálogo sale de un solo lugar: **[prism+](https://github.com/Litdemonick/prism-plus)**,
-el repositorio oficial, ya configurado de fábrica — no hay que agregar ni
-buscar nada por tu cuenta. Es público, bajo licencia MIT, y ahí se puede
-leer exactamente qué hace cada extensión antes de instalarla, o proponer
-un sitio nuevo.
+**El contenido no es de PrismHub.** Es de cada sitio de internet y de
+quienes lo crearon: la app no lo aloja, no lo distribuye y no le cambia
+el nombre. Cada fuente aparece siempre con su nombre y su dirección
+reales.
 
-Dentro de la app, cada extensión tiene su propio interruptor para
-activarla o desactivarla sin desinstalarla, y las que traen contenido
-+18 piden confirmación explícita antes de mostrarlo.
+Las extensiones que se conectan a esos sitios salen de un solo lugar:
+**[prism+](https://github.com/Litdemonick/prism-plus)**, el repositorio
+oficial, ya configurado de fábrica — no hay que agregar ni buscar nada por
+tu cuenta. Es público, bajo licencia MIT, y ahí se puede leer exactamente
+qué hace cada extensión antes de instalarla, o proponer un sitio nuevo.
 
 ## ¿Es seguro?
 
@@ -99,13 +105,14 @@ activarla o desactivarla sin desinstalarla, y las que traen contenido
   ni un servidor propio guardando qué mirás.
 - No aloja ni distribuye contenido propio: cada extensión lee un sitio
   público de terceros, igual que lo haría un navegador.
-- Cada extensión que se publica en prism+ se firma criptográficamente
-  antes de llegar a la app — el detalle de cómo está en el
+- Cada extensión que se publica en prism+ se firma con Ed25519 antes de
+  llegar a la app, y la app rechaza las que no estén firmadas o se hayan
+  alterado — el detalle está en el
   [README de ese repositorio](https://github.com/Litdemonick/prism-plus#seguridad).
 - El instalador no tiene firma digital todavía (ese certificado cuesta
-  dinero, y este proyecto no cobra nada) — por eso Windows y Android
-  a veces desconfían de él la primera vez. Es un falso positivo conocido,
-  no un análisis real del archivo.
+  dinero, y este proyecto no cobra nada) — por eso Windows a veces
+  desconfía de él la primera vez. Es un aviso por falta de firma, no un
+  análisis real del archivo.
 
 ## Reportar un fallo
 
@@ -117,7 +124,7 @@ activarla o desactivarla sin desinstalarla, y las que traen contenido
 
 **Freeware.** Gratis para descargar y usar. El código fuente de la
 aplicación no es público, y esta licencia no otorga derechos sobre él —
-texto completo en [litdemonick.github.io/PrismHub/license](https://litdemonick.github.io/PrismHub/license).
+texto completo en [litdemonick.github.io/PrismHub](https://litdemonick.github.io/PrismHub/#/license).
 
 Las extensiones de [prism+](https://github.com/Litdemonick/prism-plus) son
 un proyecto aparte, bajo licencia MIT: se pueden leer, modificar y

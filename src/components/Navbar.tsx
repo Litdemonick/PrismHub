@@ -26,7 +26,7 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
       <Link to="/" className="group flex items-center gap-2.5 shrink-0" onClick={() => setOpen(false)}>
         <span className="relative block h-9 w-9">
           <img
-            src={`${import.meta.env.BASE_URL}brand/logo.png`}
+            src={`${import.meta.env.BASE_URL}brand/prismhub.png`}
             alt="PrismHub"
             className="h-9 w-9 rounded-[10px] shadow-lg transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105"
           />
