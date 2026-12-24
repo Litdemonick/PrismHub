@@ -5,7 +5,7 @@ export const REPO = 'Litdemonick/PrismHub';
 // encuentra nada — este repo recién empieza a recibir releases, así que
 // hasta que llegue la primera acá, esto es lo único que hay para mostrar.
 // Actualizar a mano cada vez que cambie la última versión real publicada.
-export const APP_VERSION = 'v1.0.166';
+export const APP_VERSION = 'v2.0.0';
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type ReleaseInfo = {
