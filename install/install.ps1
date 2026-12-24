@@ -97,6 +97,11 @@ $I18N_ES = @{
     vcredist_ok       = "Ya está instalado."
     vcredist_installed = "Visual C++ Redistributable instalado correctamente."
     vcredist_fail     = "No se pudo instalar automáticamente. Si PrismHub no abre (error de MSVCP140.dll o VCRUNTIME140.dll), instalalo a mano desde https://aka.ms/vs/17/release/vc_redist.x64.exe"
+    checking_webview  = "Verificando el navegador interno (WebView2)..."
+    webview_missing   = "No está instalado. Lo usan las extensiones que abren su página dentro de la app — se instala solo."
+    webview_ok        = "Ya está instalado."
+    webview_installed = "WebView2 instalado correctamente."
+    webview_fail      = "No se pudo instalar WebView2, seguramente por falta de internet. PrismHub abre y funciona; solo las extensiones que abren su página dentro de la app no van a poder. Se puede instalar desde la página «Microsoft Edge WebView2» de Microsoft."
 }
 
 $I18N_EN = @{
@@ -135,6 +140,11 @@ $I18N_EN = @{
     vcredist_ok       = "Already installed."
     vcredist_installed = "Visual C++ Redistributable installed successfully."
     vcredist_fail     = "Couldn't install it automatically. If PrismHub won't open (MSVCP140.dll or VCRUNTIME140.dll error), install it by hand from https://aka.ms/vs/17/release/vc_redist.x64.exe"
+    checking_webview  = "Checking the internal browser (WebView2)..."
+    webview_missing   = "Not installed. Extensions that open their page inside the app use it — it installs on its own."
+    webview_ok        = "Already installed."
+    webview_installed = "WebView2 installed successfully."
+    webview_fail      = "WebView2 couldn't be installed, probably for lack of internet. PrismHub opens and works; only extensions that open their page inside the app won't be able to. You can install it from Microsoft's Microsoft Edge WebView2 page."
 }
 
 function T($key) {
@@ -158,12 +168,12 @@ function Die($m)   { Err $m; Read-Host "`n  $(T 'press_enter')"; exit 1 }
 function Show-Banner {
     Clear-Host
     Write-Host ""
-    Write-Host "${Cyan}     ██╗██╗██████╗ ██╗   ██╗██╗  ██╗██╗   ██╗██████╗ ${Reset}"
-    Write-Host "${Cyan}     ██║██║██╔══██╗██║   ██║██║  ██║██║   ██║██╔══██╗${Reset}"
-    Write-Host "${Cyan}     ██║██║██████╔╝██║   ██║███████║██║   ██║██████╔╝${Reset}"
-    Write-Host "${Cyan}██   ██║██║██╔══██╗██║   ██║██╔══██║██║   ██║██╔══██╗${Reset}"
-    Write-Host "${Cyan}╚█████╔╝██║██║  ██║╚██████╔╝██║  ██║╚██████╔╝██████╔╝${Reset}"
-    Write-Host "${Cyan} ╚════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ${Reset}"
+    Write-Host "${Cyan}██████╗ ██████╗ ██╗███████╗███╗   ███╗██╗  ██╗██╗   ██╗██████╗ ${Reset}"
+    Write-Host "${Cyan}██╔══██╗██╔══██╗██║██╔════╝████╗ ████║██║  ██║██║   ██║██╔══██╗${Reset}"
+    Write-Host "${Cyan}██████╔╝██████╔╝██║███████╗██╔████╔██║███████║██║   ██║██████╔╝${Reset}"
+    Write-Host "${Cyan}██╔═══╝ ██╔══██╗██║╚════██║██║╚██╔╝██║██╔══██║██║   ██║██╔══██╗${Reset}"
+    Write-Host "${Cyan}██║     ██║  ██║██║███████║██║ ╚═╝ ██║██║  ██║╚██████╔╝██████╔╝${Reset}"
+    Write-Host "${Cyan}╚═╝     ╚═╝  ╚═╝╚═╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ${Reset}"
     Write-Host "${Dim}        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${Reset}"
     Write-Host ""
 }
@@ -295,6 +305,55 @@ function Install-VCRedistIfNeeded {
         }
     } catch {
         Warn (T 'vcredist_fail')
+    }
+}
+
+# ─── WebView2 (navegador interno) ──────────────────────────────────────────
+#
+# Lo usan las extensiones que tienen que abrir su página dentro de la app.
+# Windows 11 lo trae; un Windows 10 sin actualizar puede no tenerlo. Es la
+# misma comprobación que hace el instalador de Inno: Microsoft documenta que
+# está instalado si el valor "pv" existe y no es 0.0.0.0, por equipo (en las
+# dos vistas del registro, porque esto puede correr en 64 bits) o por usuario.
+function Test-WebView2Installed {
+    $clave = "Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+    $rutas = @(
+        "HKLM:\SOFTWARE\WOW6432Node\$clave",
+        "HKLM:\SOFTWARE\$clave",
+        "HKCU:\SOFTWARE\$clave"
+    )
+    foreach ($ruta in $rutas) {
+        if (Test-Path $ruta) {
+            $pv = (Get-ItemProperty -Path $ruta -ErrorAction SilentlyContinue).pv
+            if ($pv -and $pv -ne "0.0.0.0") { return $true }
+        }
+    }
+    return $false
+}
+
+function Install-WebView2IfNeeded {
+    Write-Host "  $(T 'checking_webview')" -NoNewline
+    if (Test-WebView2Installed) {
+        Write-Host " ${Green}$(T 'webview_ok')${Reset}"
+        return
+    }
+    Write-Host " ${Yellow}$(T 'webview_missing')${Reset}"
+    try {
+        # El instalador oficial chico de Microsoft (el que baja lo que falta).
+        # /silent /install: sin ventanas; es la forma que documenta Microsoft.
+        $wvTmp = Join-Path $env:TEMP "MicrosoftEdgeWebview2Setup_$(Get-Random).exe"
+        Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" `
+            -OutFile $wvTmp -UseBasicParsing -TimeoutSec 60
+        $proc = Start-Process -FilePath $wvTmp -ArgumentList "/silent", "/install" -Wait -PassThru
+        Remove-Item $wvTmp -Force -ErrorAction SilentlyContinue
+        if ($proc.ExitCode -eq 0 -or (Test-WebView2Installed)) {
+            Ok (T 'webview_installed')
+        } else {
+            Warn "$(T 'webview_fail') (código $($proc.ExitCode))"
+        }
+    } catch {
+        # Sin WebView2 PrismHub abre igual: se avisa y se sigue.
+        Warn (T 'webview_fail')
     }
 }
 
@@ -461,7 +520,7 @@ function Invoke-Install {
     # Buscar la carpeta que contiene el .exe (puede estar en subfolder o en raíz)
     $sourceDir = $extractDir
     $exeFiles  = Get-ChildItem $extractDir -Recurse -Filter "*.exe" | Where-Object {
-        $_.Name -match "(PrismHub|miru)\.exe" -and $_.Name -notmatch "unins"
+        $_.Name -match "PrismHub\.exe" -and $_.Name -notmatch "unins"
     }
     if ($exeFiles) {
         $sourceDir = $exeFiles[0].DirectoryName
@@ -484,10 +543,12 @@ function Invoke-Install {
 
     # 6.5. Runtime que PrismHub necesita para arrancar (ver Install-VCRedistIfNeeded)
     Install-VCRedistIfNeeded
+    # 6.6. Navegador interno, igual que el instalador de Inno (ver Install-WebView2IfNeeded)
+    Install-WebView2IfNeeded
 
     # 7. Verificar ejecutable
     $exe = Get-ChildItem $InstallDir -Filter "*.exe" | Where-Object {
-        $_.Name -match "(PrismHub|miru)\.exe" -and $_.Name -notmatch "unins"
+        $_.Name -match "PrismHub\.exe" -and $_.Name -notmatch "unins"
     } | Select-Object -First 1
 
     if (-not $exe) {
