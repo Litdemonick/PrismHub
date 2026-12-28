@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Abrir en PrismHub</title>
 <!--
   Puente entre un enlace compartido y la app.
@@ -13,117 +13,299 @@
   puede tocar. Con una dirección https el chat lo hace tocable, y esta página se
   encarga de saltar a la app.
 
-  A quien no la tenga instalada no le pasa nada raro: el salto no ocurre y queda
-  esta misma página explicando qué es y dónde bajarla.
+  Lee de la dirección: package y url (obligatorios), y t (título), img (portada)
+  y adult (opcionales, solo para mostrarlos acá).
+
+  A quien no la tenga le ofrece el instalador de SU aparato, bajado directo.
 
   Sin dependencias ni build: es un archivo suelto en public/, así que Vite lo
-  copia tal cual a /Prism_Hub/abrir/ sin entrar en el bundle de la web.
+  copia tal cual a /PrismHub/abrir/ sin entrar en el bundle de la web.
+
+  La vista previa de los chats sale de estas etiquetas y es la misma para todas
+  las obras: esos programas leen la página sin ejecutar el código de abajo.
 -->
+<meta name="description" content="Te compartieron algo para ver o leer en PrismHub. Toca para abrirlo en la app." />
+<meta name="theme-color" content="#0b0918" />
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PrismHub" />
+<meta property="og:title" content="🎬 Te compartieron algo en PrismHub" />
+<meta property="og:description" content="Toca para abrirlo en la app. Anime, películas, series, mangas y cómics en un solo lugar: gratis y sin anuncios." />
+<meta property="og:image" content="https://litdemonick.github.io/PrismHub/brand/tarjeta.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PrismHub" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../favicon.png" />
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --bg: #0b0918; --surface: rgba(22, 18, 48, .72); --border: rgba(214, 200, 255, .16);
+    --text: #f5f3ff; --muted: #cfc8f2; --faint: #a9a1d8;
+    --violeta: #a46cff; --azul: #3792ff; --coral: #ff7b6f;
+  }
+  * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center;
-    justify-content: center; background: #0d0d12; color: #ececf1;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: 24px; box-sizing: border-box;
+    margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 22px; overflow-x: hidden;
+    padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   }
-  .caja { max-width: 460px; text-align: center; }
-  h1 { font-size: 1.4rem; margin: 0 0 8px; }
-  p { color: #a8a8b3; line-height: 1.5; margin: 0 0 20px; }
-  .titulo-obra {
-    color: #ececf1; font-weight: 600; word-break: break-word;
+  [hidden] { display: none !important; }
+  /* La portada, enorme y desenfocada, da el color de fondo. */
+  #ambiente {
+    position: fixed; inset: -60px; z-index: -2; background-size: cover; background-position: center;
+    filter: blur(48px) saturate(1.3); opacity: 0; transition: opacity .7s ease;
   }
-  a.boton {
-    display: inline-block; padding: 12px 22px; border-radius: 999px;
-    background: #e0409a; color: #fff; text-decoration: none; font-weight: 600;
+  #ambiente.lista { opacity: .5; }
+  .velo {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 12% 8%, rgba(164, 108, 255, .28), transparent 70%),
+      radial-gradient(55% 50% at 92% 18%, rgba(55, 146, 255, .20), transparent 70%),
+      radial-gradient(60% 45% at 60% 105%, rgba(255, 123, 111, .18), transparent 70%),
+      linear-gradient(180deg, rgba(11, 9, 24, .45), rgba(11, 9, 24, .92));
   }
-  a.secundario {
-    display: inline-block; margin-top: 14px; color: #a8a8b3; font-size: .9rem;
+  .marca { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.12rem; }
+  .marca img { width: 30px; height: auto; }
+  .tarjeta {
+    width: 100%; max-width: 720px; display: flex; gap: 28px; align-items: center; padding: 26px;
+    border-radius: 28px; background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
   }
-  /* La portada de la obra. Se oculta sola si no vino ninguna o si no carga
-     (una portada caida no tiene que dejar un hueco roto en el medio). */
-  #portada {
-    display: none; max-width: 190px; width: 60%; border-radius: 14px;
-    margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  .portada {
+    flex: 0 0 210px; aspect-ratio: 2 / 3; border-radius: 18px; overflow: hidden; position: relative;
+    background: linear-gradient(150deg, #251448, #0c091c); display: grid; place-items: center;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
   }
+  .portada .logo { width: 46%; height: auto; }
+  .portada .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+  .portada .foto.lista { opacity: 1; }
+  .info { flex: 1; min-width: 0; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .etiqueta {
+    font-size: .8rem; font-weight: 600; color: var(--muted); padding: 5px 11px; border-radius: 999px;
+    background: rgba(214, 200, 255, .10); border: 1px solid var(--border);
+  }
+  h1 { font-size: clamp(1.4rem, 4.6vw, 2rem); line-height: 1.18; margin: 0 0 10px; overflow-wrap: anywhere; }
+  #estado { color: var(--muted); line-height: 1.5; margin: 0 0 20px; }
+  .botones { display: flex; flex-direction: column; gap: 10px; }
+  .boton {
+    display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 11px 20px;
+    border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 1rem; text-align: center;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .boton:hover { filter: brightness(1.08); }
+  .boton:active { transform: scale(.98); }
+  .boton:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .principal { background: linear-gradient(100deg, #8a4bf0, #2f7de8); color: #fff; }
+  .secundario { color: var(--text); background: rgba(214, 200, 255, .10); border: 1px solid var(--border); }
+  .secundario small { font-weight: 500; color: var(--faint); }
+  .nota { color: var(--faint); font-size: .88rem; line-height: 1.5; margin: 12px 0 0; }
+  .pie { color: var(--faint); font-size: .88rem; text-align: center; }
+  .pie a { color: var(--muted); }
+  @media (max-width: 620px) {
+    .tarjeta { flex-direction: column; text-align: center; padding: 22px 18px; gap: 20px; }
+    .portada { flex-basis: auto; width: min(56vw, 210px); }
+    .info { width: 100%; }
+    .etiquetas { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-  <div class="caja">
-    <img id="portada" alt="" />
-    <h1>Abrir en PrismHub</h1>
-    <p id="detalle">Abriendo…</p>
-    <a class="boton" id="abrir" href="#">Abrir en la app</a>
-    <br />
-    <a class="secundario"
-       href="https://github.com/Litdemonick/PrismHub/releases/latest">
-      No la tengo — descargar PrismHub
-    </a>
-  </div>
+  <div id="ambiente" aria-hidden="true"></div>
+  <div class="velo" aria-hidden="true"></div>
+
+  <a class="marca" href="../"><img src="../brand/mark.png" alt="" />PrismHub</a>
+
+  <main class="tarjeta">
+    <div class="portada">
+      <img class="logo" src="../brand/mark.png" alt="" />
+      <img class="foto" id="foto" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <div class="info">
+      <div class="etiquetas">
+        <span class="etiqueta" id="tipo" hidden></span>
+        <span class="etiqueta" id="fuente" hidden></span>
+        <span class="etiqueta" id="mayores" hidden>18+</span>
+      </div>
+      <h1 id="titulo">PrismHub</h1>
+      <p id="estado" role="status"></p>
+      <div class="botones">
+        <a class="boton principal" id="abrir" href="#" hidden></a>
+        <a class="boton secundario" id="bajar" href="#" hidden></a>
+      </div>
+      <p class="nota" id="nota" hidden></p>
+    </div>
+  </main>
+
+  <p class="pie"><span id="lema"></span> · <a href="../" id="conocer"></a></p>
 
 <script>
 (function () {
+  var REPO = 'Litdemonick/PrismHub';
+  var es = (navigator.language || 'es').toLowerCase().indexOf('es') === 0;
+  var T = es ? {
+    sinTitulo: 'Te compartieron algo',
+    abriendo: '✨ Abriendo en PrismHub…',
+    tocar: '¿No se abrió sola? Toca el botón. Si todavía no tienes la app, descárgala aquí mismo.',
+    incompleto: '😕 Este enlace está incompleto y no se puede abrir. Pide que te lo manden de nuevo.',
+    abrir: '▶ Abrir en PrismHub',
+    windows: '⬇️ Descargar para Windows',
+    android: '⬇️ Descargar para Android',
+    bajando: '📦 Descargando el instalador. Ábrelo y, cuando termine, vuelve a esta página y toca «Abrir en PrismHub».',
+    androidPronto: '🤖 La versión para Android se está rediseñando y vuelve pronto. Por ahora, abre este enlace en una PC con Windows.',
+    otro: '💻 Por ahora PrismHub se instala en Windows 10 y 11. Abre este enlace desde una PC con Windows.',
+    mayores: 'Contenido para adultos: la app te va a pedir confirmación.',
+    lema: 'Gratis, sin cuentas y sin anuncios',
+    conocer: 'Conocer PrismHub',
+    video: '🎬 Para ver', lectura: '📖 Para leer', vivo: '📺 En vivo'
+  } : {
+    sinTitulo: 'Something was shared with you',
+    abriendo: '✨ Opening in PrismHub…',
+    tocar: "Didn't open by itself? Tap the button. If you don't have the app yet, download it right here.",
+    incompleto: '😕 This link is incomplete and can’t be opened. Ask for it again.',
+    abrir: '▶ Open in PrismHub',
+    windows: '⬇️ Download for Windows',
+    android: '⬇️ Download for Android',
+    bajando: '📦 Downloading the installer. Run it, then come back to this page and tap “Open in PrismHub”.',
+    androidPronto: '🤖 The Android version is being redesigned and will be back soon. For now, open this link on a Windows PC.',
+    otro: '💻 For now PrismHub installs on Windows 10 and 11. Open this link on a Windows PC.',
+    mayores: 'Adult content: the app will ask you to confirm.',
+    lema: 'Free, no accounts, no ads',
+    conocer: 'About PrismHub',
+    video: '🎬 To watch', lectura: '📖 To read', vivo: '📺 Live'
+  };
+  if (!es) document.documentElement.lang = 'en';
+
+  // Siempre textContent: lo que viene en la dirección es de afuera, y pegado
+  // como HTML dejaría inyectar marcado.
+  function $(id) { return document.getElementById(id); }
+  function poner(id, texto) { var e = $(id); e.textContent = texto; e.hidden = !texto; }
+  function web(u) { return /^https?:$/.test(u.protocol); }
+
+  poner('lema', T.lema);
+  poner('conocer', T.conocer);
+
   var p = new URLSearchParams(location.search);
   var paquete = p.get('package') || '';
   var url = p.get('url') || '';
   var adulto = p.get('adult') === '1';
-  var titulo = p.get('t') || '';
+  var titulo = (p.get('t') || '').slice(0, 160);
+  var completo = /^[\w.-]+$/.test(paquete) && !!url;
 
-  var detalle = document.getElementById('detalle');
-  var boton = document.getElementById('abrir');
+  poner('titulo', titulo || T.sinTitulo);
+  if (titulo) document.title = titulo + ' · PrismHub';
 
-  // Enlace incompleto: no se intenta abrir nada ni se promete lo que no hay.
-  if (!paquete || !url) {
-    detalle.textContent = 'Este enlace está incompleto y no se puede abrir.';
-    boton.style.display = 'none';
-    return;
-  }
+  // ── La portada ──────────────────────────────────────────────────────────
+  // Puede venir entera, o sin el sitio («/img/1.jpg») cuando es el mismo de la
+  // obra: así el enlace queda más corto.
+  try {
+    var img = p.get('img');
+    if (img) {
+      var direccion = new URL(img, /^https?:/.test(url) ? url : undefined);
+      if (web(direccion)) {
+        var foto = $('foto');
+        foto.onload = function () {
+          foto.classList.add('lista');
+          $('ambiente').style.backgroundImage = 'url("' + direccion.href.replace(/["\\\n]/g, '') + '")';
+          $('ambiente').classList.add('lista');
+        };
+        // Si no carga queda el logo, nunca un hueco roto.
+        foto.src = direccion.href;
+      }
+    }
+  } catch (e) { /* una portada rara no puede frenar el enlace */ }
 
-  // Se rearma en vez de reenviar la query tal cual: así lo que se le pasa a la
-  // app son exactamente los tres datos esperados y nada más de lo que alguien
-  // pudiera colgar de la dirección.
-  var destino = 'prismhub://detail'
-    + '?package=' + encodeURIComponent(paquete)
-    + '&url=' + encodeURIComponent(url)
-    + (adulto ? '&adult=1' : '');
-
-  boton.setAttribute('href', destino);
-
-  if (titulo) {
-    detalle.innerHTML = 'Abriendo <span class="titulo-obra"></span> en PrismHub…';
-    // textContent y no innerHTML: el título viene de la dirección, o sea de
-    // fuera, y pegarlo como HTML dejaría inyectar marcado.
-    detalle.querySelector('.titulo-obra').textContent = titulo;
+  // ── Abrir la app ────────────────────────────────────────────────────────
+  if (!completo) {
+    poner('estado', T.incompleto);
   } else {
-    detalle.textContent = 'Abriendo en PrismHub…';
+    // Se rearma en vez de reenviar la dirección tal cual: a la app le llegan
+    // exactamente los tres datos esperados y nada más.
+    var destino = 'prismhub://detail'
+      + '?package=' + encodeURIComponent(paquete)
+      + '&url=' + encodeURIComponent(url)
+      + (adulto ? '&adult=1' : '');
+    var boton = $('abrir');
+    boton.href = destino;
+    poner('abrir', T.abrir);
+    poner('estado', T.abriendo);
+    $('mayores').hidden = !adulto;
+
+    // El navegador no dice si la app se abrió (perder el foco también pasa con
+    // su propia pregunta de permiso), así que no se afirma: se explica qué
+    // hacer si no pasó nada.
+    setTimeout(function () {
+      if ($('estado').textContent === T.abriendo) poner('estado', T.tocar);
+    }, 1800);
+
+    // El intento solo. Si la app no está, el navegador no va a ningún lado y
+    // queda esta página con los botones a mano.
+    location.href = destino;
+
+    // El nombre de la extensión y si es para ver o leer: del índice público.
+    fetch('https://raw.githubusercontent.com/Litdemonick/prism-plus/main/index.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var e = (Array.isArray(d) ? d : d.extensions || []).find(function (x) { return x.package === paquete; });
+        if (!e) return;
+        poner('fuente', e.name);
+        var tipo = { bangumi: T.video, manga: T.lectura, fikushon: T.lectura, mixedReading: T.lectura, live: T.vivo }[e.type];
+        if (tipo) poner('tipo', tipo);
+      })
+      .catch(function () {});
   }
 
-  // La portada solo en contenido normal. Con +18 no viaja en el enlace, asi
-  // que aca no hay nada que mostrar y queda el logo del app — que es
-  // justamente lo que se quiere: que abrir el enlace delante de otra persona no
-  // destape de que se trata.
-  var img = p.get('img') || '';
-  if (img && !adulto) {
-    var portada = document.getElementById('portada');
-    portada.onload = function () { portada.style.display = 'block'; };
-    portada.onerror = function () { portada.style.display = 'none'; };
-    portada.src = img;
+  // ── Descargarla, según el aparato ───────────────────────────────────────
+  // Android antes que Linux: su agente dice las dos cosas.
+  var ua = navigator.userAgent;
+  var aparato = /android/i.test(ua) ? 'android' : /windows/i.test(ua) ? 'windows' : 'otro';
+  var notas = adulto && completo ? [T.mayores] : [];
+  function nota(texto) { if (texto) notas.push(texto); poner('nota', notas.join(' ')); }
+
+  if (aparato === 'otro') { nota(T.otro); return; }
+  nota('');
+
+  function ofrecer(archivo) {
+    var b = $('bajar');
+    b.href = archivo.browser_download_url;
+    b.textContent = T[aparato];
+    if (archivo.size) {
+      var s = document.createElement('small');
+      s.textContent = Math.round(archivo.size / 1048576) + ' MB';
+      b.appendChild(s);
+    }
+    b.hidden = false;
+    b.addEventListener('click', function () { poner('estado', T.bajando); });
   }
 
-  if (adulto) {
-    detalle.insertAdjacentHTML(
-      'beforeend',
-      '<br /><small>Contenido para adultos. La app va a pedir confirmación.</small>'
-    );
-  }
-
-  // Intento automático. Si la app no está, el navegador simplemente no navega
-  // a ningún lado y queda esta página con el botón a mano.
-  location.href = destino;
-
-  setTimeout(function () {
-    detalle.textContent = 'Si no se abrió sola, tocá el botón.';
-  }, 1500);
+  // El archivo de la última versión, directo: no se pasa por GitHub.
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (d) {
+      var lista = d.assets || [];
+      function buscar(re) { return lista.find(function (a) { return re.test(a.name) && !/androidtv/i.test(a.name); }); }
+      if (aparato === 'windows') {
+        var exe = buscar(/setup-windows.*\.exe$/i) || buscar(/setup.*\.exe$/i);
+        if (!exe) return Promise.reject();
+        return ofrecer(exe);
+      }
+      // El universal anda en cualquier teléfono. Mientras la última versión no
+      // traiga APK, Android todavía no volvió.
+      var apk = buscar(/android-universal\.apk$/i) || buscar(/arm64-v8a.*\.apk$/i);
+      if (apk) ofrecer(apk); else nota(T.androidPronto);
+    })
+    .catch(function () {
+      // Sin respuesta de GitHub: la página de descarga del sitio.
+      var b = $('bajar');
+      b.href = '../#/' + aparato;
+      b.textContent = T[aparato];
+      b.hidden = false;
+    });
 })();
 </script>
 </body>
