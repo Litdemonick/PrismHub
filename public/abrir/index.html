@@ -159,7 +159,6 @@
     bajando: '📦 Descargando el instalador. Ábrelo y, cuando termine, vuelve a esta página y toca «Abrir en PrismHub».',
     androidPronto: '🤖 La versión para Android se está rediseñando y vuelve pronto. Por ahora, abre este enlace en una PC con Windows.',
     otro: '💻 Por ahora PrismHub se instala en Windows 10 y 11. Abre este enlace desde una PC con Windows.',
-    mayores: 'Contenido para adultos: la app te va a pedir confirmación.',
     lema: 'Gratis, sin cuentas y sin anuncios',
     conocer: 'Conocer PrismHub',
     video: '🎬 Para ver', lectura: '📖 Para leer', vivo: '📺 En vivo'
@@ -174,7 +173,6 @@
     bajando: '📦 Downloading the installer. Run it, then come back to this page and tap “Open in PrismHub”.',
     androidPronto: '🤖 The Android version is being redesigned and will be back soon. For now, open this link on a Windows PC.',
     otro: '💻 For now PrismHub installs on Windows 10 and 11. Open this link on a Windows PC.',
-    mayores: 'Adult content: the app will ask you to confirm.',
     lema: 'Free, no accounts, no ads',
     conocer: 'About PrismHub',
     video: '🎬 To watch', lectura: '📖 To read', vivo: '📺 Live'
@@ -264,7 +262,7 @@
   // Android antes que Linux: su agente dice las dos cosas.
   var ua = navigator.userAgent;
   var aparato = /android/i.test(ua) ? 'android' : /windows/i.test(ua) ? 'windows' : 'otro';
-  var notas = adulto && completo ? [T.mayores] : [];
+  var notas = [];
   function nota(texto) { if (texto) notas.push(texto); poner('nota', notas.join(' ')); }
 
   if (aparato === 'otro') { nota(T.otro); return; }
