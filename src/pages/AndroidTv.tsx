@@ -65,7 +65,7 @@ const copy = {
 export default function AndroidTv() {
   const { lang } = useLang();
   const c = copy[lang];
-  const release = useLatestRelease();
+  const release = useLatestRelease('tv');
   const apk = release?.tv;
 
   return (

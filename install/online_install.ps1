@@ -11,7 +11,7 @@ $ProgressPreference = "SilentlyContinue"
 # ─── Configuración ─────────────────────────────────────────────────────────
 $RepoOwner = "Litdemonick"
 $RepoName = "PrismHub"
-$ApiUrl = "https://api.github.com/repos/$RepoOwner/$RepoName/releases/latest"
+$ApiUrl = "https://api.github.com/repos/$RepoOwner/$RepoName/releases?per_page=30"
 $InstallDir = "$env:LOCALAPPDATA\PrismHub"
 $LogDir = "$env:LOCALAPPDATA\PrismHub\logs"
 $LogFile = "$LogDir\installer-$(Get-Date -Format 'yyyyMMdd-HHmmss').log"
@@ -188,7 +188,12 @@ function Test-Internet {
 
 function Get-LatestRelease {
     $h = @{ Accept = "application/vnd.github.v3+json" }
-    return Invoke-RestMethod -Uri $ApiUrl -Headers $h
+    # Una versión puede salir para un solo sistema (por ejemplo, solo
+    # televisores): vale la última que traiga los archivos de Windows.
+    $todas = Invoke-RestMethod -Uri $ApiUrl -Headers $h
+    return $todas | ForEach-Object { $_ } |
+        Where-Object { -not $_.draft -and -not $_.prerelease -and ($_.assets | Where-Object { $_.name -match 'windows.*\.zip$|setup.*\.exe$' }) } |
+        Select-Object -First 1
 }
 
 function Find-Asset($os, $arch, $assets) {

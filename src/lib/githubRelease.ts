@@ -207,11 +207,14 @@ export function useReleases(limit = 2) {
   return releases;
 }
 
-/** Solo la última release — usado por los botones de descarga directa
- * (Windows/Linux/Android) fuera de la sección de historial. */
-export function useLatestRelease() {
-  const releases = useReleases(1);
-  return releases?.[0] ?? null;
+/** La última versión que trae el archivo de ESA plataforma.
+ *
+ * Una versión puede salir para un solo sistema (la 2.0.4 es solo para
+ * televisores): la más nueva de todas no trae entonces el instalador de
+ * Windows, y el botón quedaba apuntando a un archivo que no existe. */
+export function useLatestRelease(plataforma: 'windows' | 'tv' = 'windows') {
+  const releases = useReleases(20);
+  return releases?.find((r) => r[plataforma]) ?? releases?.[0] ?? null;
 }
 
 /** El índice de prism+, pedido UNA sola vez por carga de la página: la cuenta

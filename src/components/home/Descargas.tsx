@@ -17,6 +17,7 @@ const DIAS_DE_NUEVO = 3;
 export default function Descargas() {
   const { t } = useLang();
   const release = useLatestRelease();
+  const releaseTv = useLatestRelease('tv');
   const exe = release?.windows;
   const esNueva =
     !!release?.publishedAt && AL_CARGAR - new Date(release.publishedAt).getTime() < DIAS_DE_NUEVO * 86_400_000;
@@ -134,8 +135,8 @@ export default function Descargas() {
               </span>
             </div>
             <p className="mt-1.5 font-mono text-xs" style={{ color: 'var(--text-faint)' }}>
-              {release?.tag ?? APP_VERSION}
-              {release?.tv?.size ? ` · ${formatSize(release.tv.size)}` : ''} · Android 7+ · 32 / 64 bits
+              {releaseTv?.tag ?? APP_VERSION}
+              {releaseTv?.tv?.size ? ` · ${formatSize(releaseTv.tv.size)}` : ''} · Android 7+ · 32 / 64 bits
             </p>
             <p className="mt-2 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               {t('platforms.tvDesc')}

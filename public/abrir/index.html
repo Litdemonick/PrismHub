@@ -282,9 +282,13 @@
   }
 
   // El archivo de la última versión, directo: no se pasa por GitHub.
-  fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+  fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=20')
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (d) {
+    .then(function (todas) {
+      // Una versión puede salir para un solo sistema: para Windows vale la
+      // última que traiga su instalador, no la última de todas.
+      function traeExe(v) { return (v.assets || []).some(function (a) { return /setup.*\.exe$/i.test(a.name); }); }
+      var d = (aparato === 'windows' ? todas.find(traeExe) : todas[0]) || {};
       var lista = d.assets || [];
       function buscar(re) { return lista.find(function (a) { return re.test(a.name) && !/androidtv/i.test(a.name); }); }
       if (aparato === 'windows') {
