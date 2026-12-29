@@ -92,7 +92,7 @@ const copy = {
       },
       {
         q: '¿Cómo la desinstalo?',
-        a: 'En Windows y Linux, el mismo comando de instalación abre un menú con la opción Desinstalar. En Android, como cualquier otra app: mantené presionado el ícono y elegí desinstalar, o desde Ajustes → Aplicaciones.',
+        a: 'En Windows, desde Configuración → Aplicaciones, o con el mismo comando de instalación, que abre un menú con la opción Desinstalar. En el televisor, desde la propia app (2.0.4 o más nueva): Ajustes → Sistema → Desinstalar PrismHub. Se borra también todo lo que guardó.',
       },
       {
         q: 'Windows bloqueó o borró el instalador, ¿está infectado?',
@@ -152,6 +152,8 @@ const copy = {
         steps: [
           'Si ya la tenés instalada y abierta: la propia app avisa cuando hay una versión nueva y ofrece actualizar con un botón, ahí mismo.',
           'Por consola en Windows: corré el mismo comando de instalación de arriba y elegí la opción [2] Actualizar en el menú.',
+          'En el televisor: Ajustes → Sistema → Versión y actualizaciones.',
+          'Cada plataforma tiene su propia versión: la última de Windows y la de televisores pueden no ser la misma.',
         ],
       },
       {
@@ -159,7 +161,7 @@ const copy = {
         title: 'Desinstalar',
         steps: [
           'En Windows: corré el mismo comando de instalación y elegí la opción [3] Desinstalar en el menú, o desde Configuración → Aplicaciones.',
-          'En Android: mantené presionado el ícono de la app y elegí desinstalar, o andá a Ajustes → Aplicaciones → PrismHub → Desinstalar.',
+          'En el televisor: abrí PrismHub y andá a Ajustes → Sistema → Desinstalar PrismHub (desde la 2.0.4), o a los ajustes del televisor → Aplicaciones → PrismHub → Desinstalar.',
         ],
       },
     ],
@@ -209,7 +211,7 @@ const copy = {
       },
       {
         q: 'How do I uninstall it?',
-        a: 'On Windows and Linux, the same install command opens a menu with an Uninstall option. On Android, like any other app: long-press the icon and choose uninstall, or go to Settings → Apps.',
+        a: 'On Windows, from Settings → Apps, or with the same install command, which opens a menu with an Uninstall option. On TV, from the app itself (2.0.4 or newer): Settings → System → Uninstall PrismHub. Everything it saved is deleted too.',
       },
       {
         q: 'Windows blocked or deleted the installer — is it infected?',
@@ -269,6 +271,8 @@ const copy = {
         steps: [
           "If it's already installed and open: the app itself notifies you when a new version is out and offers to update with a button, right there.",
           'Via console on Windows: run the same install command above and choose option [2] Update in the menu.',
+          'On TV: Settings → System → Version and updates.',
+          'Each platform has its own version: the latest one for Windows and for TVs may not be the same.',
         ],
       },
       {
@@ -276,7 +280,7 @@ const copy = {
         title: 'Uninstall',
         steps: [
           'On Windows: run the same install command and choose option [3] Uninstall in the menu, or go to Settings → Apps.',
-          'On Android: long-press the app icon and choose uninstall, or go to Settings → Apps → PrismHub → Uninstall.',
+          'On TV: open PrismHub and go to Settings → System → Uninstall PrismHub (2.0.4 and up), or to the TV settings → Apps → PrismHub → Uninstall.',
         ],
       },
     ],

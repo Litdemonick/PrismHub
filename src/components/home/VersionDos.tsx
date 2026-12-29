@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Gauge, Layers, ShieldCheck, Tv } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
 import { APP_VERSION, TV_VERSION, formatDate, useLatestRelease } from '../../lib/githubRelease';
-import { WindowsIcon, AndroidIcon, AndroidTvIcon } from '../PlatformIcons';
+import { WindowsIcon, LinuxIcon, AndroidIcon, AndroidTvIcon } from '../PlatformIcons';
 import { fadeUp } from '../../lib/animaciones';
 import { Eyebrow } from './comun';
 
@@ -35,7 +35,7 @@ export default function VersionDos() {
           </p>
         </div>
 
-        <div className="mt-9 grid gap-4 md:grid-cols-3">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Plataforma
             icono={<WindowsIcon className="h-5 w-5" />}
             nombre={t('platforms.windows')}
@@ -59,6 +59,15 @@ export default function VersionDos() {
             detalle={t('v2.soonDesc')}
             accion={t('v2.more')}
             to="/android"
+            espera
+          />
+          <Plataforma
+            icono={<LinuxIcon className="h-5 w-5" />}
+            nombre={t('platforms.linux')}
+            version={t('platforms.unverified')}
+            detalle={t('v2.linuxDesc')}
+            accion={t('v2.more')}
+            to="/linux"
             espera
           />
         </div>

@@ -9,9 +9,9 @@
 [![Releases](https://img.shields.io/github/v/release/Litdemonick/PrismHub?style=for-the-badge&label=versi%C3%B3n)](https://github.com/Litdemonick/PrismHub/releases)
 [![Descargas](https://img.shields.io/github/downloads/Litdemonick/PrismHub/total?style=for-the-badge)](https://github.com/Litdemonick/PrismHub/releases)
 [![Licencia](https://img.shields.io/badge/licencia-freeware-informational?style=for-the-badge)](https://litdemonick.github.io/PrismHub/#/license)
-[![Plataforma](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-informational?style=for-the-badge)](#instalación)
+[![Plataforma](https://img.shields.io/badge/plataforma-Windows%20%7C%20Android%20TV-informational?style=for-the-badge)](#instalación)
 
-**[🌐 Sitio oficial](https://litdemonick.github.io/PrismHub/) · [⬇️ Descargar](https://github.com/Litdemonick/PrismHub/releases/latest) · [💬 Discord](https://discord.gg/a9vBhQwqHa)**
+**[🌐 Sitio oficial](https://litdemonick.github.io/PrismHub/) · [⬇️ Descargar](https://litdemonick.github.io/PrismHub/) · [💬 Discord](https://discord.gg/a9vBhQwqHa)**
 
 </div>
 
@@ -34,7 +34,9 @@
 
 Una aplicación **nativa** — no una página web empaquetada — para ver anime,
 películas y series, leer mangas y cómics, y seguir canales en vivo, todo
-desde un mismo lugar. Hoy se instala en **Windows 10 y 11 (64 bits)**.
+desde un mismo lugar. **La versión 2 ya está en
+Windows 10 y 11 (64 bits) y en televisores** con Android TV, Google TV, Fire TV o
+TV Box; cada plataforma avanza con su propia versión.
 
 - **Cinco zonas:** Anime, Películas y series, Mangas, Cómics y En vivo.
 - **El catálogo crece sin esperar una versión nueva de la app.** Los
@@ -46,8 +48,8 @@ desde un mismo lugar. Hoy se instala en **Windows 10 y 11 (64 bits)**.
 - **Descargas para ver sin conexión.** Episodios y capítulos sueltos o
   temporadas enteras, eligiendo servidor y calidad, para mirar o leer sin
   internet desde la misma app.
-- **Lector integrado** para mangas y cómics.
-- **Perfiles.** Varios en la misma PC, cada uno con su historial y sus
+- **Lector integrado** para mangas y cómics (en Windows).
+- **Perfiles.** Varios en el mismo aparato, cada uno con su historial y sus
   favoritos, con PIN si querés.
 - **Tu progreso, en tu aparato.** Sin cuentas ni servidores propios
   registrando qué mirás.
@@ -57,7 +59,7 @@ desde un mismo lugar. Hoy se instala en **Windows 10 y 11 (64 bits)**.
 
 ## Capturas
 
-Capturas reales de la app en Windows, sin retoques.
+Capturas reales de la app, sin retoques. En la PC:
 
 <div align="center">
 <img src="public/screenshots/windows/inicio.webp" alt="Inicio de PrismHub en Windows" width="820" />
@@ -67,6 +69,15 @@ Capturas reales de la app en Windows, sin retoques.
 <br />
 <img src="public/screenshots/windows/mangas.webp" alt="Zona Mangas" width="405" />
 <img src="public/screenshots/windows/extensiones.webp" alt="Extensiones" width="405" />
+</div>
+
+Y en el televisor, con una app propia para usar con el control:
+
+<div align="center">
+<img src="public/screenshots/tv/inicio.webp" alt="Inicio de PrismHub en un televisor" width="820" />
+<br /><br />
+<img src="public/screenshots/tv/peliculas.webp" alt="Películas en el televisor" width="405" />
+<img src="public/screenshots/tv/biblioteca.webp" alt="Biblioteca en el televisor" width="405" />
 </div>
 
 ## Por qué existe
@@ -81,7 +92,7 @@ historial o los favoritos que ya tenías.
 
 | Plataforma | Estado |
 |---|---|
-| **Windows 10 / 11 (64 bits)** | Disponible. Instalador en [Releases](https://github.com/Litdemonick/PrismHub/releases/latest), o desde PowerShell: `irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 \| iex` |
+| **Windows 10 / 11 (64 bits)** | Disponible. Instalador en [el sitio](https://litdemonick.github.io/PrismHub/#/windows), o desde PowerShell: `irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 \| iex` |
 | **Android** (celular y tablet) | Próximamente — se está rediseñando |
 | **Linux** | Sin verificar — todavía no se probó que funcione, así que por ahora no se puede instalar |
 | **Android TV, Google TV, Fire TV, TV Box** (Android 7 o más) | Beta. [APK de televisor](https://github.com/Litdemonick/PrismHub/releases/latest/download/PrismHub-TV.apk), o en la app Downloader, con el código **`7107978`** |

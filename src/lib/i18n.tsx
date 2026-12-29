@@ -32,6 +32,7 @@ export const dict = {
     'v2.more': 'Saber más',
     'v2.soon': 'En camino',
     'v2.soonDesc': 'La versión 2 para celulares y tablets se está preparando.',
+    'v2.linuxDesc': 'Se habilita cuando esté comprobado que funciona.',
     'v2.new.title': 'Diseño nuevo',
     'v2.new.desc': 'Inicio, fichas, reproductor, biblioteca y ajustes rehechos, con perfiles para cada persona.',
     'v2.fast.title': 'Más rápida',
@@ -158,7 +159,7 @@ export const dict = {
     'zones.many': '{n} fuentes',
     'zones.loading': 'Leyendo el catálogo…',
     'download.nextZone': 'Lo que viene',
-    'download.nextDesc': 'La versión 2 ya está en Windows y en televisores. Android vuelve rediseñado más adelante y Linux espera a estar verificado.',
+    'download.nextDesc': 'La versión 2 ya está en Windows y en televisores. Cada una avanza con su propia versión. Android vuelve rediseñado más adelante y Linux espera a estar verificado.',
   },
   en: {
     'nav.home': 'Home',
@@ -181,6 +182,7 @@ export const dict = {
     'v2.more': 'Learn more',
     'v2.soon': 'On its way',
     'v2.soonDesc': 'Version 2 for phones and tablets is being prepared.',
+    'v2.linuxDesc': 'It opens up once we have checked that it works.',
     'v2.new.title': 'New design',
     'v2.new.desc': 'Home, details, player, library and settings rebuilt, with a profile for each person.',
     'v2.fast.title': 'Faster',
@@ -307,7 +309,7 @@ export const dict = {
     'zones.many': '{n} sources',
     'zones.loading': 'Reading the catalog…',
     'download.nextZone': 'What\'s next',
-    'download.nextDesc': 'Version 2 is out on Windows and on TVs. Android comes back redesigned later, and Linux waits until it\'s verified.',
+    'download.nextDesc': 'Version 2 is out on Windows and on TVs. Each one moves at its own pace. Android comes back redesigned later, and Linux waits until it\'s verified.',
   },
 } as const;
 

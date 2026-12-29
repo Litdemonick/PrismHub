@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Download, Info, ListChecks, ShieldAlert, RefreshCw } from 'lucide-react';
+import { Download, Info, ListChecks, ShieldAlert, RefreshCw, Trash2 } from 'lucide-react';
 import Layout from '../components/Layout';
 import { AndroidTvIcon } from '../components/PlatformIcons';
 import RequirementsTable from '../components/RequirementsTable';
@@ -34,6 +34,8 @@ const copy = {
     usb: 'Descargá el APK en otro aparato, pasalo a un pendrive y abrilo desde el explorador de archivos del televisor.',
     updateTitle: 'Actualizar',
     update: 'La app avisa cuando hay una versión nueva y se actualiza desde Ajustes. También sirve repetir los mismos pasos: se instala encima, sin perder nada. Solo si venís de una versión anterior a la 2.0.3 se empieza de cero, porque esta es otra app.',
+    removeTitle: 'Desinstalar',
+    remove: 'Desde la misma app, a partir de la 2.0.4: Ajustes → Sistema → Desinstalar PrismHub. Borra la app con todo lo que guardó en el televisor.',
     brandsTitle: 'Dónde no se puede',
     brands: 'Los televisores que no son Android no pueden instalar APK: Samsung (Tizen), LG (webOS) y Roku. Ahí hace falta conectar un Fire TV, un TV Box o un Chromecast con Google TV.',
   },
@@ -57,6 +59,8 @@ const copy = {
     usb: "Download the APK on another device, copy it to a USB drive and open it from the TV's file manager.",
     updateTitle: 'Updating',
     update: 'The app tells you when there is a new version and updates from Settings. Repeating these steps works too: it installs on top and nothing is lost. Only when coming from a version before 2.0.3 you start fresh, because this is a different app.',
+    removeTitle: 'Uninstalling',
+    remove: 'From the app itself, 2.0.4 and up: Settings → System → Uninstall PrismHub. It removes the app and everything it saved on the TV.',
     brandsTitle: "Where it can't be installed",
     brands: "TVs that don't run Android can't install APKs: Samsung (Tizen), LG (webOS) and Roku. Those need a Fire TV, a TV box or a Chromecast with Google TV plugged in.",
   },
@@ -120,9 +124,9 @@ export default function AndroidTv() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5 }}
-            className="mt-8 grid gap-4 lg:grid-cols-3"
+            className="mt-8 grid gap-4 lg:grid-cols-2"
           >
-            <div className="surface rounded-2xl px-6 py-5 lg:col-span-3">
+            <div className="surface rounded-2xl px-6 py-5 lg:col-span-2">
               <div className="mb-4 flex items-center gap-2">
                 <ListChecks className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
                 <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold">{c.stepsTitle}</h2>
@@ -143,6 +147,7 @@ export default function AndroidTv() {
             </div>
             <Dato icono={<Download className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.usbTitle} cuerpo={c.usb} />
             <Dato icono={<RefreshCw className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.updateTitle} cuerpo={c.update} />
+            <Dato icono={<Trash2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.removeTitle} cuerpo={c.remove} />
             <Dato icono={<ShieldAlert className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.brandsTitle} cuerpo={c.brands} />
           </motion.div>
 

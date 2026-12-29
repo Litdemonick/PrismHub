@@ -39,7 +39,7 @@ const copy = {
     vcBody:
       'Pasa sobre todo en un Windows recién formateado o instalado desde cero: le falta el Visual C++ Redistributable, una pieza de Microsoft que PrismHub (y cualquier app hecha con Flutter) necesita para arrancar — no es un archivo dañado ni un problema de PrismHub.',
     vcAuto: 'Instalando por consola (arriba) esto se resuelve solo: el script lo detecta y lo instala antes de terminar, sin pedir reiniciar.',
-    vcManual: 'Si instalaste con el .exe de Releases y te aparece el error, descargalo directo de Microsoft e instalalo:',
+    vcManual: 'El instalador .exe actual ya la trae adentro. Si igual te aparece el error, descargala directo de Microsoft e instalala:',
     vcLink: 'Visual C++ Redistributable (oficial, aka.ms/Microsoft) →',
   },
   en: {
@@ -68,7 +68,7 @@ const copy = {
     vcBody:
       "This mostly happens on a freshly formatted or clean-installed Windows: it's missing the Visual C++ Redistributable, a Microsoft component PrismHub (and any Flutter-built app) needs to start — it's not a corrupted file or a PrismHub problem.",
     vcAuto: "Installing via the console command (above) fixes this on its own: the script detects it and installs it before finishing, no restart needed.",
-    vcManual: "If you installed with the .exe from Releases and hit this error, download it straight from Microsoft and install it:",
+    vcManual: "The current .exe installer already includes it. If you still hit this error, download it straight from Microsoft and install it:",
     vcLink: 'Visual C++ Redistributable (official, aka.ms/Microsoft) →',
   },
 } as const;
