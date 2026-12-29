@@ -7,7 +7,7 @@ export const REPO = 'Litdemonick/PrismHub';
 // Actualizar a mano cada vez que cambie la última versión real publicada.
 // Cada plataforma va por su lado: esta es la de Windows.
 export const APP_VERSION = 'v2.0.3';
-export const TV_VERSION = 'v2.0.4';
+export const TV_VERSION = 'v2.0.5';
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type ReleaseInfo = {

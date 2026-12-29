@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Download, Info, ListChecks, ShieldAlert, RefreshCw, Trash2 } from 'lucide-react';
+import { Download, Info, ListChecks, ShieldAlert, RefreshCw, Trash2, Gamepad2, Wifi } from 'lucide-react';
 import Layout from '../components/Layout';
 import { AndroidTvIcon } from '../components/PlatformIcons';
 import RequirementsTable from '../components/RequirementsTable';
@@ -30,6 +30,10 @@ const copy = {
       'Cuando termine de bajar, elegí Instalar.',
       'Abrí PrismHub, creá tu perfil y activá las extensiones que quieras.',
     ],
+    controlTitle: 'Con qué se maneja',
+    control: 'Con el control del televisor, un mando de PlayStation, Xbox o genérico, o un teclado y un ratón, por Bluetooth o por USB. En Ajustes → Control se ve qué hace cada botón y se puede cambiar.',
+    netTitle: 'Con internet lento',
+    net: 'La app guarda más video por delante y ajusta la calidad a tu conexión. En Ajustes hay un probador que mide la velocidad que llega de verdad al televisor.',
     usbTitle: 'Sin Downloader',
     usb: 'Descargá el APK en otro aparato, pasalo a un pendrive y abrilo desde el explorador de archivos del televisor.',
     updateTitle: 'Actualizar',
@@ -55,6 +59,10 @@ const copy = {
       'When the download finishes, choose Install.',
       'Open PrismHub, create your profile and turn on the extensions you want.',
     ],
+    controlTitle: 'What you can use it with',
+    control: 'The TV remote, a PlayStation, Xbox or generic controller, or a keyboard and mouse, over Bluetooth or USB. Settings → Control shows what each button does and lets you change it.',
+    netTitle: 'On slow internet',
+    net: 'The app keeps more video ready ahead and adjusts the quality to your connection. Settings has a test that measures the speed that really reaches the TV.',
     usbTitle: 'Without Downloader',
     usb: "Download the APK on another device, copy it to a USB drive and open it from the TV's file manager.",
     updateTitle: 'Updating',
@@ -145,6 +153,8 @@ export default function AndroidTv() {
                 ))}
               </ol>
             </div>
+            <Dato icono={<Gamepad2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.controlTitle} cuerpo={c.control} />
+            <Dato icono={<Wifi className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.netTitle} cuerpo={c.net} />
             <Dato icono={<Download className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.usbTitle} cuerpo={c.usb} />
             <Dato icono={<RefreshCw className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.updateTitle} cuerpo={c.update} />
             <Dato icono={<Trash2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.removeTitle} cuerpo={c.remove} />

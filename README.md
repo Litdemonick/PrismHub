@@ -33,12 +33,13 @@
 ## Qué es PrismHub
 
 Una aplicación **nativa** — no una página web empaquetada — para ver anime,
-películas y series, leer mangas y cómics, y seguir canales en vivo, todo
-desde un mismo lugar. **La versión 2 ya está en
+películas y series, seguir canales en vivo y, en Windows, leer mangas y
+cómics, todo desde un mismo lugar. **La versión 2 ya está en
 Windows 10 y 11 (64 bits) y en televisores** con Android TV, Google TV, Fire TV o
 TV Box; cada plataforma avanza con su propia versión.
 
-- **Cinco zonas:** Anime, Películas y series, Mangas, Cómics y En vivo.
+- **Cinco zonas:** Anime, Películas y series, Mangas, Cómics y En vivo. En el
+  televisor no hay mangas ni cómics: es todo para mirar.
 - **El catálogo crece sin esperar una versión nueva de la app.** Los
   sitios nuevos y los arreglos llegan actualizando el repositorio de
   extensiones, no reinstalando PrismHub.
@@ -49,6 +50,8 @@ TV Box; cada plataforma avanza con su propia versión.
   temporadas enteras, eligiendo servidor y calidad, para mirar o leer sin
   internet desde la misma app.
 - **Lector integrado** para mangas y cómics (en Windows).
+- **En el televisor, con lo que tengas a mano:** el control, un mando de
+  PlayStation, Xbox o genérico, o un teclado y un ratón.
 - **Perfiles.** Varios en el mismo aparato, cada uno con su historial y sus
   favoritos, con PIN si querés.
 - **Tu progreso, en tu aparato.** Sin cuentas ni servidores propios
@@ -71,7 +74,7 @@ Capturas reales de la app, sin retoques. En la PC:
 <img src="public/screenshots/windows/extensiones.webp" alt="Extensiones" width="405" />
 </div>
 
-Y en el televisor, con una app propia para usar con el control:
+Y en el televisor, con una app propia:
 
 <div align="center">
 <img src="public/screenshots/tv/inicio.webp" alt="Inicio de PrismHub en un televisor" width="820" />

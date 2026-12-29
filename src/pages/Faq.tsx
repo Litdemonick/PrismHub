@@ -56,7 +56,7 @@ const copy = {
     faqs: [
       {
         q: '¿Qué es PrismHub?',
-        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows y en televisores; Android se está rediseñando y Linux todavía está sin verificar. El contenido es de cada sitio de internet y de quienes lo crearon; las extensiones de prism+, el repositorio oficial, solo se conectan a esos sitios, y cada una muestra siempre de dónde viene, con su nombre real.',
+        a: 'Una aplicación nativa para ver anime, películas y series, seguir canales en vivo y, en Windows, leer mangas y cómics. Hoy se instala en Windows y en televisores; Android se está rediseñando y Linux todavía está sin verificar. El contenido es de cada sitio de internet y de quienes lo crearon; las extensiones de prism+, el repositorio oficial, solo se conectan a esos sitios, y cada una muestra siempre de dónde viene, con su nombre real.',
       },
       {
         q: '¿En qué sistemas se puede instalar?',
@@ -175,7 +175,7 @@ const copy = {
     faqs: [
       {
         q: 'What is PrismHub?',
-        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows and on TVs; Android is being redesigned and Linux isn\'t verified yet. Content belongs to each website on the internet and to the people who made it; prism+ extensions, from the official repository, only connect to those sites, and each one always shows where it comes from, under its real name.',
+        a: 'A native app for watching anime, movies and series, following live channels and, on Windows, reading manga and comics. Today it installs on Windows and on TVs; Android is being redesigned and Linux isn\'t verified yet. Content belongs to each website on the internet and to the people who made it; prism+ extensions, from the official repository, only connect to those sites, and each one always shows where it comes from, under its real name.',
       },
       {
         q: 'Which systems can I install it on?',
