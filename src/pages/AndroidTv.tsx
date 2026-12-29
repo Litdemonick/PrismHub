@@ -5,7 +5,7 @@ import { AndroidTvIcon } from '../components/PlatformIcons';
 import RequirementsTable from '../components/RequirementsTable';
 import { useLang } from '../lib/i18n';
 import {
-  APP_VERSION,
+  TV_VERSION,
   CODIGO_DOWNLOADER,
   DIRECCION_TV,
   fallbackDownloads,
@@ -109,7 +109,7 @@ export default function AndroidTv() {
             >
               <Download className="h-4 w-4 shrink-0" />
               <span>
-                {c.button} · {release?.tag ?? APP_VERSION}
+                {c.button} · {release?.tag ?? TV_VERSION}
                 {apk?.size ? ` · ${formatSize(apk.size)}` : ''}
               </span>
             </a>

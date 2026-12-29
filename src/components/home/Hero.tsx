@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Download, GitFork, Clock } from 'lucide-react';
+import { ArrowRight, Download, GitFork, Clock } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
-import { APP_VERSION, detectPlatform, useExtensionCount, useLatestRelease } from '../../lib/githubRelease';
+import { APP_VERSION, TV_VERSION, detectPlatform, useExtensionCount, useLatestRelease } from '../../lib/githubRelease';
 import { WindowsIcon, AndroidTvIcon } from '../PlatformIcons';
 import Gorrito from '../navidad/Gorrito';
 import { esNavidad } from '../../lib/temporada';
@@ -54,6 +54,7 @@ export default function Hero() {
   const { t } = useLang();
   const extensiones = useExtensionCount();
   const release = useLatestRelease();
+  const releaseTv = useLatestRelease('tv');
   // El botón principal manda a la página de instrucciones del sistema de
   // quien mira — no descarga de una: la idea es que se lea el aviso antes.
   const plataforma = detectPlatform();
@@ -71,6 +72,23 @@ export default function Hero() {
           <motion.div {...aparece(0)}>
             <Eyebrow>{t('hero.badge')}</Eyebrow>
           </motion.div>
+
+          <motion.button
+            type="button"
+            {...aparece(0.03)}
+            onClick={() => document.getElementById('version-2')?.scrollIntoView({ behavior: 'smooth' })}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-semibold transition-colors hover:border-[var(--accent)]"
+            style={{ borderColor: 'var(--border-strong)' }}
+          >
+            <span
+              className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide"
+              style={{ background: 'linear-gradient(110deg, var(--accent), var(--accent-2))', color: '#fff' }}
+            >
+              {t('platforms.new')}
+            </span>
+            {t('hero.v2')}
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </motion.button>
 
           <motion.h1
             {...aparece(0.05)}
@@ -152,17 +170,18 @@ export default function Hero() {
             />
             <Dato
               valor={
-                <span className="inline-flex flex-wrap items-baseline justify-center gap-x-1.5 lg:justify-start">
-                  {release?.tag ?? APP_VERSION}
-                  <span
-                    className="rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-                    style={{ background: 'color-mix(in srgb, var(--accent) 18%, transparent)', color: 'var(--accent)' }}
-                  >
-                    beta
+                <span className="flex flex-col items-center gap-0.5 text-sm sm:text-base lg:items-start">
+                  <span className="inline-flex items-center gap-1.5">
+                    <WindowsIcon className="h-3.5 w-3.5" />
+                    {release?.tag ?? APP_VERSION}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <AndroidTvIcon className="h-3.5 w-3.5" />
+                    {releaseTv?.tag ?? TV_VERSION}
                   </span>
                 </span>
               }
-              etiqueta="Freeware"
+              etiqueta={t('hero.stat.version')}
             />
           </motion.div>
         </div>

@@ -5,7 +5,9 @@ export const REPO = 'Litdemonick/PrismHub';
 // encuentra nada — este repo recién empieza a recibir releases, así que
 // hasta que llegue la primera acá, esto es lo único que hay para mostrar.
 // Actualizar a mano cada vez que cambie la última versión real publicada.
+// Cada plataforma va por su lado: esta es la de Windows.
 export const APP_VERSION = 'v2.0.3';
+export const TV_VERSION = 'v2.0.4';
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type ReleaseInfo = {
@@ -51,7 +53,8 @@ function latestDownloadUrl(assetName: string) {
 }
 
 export const fallbackDownloads = {
-  windows: latestDownloadUrl(fallbackAssetNames.windows),
+  // A SU versión y no a «latest»: la última puede ser solo de televisor.
+  windows: `https://github.com/${REPO}/releases/download/${APP_VERSION}/${fallbackAssetNames.windows}`,
   linux: latestDownloadUrl(fallbackAssetNames.linux),
   androidUniversal: latestDownloadUrl(fallbackAssetNames.androidUniversal),
   androidArm64: latestDownloadUrl(fallbackAssetNames.androidArm64),
@@ -60,9 +63,9 @@ export const fallbackDownloads = {
   tv: latestDownloadUrl('PrismHub-TV.apk'),
 };
 
-export function formatDate(iso?: string) {
+export function formatDate(iso?: string, lang: 'es' | 'en' = 'es') {
   if (!iso) return '';
-  return new Date(iso).toLocaleDateString('es-ES', {
+  return new Date(iso).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

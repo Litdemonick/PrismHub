@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import Layout from '../components/Layout';
 import RequirementsTable from '../components/RequirementsTable';
 import Hero from '../components/home/Hero';
+import VersionDos from '../components/home/VersionDos';
 import Galeria from '../components/home/Galeria';
 import Zonas from '../components/home/Zonas';
 import Funciones from '../components/home/Funciones';
@@ -26,6 +27,7 @@ export default function Home() {
   return (
     <Layout>
       <Hero />
+      <VersionDos />
       <Galeria />
       <Zonas />
       <Funciones />

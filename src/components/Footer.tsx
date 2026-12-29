@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Puzzle, Tag } from 'lucide-react';
+import { ArrowUpRight, Puzzle } from 'lucide-react';
 import { useLang } from '../lib/i18n';
-import { APP_VERSION, useExtensionCount, useLatestRelease } from '../lib/githubRelease';
+import { APP_VERSION, TV_VERSION, useExtensionCount, useLatestRelease } from '../lib/githubRelease';
 import { esNavidad } from '../lib/temporada';
 import { WindowsIcon, AndroidTvIcon } from './PlatformIcons';
 import Gorrito from './navidad/Gorrito';
@@ -14,6 +14,7 @@ export default function Footer() {
   // prism+ y la versión de la última publicación del repo.
   const extensiones = useExtensionCount();
   const release = useLatestRelease();
+  const releaseTv = useLatestRelease('tv');
 
   const columns = [
     {
@@ -69,9 +70,8 @@ export default function Footer() {
               {t('footer.tagline')}
             </p>
             <div className="flex max-w-[260px] flex-wrap gap-2">
-              <Chip icono={<WindowsIcon className="h-3 w-3" />} texto="Windows 10 / 11" />
-              <Chip icono={<AndroidTvIcon className="h-3 w-3" />} texto="Android TV · Fire TV" />
-              <Chip icono={<Tag className="h-3 w-3" />} texto={release?.tag ?? APP_VERSION} />
+              <Chip icono={<WindowsIcon className="h-3 w-3" />} texto={`Windows · ${release?.tag ?? APP_VERSION}`} />
+              <Chip icono={<AndroidTvIcon className="h-3 w-3" />} texto={`TV · ${releaseTv?.tag ?? TV_VERSION}`} />
               {extensiones != null && (
                 <Chip icono={<Puzzle className="h-3 w-3" />} texto={`${extensiones} ${t('hero.stat.extensions')}`} />
               )}

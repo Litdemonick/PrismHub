@@ -4,7 +4,7 @@ import { ArrowUpRight, Download, Check, Lock, Clock, Compass } from 'lucide-reac
 import DeveloperNote from '../DeveloperNote';
 import { WindowsIcon, LinuxIcon, AndroidIcon, AndroidTvIcon } from '../PlatformIcons';
 import { useLang } from '../../lib/i18n';
-import { APP_VERSION, formatSize, useLatestRelease } from '../../lib/githubRelease';
+import { APP_VERSION, TV_VERSION, formatSize, useLatestRelease } from '../../lib/githubRelease';
 import { Eyebrow } from './comun';
 import { fadeUp } from '../../lib/animaciones';
 
@@ -78,7 +78,7 @@ export default function Descargas() {
                   )}
                 </div>
                 <p className="mt-1.5 font-mono text-xs" style={{ color: 'var(--text-faint)' }}>
-                  {release?.tag ?? APP_VERSION}
+                  {t('download.latest')} {release?.tag ?? APP_VERSION}
                   {exe?.size ? ` · ${formatSize(exe.size)}` : ''} · Windows 10 / 11 · 64 bits
                 </p>
                 <p className="mt-3 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -135,7 +135,7 @@ export default function Descargas() {
               </span>
             </div>
             <p className="mt-1.5 font-mono text-xs" style={{ color: 'var(--text-faint)' }}>
-              {releaseTv?.tag ?? APP_VERSION}
+              {t('download.latest')} {releaseTv?.tag ?? TV_VERSION}
               {releaseTv?.tv?.size ? ` · ${formatSize(releaseTv.tv.size)}` : ''} · Android 7+ · 32 / 64 bits
             </p>
             <p className="mt-2 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
