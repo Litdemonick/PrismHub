@@ -26,7 +26,7 @@ export type ReleaseInfo = {
 /** El código de Downloader (go.aftvnews.com) para instalar en un televisor.
  * Apunta a `latest/download/PrismHub-TV.apk`, así que no cambia con cada
  * versión. Vacío: la página muestra solo la dirección. */
-export const CODIGO_DOWNLOADER = '';
+export const CODIGO_DOWNLOADER = '7107978';
 /** La dirección corta que se escribe con el control: public/tv/index.html. */
 export const DIRECCION_TV = 'litdemonick.github.io/PrismHub/tv';
 
