@@ -111,7 +111,7 @@ function Plataforma({
       className="group flex flex-col rounded-3xl border p-5 transition-colors hover:border-[var(--accent)]"
       style={{ borderColor: 'var(--border-strong)', background: 'color-mix(in srgb, var(--surface-2) 55%, transparent)' }}
     >
-      <span className="flex items-center gap-3 text-sm font-semibold">
+      <span className="flex min-h-12 items-center gap-3 text-sm font-semibold">
         <span
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
           style={
