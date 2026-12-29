@@ -34,7 +34,7 @@ export type DownloadPlatform = 'windows' | 'linux' | 'android';
 export type AndroidVariant = 'auto' | 'arm64-v8a' | 'armeabi-v7a' | 'x86_64';
 
 const fallbackAssetNames = {
-  windows: `PrismHub-setup-windows-${APP_VERSION}.exe`,
+  windows: `PrismHub-setup-${APP_VERSION}.exe`,
   linux: `PrismHub-${APP_VERSION}-linux-x64.tar.gz`,
   // Sin la version adentro: estos son el respaldo para cuando no se puede
   // consultar la API de GitHub, y con la version clavada apuntaban a una
