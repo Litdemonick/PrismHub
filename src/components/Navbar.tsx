@@ -21,7 +21,7 @@ export default function Navbar({ navidad = false }: { navidad?: boolean }) {
   const { pathname } = useLocation();
 
   return (
-    <nav className="barra-superior sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 backdrop-blur-xl md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 72%, transparent)', borderColor: 'var(--border)' }}>
+    <nav className="barra-superior sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-5 py-3.5 md:px-10 md:py-4" style={{ background: 'color-mix(in srgb, var(--bg) 94%, transparent)', borderColor: 'var(--border)' }}>
       <Link to="/" onClick={() => subirSiYaEstas(pathname, '/')} className="group flex items-center gap-2.5 shrink-0">
         <span className="relative block h-9 w-9">
           <img

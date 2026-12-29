@@ -5,7 +5,7 @@ import Guirnalda from './navidad/Guirnalda';
 import { esNavidad } from '../lib/temporada';
 
 /** El armazón de cada página: navbar, guirnalda, contenido y pie. Lo que
- * no cambia al navegar (el agua, la nieve, el puntero, la barra de abajo)
+ * no cambia al navegar (el fondo, la nieve, el puntero, la barra de abajo)
  * vive en FondoDelSitio, montado una sola vez en App. Si está vestido de
  * Navidad se decide por la fecha y no a mano. */
 const navidad = esNavidad();

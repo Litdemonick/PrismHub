@@ -133,6 +133,10 @@ export default function Descargas() {
                 {t('platforms.new')}
               </span>
             </div>
+            <p className="mt-1.5 font-mono text-xs" style={{ color: 'var(--text-faint)' }}>
+              {release?.tag ?? APP_VERSION}
+              {release?.tv?.size ? ` · ${formatSize(release.tv.size)}` : ''} · Android 7+ · 32 / 64 bits
+            </p>
             <p className="mt-2 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               {t('platforms.tvDesc')}
             </p>

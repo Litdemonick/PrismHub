@@ -136,7 +136,7 @@ export default function Galeria() {
               </AnimatePresence>
             </div>
             <span
-              className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100"
+              className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100"
               style={{ background: 'rgba(0,0,0,0.55)' }}
             >
               <Maximize2 className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export default function Galeria() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8"
           >
             <button
               type="button"

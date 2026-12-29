@@ -10,7 +10,7 @@ import { subirSiYaEstas } from '../lib/navegacion';
  *
  * Solo en pantallas chicas (en tablet y PC manda la barra de arriba).
  * Respeta la zona segura de abajo — la barra de gestos del teléfono — y es
- * de color sólido: un desenfoque sobre el agua que se mueve obligaría al
+ * de color sólido: un desenfoque sobre lo que se desplaza obligaría al
  * celular a recalcularlo en cada cuadro. */
 const DESTINOS: { clave: DictKey; a: string; Icono: LucideIcon }[] = [
   { clave: 'nav.home', a: '/', Icono: House },

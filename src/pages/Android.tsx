@@ -9,16 +9,16 @@ import { useLang } from '../lib/i18n';
 // en el historial del repo para recuperarla entonces).
 const copy = {
   es: {
-    title: 'PrismHub en Android',
+    title: 'PrismHub en celular y tablet',
     badge: 'Próximamente',
-    body: 'La app de Android se está rediseñando, así que por ahora no se puede instalar desde acá. Vuelve cuando el rediseño esté terminado y probado — mientras tanto, PrismHub está disponible en Windows y en televisores.',
+    body: 'La app de Android para celulares y tablets se está rediseñando, así que por ahora no se puede instalar desde acá. Vuelve cuando el rediseño esté terminado y probado — mientras tanto, PrismHub está disponible en Windows y en televisores.',
     tv: '¿Tenés un televisor? La app de Android TV ya se puede instalar: está en la página de televisores.',
     back: 'Ver dónde se puede instalar',
   },
   en: {
-    title: 'PrismHub on Android',
+    title: 'PrismHub on phone and tablet',
     badge: 'Coming soon',
-    body: "The Android app is being redesigned, so it can't be installed from here for now. It comes back once the redesign is finished and tested — meanwhile, PrismHub is available on Windows and on TVs.",
+    body: "The Android app for phones and tablets is being redesigned, so it can't be installed from here for now. It comes back once the redesign is finished and tested — meanwhile, PrismHub is available on Windows and on TVs.",
     tv: "Got a TV? The Android TV app can already be installed: see the TV page.",
     back: 'See where it can be installed',
   },
