@@ -29,6 +29,7 @@ export default function Footer() {
       title: t('footer.install'),
       links: [
         { label: t('platforms.windows'), to: '/windows' },
+        { label: t('platforms.androidTv'), to: '/tv' },
         { label: t('footer.allReleases'), to: 'https://github.com/Litdemonick/PrismHub/releases', external: true },
       ],
     },

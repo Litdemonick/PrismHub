@@ -59,7 +59,7 @@ const copy = {
       },
       {
         q: '¿En qué sistemas se puede instalar?',
-        a: 'Hoy, en Windows 10 y 11 (64 bits): por consola o con el instalador .exe. Android se está rediseñando y vuelve cuando esté terminado y probado. Linux todavía está sin verificar y por ahora no se puede instalar. Android TV sigue en pausa.',
+        a: 'Hoy, en Windows 10 y 11 (64 bits), por consola o con el instalador .exe, y en televisores con Android TV, Google TV, Fire TV o TV Box (desde Android 7). Android se está rediseñando y vuelve cuando esté terminado y probado. Linux todavía está sin verificar y por ahora no se puede instalar.',
       },
       {
         q: '¿En qué idioma está el contenido?',
@@ -166,7 +166,7 @@ const copy = {
       },
       {
         q: 'Which systems can I install it on?',
-        a: "Today, Windows 10 and 11 (64-bit): via console or with the .exe installer. Android is being redesigned and comes back once it's finished and tested. Linux isn't verified yet and can't be installed for now. Android TV stays on hold.",
+        a: "Today, Windows 10 and 11 (64-bit), via console or with the .exe installer, and TVs with Android TV, Google TV, Fire TV or a TV box (Android 7 and up). Android is being redesigned and comes back once it's finished and tested. Linux isn't verified yet and can't be installed for now.",
       },
       {
         q: 'What language is the content in?',

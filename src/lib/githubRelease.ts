@@ -20,10 +20,16 @@ export type ReleaseInfo = {
   androidArm64?: ReleaseAsset;
   androidArmv7?: ReleaseAsset;
   androidX64?: ReleaseAsset;
+  tv?: ReleaseAsset;
 };
 
-// Android TV está en pausa: la página ya no lo ofrece (ni el APK de TV ni el
-// código de Downloader).
+/** El código de Downloader (go.aftvnews.com) para instalar en un televisor.
+ * Apunta a `latest/download/PrismHub-TV.apk`, así que no cambia con cada
+ * versión. Vacío: la página muestra solo la dirección. */
+export const CODIGO_DOWNLOADER = '';
+/** La dirección corta que se escribe con el control: public/tv/index.html. */
+export const DIRECCION_TV = 'litdemonick.github.io/PrismHub/tv';
+
 export type DownloadPlatform = 'windows' | 'linux' | 'android';
 export type AndroidVariant = 'auto' | 'arm64-v8a' | 'armeabi-v7a' | 'x86_64';
 
@@ -51,6 +57,7 @@ export const fallbackDownloads = {
   androidArm64: latestDownloadUrl(fallbackAssetNames.androidArm64),
   androidArmv7: latestDownloadUrl(fallbackAssetNames.androidArmv7),
   androidX64: latestDownloadUrl(fallbackAssetNames.androidX64),
+  tv: latestDownloadUrl('PrismHub-TV.apk'),
 };
 
 export function formatDate(iso?: string) {
@@ -77,10 +84,9 @@ function assetsToRelease(data: {
 }): ReleaseInfo {
   const assets: ReleaseAsset[] = data.assets || [];
   const find = (re: RegExp) => assets.find((a) => re.test(a.name));
-  // Los releases viejos traen APK de televisor ("androidtv" en el nombre).
-  // Android TV está en pausa, así que nunca se ofrecen: se excluyen de toda
-  // búsqueda de APK.
-  const esDeTv = (nombre: string) => /androidtv/i.test(nombre);
+  // Los APK de televisor ("PrismHub-TV…"; "androidtv" en los releases viejos)
+  // tienen su propia página: se excluyen de la búsqueda de APK de teléfono.
+  const esDeTv = (nombre: string) => /androidtv|PrismHub-TV/i.test(nombre);
   const buscarApk = (re: RegExp) =>
     assets.find((a) => re.test(a.name) && !esDeTv(a.name));
   const androidArm64 = buscarApk(/arm64-v8a.*\.apk$/i);
@@ -104,6 +110,7 @@ function assetsToRelease(data: {
     androidArm64,
     androidArmv7,
     androidX64,
+    tv: find(/^PrismHub-TV\.apk$/i),
   };
 }
 

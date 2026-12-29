@@ -1,0 +1,163 @@
+import { motion } from 'motion/react';
+import { Download, Info, ListChecks, ShieldAlert, RefreshCw } from 'lucide-react';
+import Layout from '../components/Layout';
+import { AndroidTvIcon } from '../components/PlatformIcons';
+import { useLang } from '../lib/i18n';
+import {
+  APP_VERSION,
+  CODIGO_DOWNLOADER,
+  DIRECCION_TV,
+  fallbackDownloads,
+  formatSize,
+  useLatestRelease,
+} from '../lib/githubRelease';
+
+const copy = {
+  es: {
+    title: 'Instalar en el televisor',
+    where: 'Android TV · Google TV · Fire TV · TV Box — desde Android 7',
+    beta: 'Es una beta: la app de televisor es nueva y todavía no se probó en cada marca y modelo. Si algo falla en el tuyo, contanos qué aparato es.',
+    codeTitle: 'Código de Downloader',
+    urlTitle: 'Dirección para Downloader',
+    same: 'Siempre baja la última versión para televisor.',
+    button: 'Descargar el APK de televisor',
+    stepsTitle: 'Con Downloader, paso a paso',
+    steps: [
+      'En el televisor, instalá la app «Downloader» (de AFTVnews) desde la tienda del aparato.',
+      'Dale permiso para instalar apps: Ajustes → Seguridad (en Fire TV: Mi Fire TV → Opciones para desarrolladores) → Instalar apps desconocidas → Downloader.',
+      'Abrí Downloader y escribí el código o la dirección de arriba.',
+      'Cuando termine de bajar, elegí Instalar.',
+      'Abrí PrismHub, creá tu perfil y activá las extensiones que quieras.',
+    ],
+    usbTitle: 'Sin Downloader',
+    usb: 'Descargá el APK en otro aparato, pasalo a un pendrive y abrilo desde el explorador de archivos del televisor.',
+    updateTitle: 'Actualizar',
+    update: 'La app avisa cuando hay una versión nueva y se actualiza desde Ajustes. También sirve repetir los mismos pasos: se instala encima, sin perder nada.',
+    brandsTitle: 'Dónde no se puede',
+    brands: 'Los televisores que no son Android no pueden instalar APK: Samsung (Tizen), LG (webOS) y Roku. Ahí hace falta conectar un Fire TV, un TV Box o un Chromecast con Google TV.',
+  },
+  en: {
+    title: 'Install on your TV',
+    where: 'Android TV · Google TV · Fire TV · TV boxes — Android 7 and up',
+    beta: "It's a beta: the TV app is new and hasn't been tested on every brand and model yet. If something fails on yours, tell us which device it is.",
+    codeTitle: 'Downloader code',
+    urlTitle: 'Address for Downloader',
+    same: 'It always downloads the latest TV version.',
+    button: 'Download the TV APK',
+    stepsTitle: 'With Downloader, step by step',
+    steps: [
+      'On the TV, install the "Downloader" app (by AFTVnews) from the device\'s store.',
+      'Allow it to install apps: Settings → Security (on Fire TV: My Fire TV → Developer options) → Install unknown apps → Downloader.',
+      'Open Downloader and type the code or address above.',
+      'When the download finishes, choose Install.',
+      'Open PrismHub, create your profile and turn on the extensions you want.',
+    ],
+    usbTitle: 'Without Downloader',
+    usb: "Download the APK on another device, copy it to a USB drive and open it from the TV's file manager.",
+    updateTitle: 'Updating',
+    update: 'The app tells you when there is a new version and updates from Settings. Repeating these steps works too: it installs on top and nothing is lost.',
+    brandsTitle: "Where it can't be installed",
+    brands: "TVs that don't run Android can't install APKs: Samsung (Tizen), LG (webOS) and Roku. Those need a Fire TV, a TV box or a Chromecast with Google TV plugged in.",
+  },
+} as const;
+
+export default function AndroidTv() {
+  const { lang } = useLang();
+  const c = copy[lang];
+  const release = useLatestRelease();
+  const apk = release?.tv;
+
+  return (
+    <Layout>
+      <section className="px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-xl lg:max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-xl"
+          >
+            <div className="mb-3 flex items-center justify-center gap-2.5">
+              <span style={{ color: 'var(--accent)' }}>
+                <AndroidTvIcon className="h-6 w-6" />
+              </span>
+              <h1 className="text-spectrum-anim font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">{c.title}</h1>
+            </div>
+            <p className="mb-6 text-center text-xs" style={{ color: 'var(--text-faint)' }}>{c.where}</p>
+
+            <div className="surface mb-6 flex items-start gap-3 rounded-2xl px-6 py-5">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{c.beta}</p>
+            </div>
+
+            <div className="surface mb-4 rounded-2xl px-6 py-6 text-center">
+              {CODIGO_DOWNLOADER && (
+                <>
+                  <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>{c.codeTitle}</p>
+                  <p className="mb-4 mt-1 font-mono text-4xl font-bold tracking-widest">{CODIGO_DOWNLOADER}</p>
+                </>
+              )}
+              <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--accent)' }}>{c.urlTitle}</p>
+              <p className="mt-1 break-words font-mono text-base font-bold sm:text-lg">{DIRECCION_TV}</p>
+              <p className="mt-3 text-xs" style={{ color: 'var(--text-faint)' }}>{c.same}</p>
+            </div>
+
+            <a
+              href={fallbackDownloads.tv}
+              className="btn-prisma flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <Download className="h-4 w-4 shrink-0" />
+              <span>
+                {c.button} · {release?.tag ?? APP_VERSION}
+                {apk?.size ? ` · ${formatSize(apk.size)}` : ''}
+              </span>
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5 }}
+            className="mt-8 grid gap-4 lg:grid-cols-3"
+          >
+            <div className="surface rounded-2xl px-6 py-5 lg:col-span-3">
+              <div className="mb-4 flex items-center gap-2">
+                <ListChecks className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold">{c.stepsTitle}</h2>
+              </div>
+              <ol className="flex flex-col gap-3 text-xs leading-relaxed">
+                {c.steps.map((paso, i) => (
+                  <li key={paso} className="flex items-start gap-3">
+                    <span
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold"
+                      style={{ background: 'var(--surface-2)', color: 'var(--accent)' }}
+                    >
+                      {i + 1}
+                    </span>
+                    <span style={{ color: 'var(--text-muted)' }}>{paso}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <Dato icono={<Download className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.usbTitle} cuerpo={c.usb} />
+            <Dato icono={<RefreshCw className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.updateTitle} cuerpo={c.update} />
+            <Dato icono={<ShieldAlert className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.brandsTitle} cuerpo={c.brands} />
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+function Dato({ icono, titulo, cuerpo }: { icono: React.ReactNode; titulo: string; cuerpo: string }) {
+  return (
+    <div className="surface rounded-2xl px-6 py-5">
+      <div className="mb-2 flex items-center gap-2">
+        {icono}
+        <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold">{titulo}</h2>
+      </div>
+      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{cuerpo}</p>
+    </div>
+  );
+}

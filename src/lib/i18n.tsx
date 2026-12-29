@@ -39,10 +39,9 @@ export const dict = {
     'platforms.linux': 'Linux',
     'platforms.android': 'Android',
     'platforms.androidTv': 'Android TV',
-    'platforms.paused': 'En pausa',
+    'platforms.tvDesc': 'Android TV, Google TV, Fire TV y TV Box, con una app hecha para usar con el control. Desde Android 7.',
     'platforms.unverified': 'Sin verificar',
     'platforms.unverifiedDesc': 'Todavía no se probó en Linux. Por ahora no se puede instalar: se habilita cuando esté verificado que funciona.',
-    'platforms.pausedDesc': 'Por ahora no se puede instalar en un televisor: esta versión no se está probando ni corrigiendo.',
     'platforms.install': 'Instalar',
     'platforms.new': 'NUEVO',
 
@@ -134,7 +133,7 @@ export const dict = {
     'zones.many': '{n} fuentes',
     'zones.loading': 'Leyendo el catálogo…',
     'download.nextZone': 'Lo que viene',
-    'download.nextDesc': 'La 2.0.0 llega primero a Windows. Android vuelve rediseñado más adelante, Linux espera a estar verificado y Android TV sigue en pausa.',
+    'download.nextDesc': 'La versión 2 ya está en Windows y en televisores. Android vuelve rediseñado más adelante y Linux espera a estar verificado.',
   },
   en: {
     'nav.home': 'Home',
@@ -164,10 +163,9 @@ export const dict = {
     'platforms.linux': 'Linux',
     'platforms.android': 'Android',
     'platforms.androidTv': 'Android TV',
-    'platforms.paused': 'On hold',
+    'platforms.tvDesc': 'Android TV, Google TV, Fire TV and TV boxes, with an app made for the remote. Android 7 and up.',
     'platforms.unverified': 'Not verified',
     'platforms.unverifiedDesc': "It hasn't been tested on Linux yet. It can't be installed for now: it will be enabled once it's verified to work.",
-    'platforms.pausedDesc': "It can't be installed on a TV for now: this version isn't being tested or fixed.",
     'platforms.install': 'Install',
     'platforms.new': 'NEW',
 
@@ -259,7 +257,7 @@ export const dict = {
     'zones.many': '{n} sources',
     'zones.loading': 'Reading the catalog…',
     'download.nextZone': 'What\'s next',
-    'download.nextDesc': '2.0.0 ships to Windows first. Android comes back redesigned later, Linux waits until it\'s verified, and Android TV stays on hold.',
+    'download.nextDesc': 'Version 2 is out on Windows and on TVs. Android comes back redesigned later, and Linux waits until it\'s verified.',
   },
 } as const;
 

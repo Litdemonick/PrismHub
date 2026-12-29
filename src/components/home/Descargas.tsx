@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Download, Check, Lock, Clock, Pause, Compass } from 'lucide-react';
+import { ArrowUpRight, Download, Check, Lock, Clock, Compass } from 'lucide-react';
 import DeveloperNote from '../DeveloperNote';
 import { WindowsIcon, LinuxIcon, AndroidIcon, AndroidTvIcon } from '../PlatformIcons';
 import { useLang } from '../../lib/i18n';
@@ -109,8 +109,45 @@ export default function Descargas() {
           </div>
         </motion.div>
 
+        {/* Televisores: también se instala, con su propia página. */}
+        <motion.div {...fadeUp} className="surface mt-5 flex flex-col gap-6 rounded-3xl p-7 sm:flex-row sm:items-center">
+          <span
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
+            style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', color: '#fff' }}
+          >
+            <AndroidTvIcon className="h-6 w-6" />
+          </span>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-bold">{t('platforms.androidTv')}</h3>
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+                style={{ background: 'color-mix(in srgb, var(--accent) 16%, transparent)', color: 'var(--accent)' }}
+              >
+                {t('download.betaZone')}
+              </span>
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+                style={{ background: 'color-mix(in srgb, var(--pine) 18%, transparent)', color: 'var(--pine)' }}
+              >
+                {t('platforms.new')}
+              </span>
+            </div>
+            <p className="mt-2 max-w-md text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              {t('platforms.tvDesc')}
+            </p>
+          </div>
+          <Link
+            to="/tv"
+            className="btn-prisma flex shrink-0 items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-semibold transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          >
+            <Download className="h-4 w-4" />
+            {t('platforms.install')}
+          </Link>
+        </motion.div>
+
         {/* Las demás: se ven, pero no se pueden instalar, y cada una dice por qué. */}
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Bloqueada
             Icono={AndroidIcon}
             titulo={t('platforms.android')}
@@ -128,14 +165,6 @@ export default function Descargas() {
             IconoEtiqueta={Lock}
             to="/linux"
             retraso={0.07}
-          />
-          <Bloqueada
-            Icono={AndroidTvIcon}
-            titulo={t('platforms.androidTv')}
-            etiqueta={t('platforms.paused')}
-            detalle={t('platforms.pausedDesc')}
-            IconoEtiqueta={Pause}
-            retraso={0.14}
           />
         </div>
 

@@ -11,15 +11,15 @@ const copy = {
   es: {
     title: 'PrismHub en Android',
     badge: 'Próximamente',
-    body: 'La app de Android se está rediseñando, así que por ahora no se puede instalar desde acá. Vuelve cuando el rediseño esté terminado y probado — mientras tanto, PrismHub está disponible en Windows.',
-    tv: 'Android TV sigue en pausa: no se está probando ni corrigiendo por ahora.',
+    body: 'La app de Android se está rediseñando, así que por ahora no se puede instalar desde acá. Vuelve cuando el rediseño esté terminado y probado — mientras tanto, PrismHub está disponible en Windows y en televisores.',
+    tv: '¿Tenés un televisor? La app de Android TV ya se puede instalar: está en la página de televisores.',
     back: 'Ver dónde se puede instalar',
   },
   en: {
     title: 'PrismHub on Android',
     badge: 'Coming soon',
-    body: "The Android app is being redesigned, so it can't be installed from here for now. It comes back once the redesign is finished and tested — meanwhile, PrismHub is available on Windows.",
-    tv: "Android TV stays on hold: it isn't being tested or fixed for now.",
+    body: "The Android app is being redesigned, so it can't be installed from here for now. It comes back once the redesign is finished and tested — meanwhile, PrismHub is available on Windows and on TVs.",
+    tv: "Got a TV? The Android TV app can already be installed: see the TV page.",
     back: 'See where it can be installed',
   },
 } as const;

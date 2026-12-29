@@ -2,6 +2,7 @@ import { HashRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Linux from './pages/Linux';
 import Android from './pages/Android';
+import AndroidTv from './pages/AndroidTv';
 import Faq from './pages/Faq';
 import Windows from './pages/Windows';
 import Docs from './pages/Docs';
@@ -23,6 +24,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/linux" element={<Linux />} />
             <Route path="/android" element={<Android />} />
+            <Route path="/tv" element={<AndroidTv />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/windows" element={<Windows />} />
             <Route path="/docs" element={<Docs />} />

@@ -84,7 +84,7 @@ historial o los favoritos que ya tenías.
 | **Windows 10 / 11 (64 bits)** | Disponible. Instalador en [Releases](https://github.com/Litdemonick/PrismHub/releases/latest), o desde PowerShell: `irm https://raw.githubusercontent.com/Litdemonick/PrismHub/main/install/install.ps1 \| iex` |
 | **Android** | Próximamente — se está rediseñando |
 | **Linux** | Sin verificar — todavía no se probó que funcione, así que por ahora no se puede instalar |
-| **Android TV** | En pausa por ahora — no se ofrece para instalar |
+| **Android TV, Google TV, Fire TV, TV Box** (Android 7 o más) | Beta. [APK de televisor](https://github.com/Litdemonick/PrismHub/releases/latest/download/PrismHub-TV.apk), o en Downloader: `litdemonick.github.io/PrismHub/tv` |
 
 ## Extensiones y de dónde sale el contenido
 
