@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Download, GitFork, Clock } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
 import { APP_VERSION, detectPlatform, useExtensionCount, useLatestRelease } from '../../lib/githubRelease';
-import { WindowsIcon } from '../PlatformIcons';
+import { WindowsIcon, AndroidTvIcon } from '../PlatformIcons';
 import Gorrito from '../navidad/Gorrito';
 import { esNavidad } from '../../lib/temporada';
 import { Eyebrow } from './comun';
@@ -129,8 +129,8 @@ export default function Hero() {
           </motion.div>
 
           {/* Tres datos, todos reales: la cuenta sale del catálogo de prism+,
-              la versión de la última publicación del repo, y la plataforma es
-              la única que hoy se puede instalar. */}
+              la versión de la última publicación del repo, y las plataformas
+              son las que hoy se pueden instalar. */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -141,8 +141,11 @@ export default function Hero() {
             <Dato
               valor={
                 <span className="inline-flex flex-col items-center gap-1 sm:flex-row sm:gap-1.5">
-                  <WindowsIcon className="h-4 w-4" />
-                  Windows
+                  <span className="inline-flex gap-1.5">
+                    <WindowsIcon className="h-4 w-4" />
+                    <AndroidTvIcon className="h-4 w-4" />
+                  </span>
+                  PC · TV
                 </span>
               }
               etiqueta={t('hero.stat.platforms')}

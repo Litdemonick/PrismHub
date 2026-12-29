@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
+import SelectorDePlataforma from './home/SelectorDePlataforma';
+import type { Plataforma } from '../lib/capturas';
 import { useLang } from '../lib/i18n';
 import { requirements } from '../lib/requirements';
 
@@ -11,11 +14,15 @@ const fadeUp = {
 
 /** La tabla de requisitos mínimos/recomendados — compartida entre Inicio y
  * las páginas de cada plataforma, para que alguien que llega directo a
- * /windows (sin pasar por Inicio) la vea igual. */
-export default function RequirementsTable({ compact = false }: { compact?: boolean }) {
+ * /windows (sin pasar por Inicio) la vea igual.
+ *
+ * `solo`: la de una plataforma, sin el selector. */
+export default function RequirementsTable({ compact = false, solo }: { compact?: boolean; solo?: Plataforma }) {
   const { t, lang } = useLang();
-  const r = requirements[lang];
-  const rows: { label: string; key: keyof typeof r.min }[] = [
+  const [elegida, setElegida] = useState<Plataforma>('windows');
+  const plataforma = solo ?? elegida;
+  const r = requirements[plataforma][lang];
+  const rows: { label: string; key: 'os' | 'ram' | 'cpu' | 'storage' }[] = [
     { label: t('requirements.os'), key: 'os' },
     { label: t('requirements.ram'), key: 'ram' },
     { label: t('requirements.cpu'), key: 'cpu' },
@@ -30,10 +37,12 @@ export default function RequirementsTable({ compact = false }: { compact?: boole
             {t('requirements.title')}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            {t('requirements.desc')}
+            {t(plataforma === 'tv' ? 'requirements.tvDesc' : 'requirements.desc')}
           </p>
         </motion.div>
       )}
+
+      {!solo && <SelectorDePlataforma id="requisitos" valor={plataforma} alCambiar={setElegida} />}
 
       {/* overflow-x-auto de red: si algún texto todavía no entrara en una
           pantalla angosta, se puede deslizar en vez de reventar el margen
@@ -71,7 +80,7 @@ export default function RequirementsTable({ compact = false }: { compact?: boole
         </div>
       </motion.div>
       <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>
-        {t('requirements.note')}
+        {t(plataforma === 'tv' ? 'requirements.tvNote' : 'requirements.note')}
       </p>
 
       <motion.div
@@ -83,7 +92,7 @@ export default function RequirementsTable({ compact = false }: { compact?: boole
           {t('requirements.tipTitle')}
         </p>
         <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-          {t('requirements.tip')}
+          {t(plataforma === 'tv' ? 'requirements.tvTip' : 'requirements.tip')}
         </p>
       </motion.div>
     </div>

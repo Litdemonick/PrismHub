@@ -39,7 +39,7 @@ const copy = {
     sections: {
       s1: '1. ¿Qué es PrismHub?',
       s1p1:
-        'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo, ordenada en zonas. Su arquitectura se basa en extensiones JavaScript que permiten sumar fuentes de contenido sin modificar la app. Hoy se instala en Windows.',
+        'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo, ordenada en zonas. Su arquitectura se basa en extensiones JavaScript que permiten sumar fuentes de contenido sin modificar la app. Hoy se instala en Windows y en televisores (Android TV, Google TV, Fire TV y TV Box).',
       s1p2: 'Es gratuita y se mantiene activamente. El repositorio oficial de extensiones (prism+) sí es público y auditable.',
       repoLink: 'El proyecto en GitHub →',
       s2: '2. Instalación',
@@ -60,7 +60,7 @@ const copy = {
     sections: {
       s1: '1. What is PrismHub?',
       s1p1:
-        'A native app for watching anime, movies and series, reading manga and comics, and following live channels, organized into zones. Its architecture is built on JavaScript extensions that let you add content sources without touching the app. Today it installs on Windows.',
+        'A native app for watching anime, movies and series, reading manga and comics, and following live channels, organized into zones. Its architecture is built on JavaScript extensions that let you add content sources without touching the app. Today it installs on Windows and on TVs (Android TV, Google TV, Fire TV and TV boxes).',
       s1p2: 'Free to use, actively maintained. The official extensions repository (prism+) is public and auditable.',
       repoLink: 'The project on GitHub →',
       s2: '2. Installation',

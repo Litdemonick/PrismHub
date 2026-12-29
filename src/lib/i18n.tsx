@@ -38,7 +38,8 @@ export const dict = {
     'platforms.windows': 'Windows',
     'platforms.linux': 'Linux',
     'platforms.android': 'Android',
-    'platforms.androidTv': 'Android TV',
+    'platforms.androidTv': 'Televisores',
+    'platforms.tv': 'Televisor',
     'platforms.tvDesc': 'Android TV, Google TV, Fire TV y TV Box, con una app hecha para usar con el control. Desde Android 7.',
     'platforms.unverified': 'Sin verificar',
     'platforms.unverifiedDesc': 'Todavía no se probó en Linux. Por ahora no se puede instalar: se habilita cuando esté verificado que funciona.',
@@ -61,17 +62,23 @@ export const dict = {
       'Bajá episodios y capítulos sueltos o temporadas enteras, eligiendo servidor y calidad, y miralos o leelos sin internet desde la misma app.',
     'features.f5.title': 'Perfiles, y tu progreso en tu aparato',
     'features.f5.desc':
-      'Varios perfiles en la misma PC, cada uno con su historial y sus favoritos, con PIN si querés. Sin cuentas ni servidores propios que guarden qué mirás.',
+      'Varios perfiles en el mismo aparato, cada uno con su historial y sus favoritos, con PIN si querés. Sin cuentas ni servidores propios que guarden qué mirás.',
     'features.f6.title': 'Extensiones abiertas, sin caja negra',
     'features.f6.desc':
       'prism+, el repositorio oficial de extensiones, es público y MIT: cualquiera puede leer exactamente qué hace cada extensión con el sitio al que se conecta, o proponer una nueva.',
 
     'showcase.eyebrow': 'La app, tal cual se ve',
-    'showcase.title': 'El nuevo diseño en Windows',
+    'showcase.title': 'En tu PC y en tu televisor',
     'showcase.desc':
-      'Capturas reales de la app en Windows, sin retoques. Elegí una zona para verla.',
+      'Capturas reales de la app, sin retoques. Elegí dónde y qué zona querés ver.',
 
     'requirements.eyebrow': 'Antes de instalar',
+    'requirements.tvDesc':
+      'Android TV, Google TV, Fire TV y TV Box. La app de televisor es otra, hecha liviana a propósito para aparatos con poca memoria.',
+    'requirements.tvNote':
+      'Con Android 6 o anterior no se instala. Samsung (Tizen), LG (webOS) y Roku no son Android: ahí hace falta conectar un Fire TV, un TV Box o un Chromecast con Google TV.',
+    'requirements.tvTip':
+      'Conectá el televisor por cable de red o cerca del router: lo que no descargaste se transmite en vivo, y un wifi débil se nota como cortes. Si el aparato es modesto, bajá la calidad desde el reproductor. Y si la imagen sale cortada en los bordes, se acomoda en Ajustes → Pantalla.',
     'requirements.title': 'Requisitos',
     'requirements.desc':
       'Los umbrales de abajo son los mismos que usa la app para decidir cuánta calidad pedir y cuántos procesos mantener vivos — no un número de marketing.',
@@ -89,7 +96,7 @@ export const dict = {
 
     'download.beforeTitle': 'Antes de instalar',
     'download.eyebrow': 'Descargar',
-    'download.title': 'Instalalo en tu PC',
+    'download.title': 'Instalalo en tu PC o en tu televisor',
     'download.version': 'Versión',
     'download.size': 'Tamaño',
     'download.notes': 'Ver notas de la versión',
@@ -162,7 +169,8 @@ export const dict = {
     'platforms.windows': 'Windows',
     'platforms.linux': 'Linux',
     'platforms.android': 'Android',
-    'platforms.androidTv': 'Android TV',
+    'platforms.androidTv': 'TVs',
+    'platforms.tv': 'TV',
     'platforms.tvDesc': 'Android TV, Google TV, Fire TV and TV boxes, with an app made for the remote. Android 7 and up.',
     'platforms.unverified': 'Not verified',
     'platforms.unverifiedDesc': "It hasn't been tested on Linux yet. It can't be installed for now: it will be enabled once it's verified to work.",
@@ -185,17 +193,23 @@ export const dict = {
       'Grab single episodes and chapters or whole seasons, picking server and quality, and watch or read them without internet, right in the app.',
     'features.f5.title': 'Profiles, and your progress on your device',
     'features.f5.desc':
-      'Several profiles on the same PC, each with its own history and favorites, with a PIN if you want. No accounts, no servers of ours tracking what you watch.',
+      'Several profiles on the same device, each with its own history and favorites, with a PIN if you want. No accounts, no servers of ours tracking what you watch.',
     'features.f6.title': 'Open extensions, no black box',
     'features.f6.desc':
       "prism+, the official extensions repository, is public and MIT: anyone can read exactly what each extension does with the site it connects to, or propose a new one.",
 
     'showcase.eyebrow': 'The app, as it looks',
-    'showcase.title': 'The new design on Windows',
+    'showcase.title': 'On your PC and on your TV',
     'showcase.desc':
-      'Real screenshots of the app on Windows, untouched. Pick a zone to see it.',
+      'Real screenshots of the app, untouched. Pick the device and the zone you want to see.',
 
     'requirements.eyebrow': 'Before installing',
+    'requirements.tvDesc':
+      "Android TV, Google TV, Fire TV and TV boxes. The TV app is a separate one, made light on purpose for devices with little memory.",
+    'requirements.tvNote':
+      "It can't be installed on Android 6 or older. Samsung (Tizen), LG (webOS) and Roku don't run Android: those need a Fire TV, a TV box or a Chromecast with Google TV plugged in.",
+    'requirements.tvTip':
+      'Use a network cable or keep the TV close to the router: whatever you haven\'t downloaded streams live, and weak Wi-Fi shows up as stutter. On a modest device, lower the quality from the player. And if the picture is cut off at the edges, fix it in Settings → Display.',
     'requirements.title': 'Requirements',
     'requirements.desc':
       "The thresholds below are the same ones the app uses to decide how much quality to request and how many processes to keep alive — not a marketing figure.",
@@ -213,7 +227,7 @@ export const dict = {
 
     'download.beforeTitle': 'Before installing',
     'download.eyebrow': 'Download',
-    'download.title': 'Install it on your PC',
+    'download.title': 'Install it on your PC or TV',
     'download.version': 'Version',
     'download.size': 'Size',
     'download.notes': 'View release notes',

@@ -4,7 +4,7 @@ import { ArrowUpRight, Puzzle, Tag } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { APP_VERSION, useExtensionCount, useLatestRelease } from '../lib/githubRelease';
 import { esNavidad } from '../lib/temporada';
-import { WindowsIcon } from './PlatformIcons';
+import { WindowsIcon, AndroidTvIcon } from './PlatformIcons';
 import Gorrito from './navidad/Gorrito';
 
 export default function Footer() {
@@ -70,6 +70,7 @@ export default function Footer() {
             </p>
             <div className="flex max-w-[260px] flex-wrap gap-2">
               <Chip icono={<WindowsIcon className="h-3 w-3" />} texto="Windows 10 / 11" />
+              <Chip icono={<AndroidTvIcon className="h-3 w-3" />} texto="Android TV · Fire TV" />
               <Chip icono={<Tag className="h-3 w-3" />} texto={release?.tag ?? APP_VERSION} />
               {extensiones != null && (
                 <Chip icono={<Puzzle className="h-3 w-3" />} texto={`${extensiones} ${t('hero.stat.extensions')}`} />

@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Search, MessageSquarePlus, RefreshCw, Trash2 } from 'lucide-react';
 import { fadeUp } from '../lib/animaciones';
 import Layout from '../components/Layout';
-import { WindowsIcon, LinuxIcon, AndroidIcon } from '../components/PlatformIcons';
+import { WindowsIcon, AndroidTvIcon, LinuxIcon, AndroidIcon } from '../components/PlatformIcons';
+import { CODIGO_DOWNLOADER, DIRECCION_TV } from '../lib/githubRelease';
 import { useLang } from '../lib/i18n';
 
 // Los comandos y el orden del menú (1 Instalar, 2 Actualizar, 3 Desinstalar,
@@ -55,7 +56,7 @@ const copy = {
     faqs: [
       {
         q: '¿Qué es PrismHub?',
-        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows; Android se está rediseñando y Linux todavía está sin verificar. El contenido es de cada sitio de internet y de quienes lo crearon; las extensiones de prism+, el repositorio oficial, solo se conectan a esos sitios, y cada una muestra siempre de dónde viene, con su nombre real.',
+        a: 'Una aplicación nativa para ver anime, películas y series, leer mangas y cómics, y seguir canales en vivo. Hoy se instala en Windows y en televisores; Android se está rediseñando y Linux todavía está sin verificar. El contenido es de cada sitio de internet y de quienes lo crearon; las extensiones de prism+, el repositorio oficial, solo se conectan a esos sitios, y cada una muestra siempre de dónde viene, con su nombre real.',
       },
       {
         q: '¿En qué sistemas se puede instalar?',
@@ -120,6 +121,16 @@ const copy = {
         ],
       },
       {
+        Icon: AndroidTvIcon,
+        title: 'Instalar en el televisor',
+        steps: [
+          'En la tienda del televisor, instalá «Downloader» (de AFTVnews) y dale permiso para instalar apps desconocidas.',
+          `Abrí Downloader y escribí ${CODIGO_DOWNLOADER ? `el código ${CODIGO_DOWNLOADER} o la dirección ` : ''}${DIRECCION_TV}`,
+          'Cuando termine de bajar, elegí Instalar.',
+          'Abrí PrismHub, creá tu perfil y elegí tus extensiones.',
+        ],
+      },
+      {
         Icon: LinuxIcon,
         title: 'Linux: sin verificar',
         steps: [
@@ -162,7 +173,7 @@ const copy = {
     faqs: [
       {
         q: 'What is PrismHub?',
-        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows; Android is being redesigned and Linux isn\'t verified yet. Content belongs to each website on the internet and to the people who made it; prism+ extensions, from the official repository, only connect to those sites, and each one always shows where it comes from, under its real name.',
+        a: 'A native app for watching anime, movies and series, reading manga and comics, and following live channels. Today it installs on Windows and on TVs; Android is being redesigned and Linux isn\'t verified yet. Content belongs to each website on the internet and to the people who made it; prism+ extensions, from the official repository, only connect to those sites, and each one always shows where it comes from, under its real name.',
       },
       {
         q: 'Which systems can I install it on?',
@@ -224,6 +235,16 @@ const copy = {
           "Wait for the installer to download — it'll show a menu.",
           'Choose option [1] Install.',
           "If the Visual C++ Redistributable is missing, the installer detects it and installs it on its own, no extra prompts.",
+        ],
+      },
+      {
+        Icon: AndroidTvIcon,
+        title: 'Install on your TV',
+        steps: [
+          "From the TV's store, install \"Downloader\" (by AFTVnews) and allow it to install unknown apps.",
+          `Open Downloader and type ${CODIGO_DOWNLOADER ? `the code ${CODIGO_DOWNLOADER} or the address ` : ''}${DIRECCION_TV}`,
+          'When the download finishes, choose Install.',
+          'Open PrismHub, create your profile and pick your extensions.',
         ],
       },
       {

@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Maximize2, X, Minus, Square } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
-import { capturasDeWindows, type Captura } from '../../lib/capturas';
+import { capturasPor, type Captura, type Plataforma } from '../../lib/capturas';
+import SelectorDePlataforma from './SelectorDePlataforma';
 import { TituloDeSeccion } from './comun';
 import { fadeUp } from '../../lib/animaciones';
 
 const CADA = 6000;
 
-/** La galería del diseño de Windows: una ventana con la captura de la zona
+/** La galería de la app, en Windows y en televisores: la captura de la zona
  * elegida, pestañas para cambiar de zona, y que avanza sola hasta que la
  * persona toca algo (ahí se queda donde eligió). Un clic la abre en grande. */
 export default function Galeria() {
@@ -17,7 +18,9 @@ export default function Galeria() {
   const [actual, setActual] = useState(0);
   const [solo, setSolo] = useState(true);
   const [grande, setGrande] = useState<Captura | null>(null);
-  const capturas = capturasDeWindows;
+  const [plataforma, setPlataforma] = useState<Plataforma>('windows');
+  const capturas = capturasPor[plataforma];
+  const carpeta = `${base}screenshots/${plataforma}/`;
 
   useEffect(() => {
     if (!solo || capturas.length < 2) return;
@@ -48,6 +51,15 @@ export default function Galeria() {
         <motion.div {...fadeUp}>
           <TituloDeSeccion etiqueta={t('showcase.eyebrow')} titulo={t('showcase.title')} bajada={t('showcase.desc')} centrado />
         </motion.div>
+
+        <SelectorDePlataforma
+          id="galeria"
+          valor={plataforma}
+          alCambiar={(p) => {
+            setPlataforma(p);
+            setActual(0);
+          }}
+        />
 
         <motion.div {...fadeUp} className="scrollbar-thin -mx-5 mb-6 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
           {capturas.map((c, i) => {
@@ -82,7 +94,9 @@ export default function Galeria() {
           className="device-frame relative overflow-hidden rounded-2xl"
           onMouseEnter={() => setSolo(false)}
         >
-          {/* La barra de una ventana de Windows, para que se lea como app. */}
+          {/* La barra de una ventana de Windows, para que se lea como app. En
+              el televisor la app ocupa toda la pantalla: no lleva barra. */}
+          {plataforma === 'windows' && (
           <div className="flex items-center justify-between border-b px-4 py-2.5" style={{ borderColor: 'var(--border)' }}>
             <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
               <img src={`${base}brand/prismhub.png`} alt="" className="h-4 w-4 rounded" />
@@ -94,6 +108,7 @@ export default function Galeria() {
               <X className="h-3.5 w-3.5" />
             </div>
           </div>
+          )}
           <button
             type="button"
             onClick={() => setGrande(captura)}
@@ -106,9 +121,9 @@ export default function Galeria() {
             >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.img
-                  key={captura.clave}
-                  src={`${base}screenshots/windows/${captura.archivo}`}
-                  srcSet={`${base}screenshots/windows/chico/${captura.archivo} 960w, ${base}screenshots/windows/${captura.archivo} 1920w`}
+                  key={`${plataforma}-${captura.clave}`}
+                  src={`${carpeta}${captura.archivo}`}
+                  srcSet={`${carpeta}chico/${captura.archivo} 960w, ${carpeta}${captura.archivo} ${captura.ancho}w`}
                   sizes="(max-width: 1100px) 100vw, 1100px"
                   decoding="async"
                   alt={nombre(captura)}
@@ -131,7 +146,7 @@ export default function Galeria() {
           {/* La barrita de avance automático, mientras dure. */}
           {solo && (
             <motion.div
-              key={`avance-${actual}`}
+              key={`avance-${plataforma}-${actual}`}
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: CADA / 1000, ease: 'linear' }}
@@ -166,7 +181,7 @@ export default function Galeria() {
               initial={{ scale: 0.94 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.96 }}
-              src={`${base}screenshots/windows/${grande.archivo}`}
+              src={`${carpeta}${grande.archivo}`}
               alt={nombre(grande)}
               className="max-h-[88vh] max-w-[94vw] rounded-2xl border border-white/10 object-contain shadow-2xl"
               onClick={(e) => e.stopPropagation()}

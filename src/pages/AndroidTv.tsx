@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Download, Info, ListChecks, ShieldAlert, RefreshCw } from 'lucide-react';
 import Layout from '../components/Layout';
 import { AndroidTvIcon } from '../components/PlatformIcons';
+import RequirementsTable from '../components/RequirementsTable';
 import { useLang } from '../lib/i18n';
 import {
   APP_VERSION,
@@ -144,6 +145,10 @@ export default function AndroidTv() {
             <Dato icono={<RefreshCw className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.updateTitle} cuerpo={c.update} />
             <Dato icono={<ShieldAlert className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.brandsTitle} cuerpo={c.brands} />
           </motion.div>
+
+          <div className="mt-14">
+            <RequirementsTable solo="tv" />
+          </div>
         </div>
       </section>
     </Layout>

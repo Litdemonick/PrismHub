@@ -6,15 +6,15 @@ import { TituloDeSeccion } from './comun';
 import { fadeUp } from '../../lib/animaciones';
 
 // `foto`: la captura real de esa zona en la app (la misma de la galería).
-// En vivo no tiene, así que su tarjeta queda solo con el brillo.
+// La de En vivo es la de televisor (`tv`), que no lleva barra lateral.
 const MASCARA = 'linear-gradient(180deg, #000 35%, transparent 100%)';
 
-const ZONAS: { clave: ZonaDelCatalogo; Icono: LucideIcon; color: string; foto?: string }[] = [
+const ZONAS: { clave: ZonaDelCatalogo; Icono: LucideIcon; color: string; foto?: string; tv?: boolean }[] = [
   { clave: 'anime', Icono: Sparkles, color: 'var(--accent)', foto: 'anime.webp' },
   { clave: 'peliculas', Icono: Clapperboard, color: 'var(--accent-3)', foto: 'peliculas.webp' },
   { clave: 'mangas', Icono: BookOpen, color: 'var(--accent-2)', foto: 'mangas.webp' },
   { clave: 'comics', Icono: BookImage, color: 'var(--gold)', foto: 'comics.webp' },
-  { clave: 'envivo', Icono: Radio, color: 'var(--pine)' },
+  { clave: 'envivo', Icono: Radio, color: 'var(--pine)', foto: 'envivo.webp', tv: true },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -36,7 +36,7 @@ export default function Zonas() {
         </motion.div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {ZONAS.map(({ clave, Icono, color, foto }, i) => {
+          {ZONAS.map(({ clave, Icono, color, foto, tv }, i) => {
             const fuentes = catalogo?.[clave];
             const cuenta =
               fuentes == null
@@ -66,12 +66,12 @@ export default function Zonas() {
                     style={{ maskImage: MASCARA, WebkitMaskImage: MASCARA }}
                   >
                     <img
-                      src={`${base}screenshots/windows/${foto}`}
-                      srcSet={`${base}screenshots/windows/chico/${foto} 960w, ${base}screenshots/windows/${foto} 1920w`}
+                      src={`${base}screenshots/${tv ? 'tv' : 'windows'}/${foto}`}
+                      srcSet={`${base}screenshots/${tv ? 'tv' : 'windows'}/chico/${foto} 960w, ${base}screenshots/${tv ? 'tv' : 'windows'}/${foto} ${tv ? 1264 : 1920}w`}
                       sizes="(max-width: 768px) 180vw, 1100px"
                       alt=""
                       decoding="async"
-                      className="absolute left-[-42%] top-[-14%] w-[180%] max-w-none transition-transform duration-700 group-hover:scale-105"
+                      className={`absolute max-w-none transition-transform duration-700 group-hover:scale-105 ${tv ? 'left-0 top-[-34%] w-full' : 'left-[-42%] top-[-14%] w-[180%]'}`}
                     />
                   </div>
                 )}

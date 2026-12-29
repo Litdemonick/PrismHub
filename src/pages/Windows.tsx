@@ -4,6 +4,7 @@ import Layout from '../components/Layout';
 import ConsoleCommand from '../components/ConsoleCommand';
 import DeveloperNote from '../components/DeveloperNote';
 import { WindowsIcon } from '../components/PlatformIcons';
+import RequirementsTable from '../components/RequirementsTable';
 import { useLang } from '../lib/i18n';
 import { APP_VERSION, formatSize, getDirectDownloadHref, useLatestRelease } from '../lib/githubRelease';
 
@@ -207,6 +208,10 @@ export default function Windows() {
               </a>
             </div>
           </motion.div>
+
+          <div className="mt-14">
+            <RequirementsTable solo="windows" />
+          </div>
         </div>
       </section>
     </Layout>
