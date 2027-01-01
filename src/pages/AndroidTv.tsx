@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Download, Info, ListChecks, ShieldAlert, RefreshCw, Trash2, Gamepad2, Wifi } from 'lucide-react';
+import { Download, Info, ListChecks, ShieldAlert, RefreshCw, Trash2, HardDrive, Gamepad2, Wifi } from 'lucide-react';
 import Layout from '../components/Layout';
 import { AndroidTvIcon } from '../components/PlatformIcons';
 import RequirementsTable from '../components/RequirementsTable';
@@ -34,6 +34,8 @@ const copy = {
     control: 'Con el control del televisor, un mando de PlayStation, Xbox, Nintendo o genérico, o un teclado y un ratón, por Bluetooth o por USB. En Ajustes → Control se ve qué hay conectado y qué hace cada botón, se puede cambiar, y si tu control no es conocido le enseñás a la app cuál es cada uno.',
     netTitle: 'Con internet lento',
     net: 'La app guarda más video por delante y ajusta la calidad a tu conexión. En Ajustes hay un probador que mide la velocidad que llega de verdad al televisor.',
+    spaceTitle: 'Si no se instala: el espacio',
+    space: 'Dejá alrededor de 1 GB libre en el televisor. Aunque la app pesa poco, Android se guarda un espacio propio y, si falta, la instalación falla sin decir por qué. Lo que más ocupa suelen ser los APK viejos: en Downloader, entrá a «Files» y borrá los que ya instalaste.',
     usbTitle: 'Sin Downloader',
     usb: 'Descargá el APK en otro aparato, pasalo a un pendrive y abrilo desde el explorador de archivos del televisor.',
     updateTitle: 'Actualizar',
@@ -63,6 +65,8 @@ const copy = {
     control: 'The TV remote, a PlayStation, Xbox, Nintendo or generic controller, or a keyboard and mouse, over Bluetooth or USB. Settings → Control shows what is connected and what each button does, lets you change it, and if your controller is not known you can teach the app each button.',
     netTitle: 'On slow internet',
     net: 'The app keeps more video ready ahead and adjusts the quality to your connection. Settings has a test that measures the speed that really reaches the TV.',
+    spaceTitle: "If it won't install: storage",
+    space: 'Leave about 1 GB free on the TV. The app is small, but Android keeps some space for itself and, when it runs short, the install fails without saying why. Old APKs often take up the most: in Downloader, open "Files" and delete the ones you already installed.',
     usbTitle: 'Without Downloader',
     usb: "Download the APK on another device, copy it to a USB drive and open it from the TV's file manager.",
     updateTitle: 'Updating',
@@ -155,10 +159,11 @@ export default function AndroidTv() {
             </div>
             <Dato icono={<Gamepad2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.controlTitle} cuerpo={c.control} />
             <Dato icono={<Wifi className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.netTitle} cuerpo={c.net} />
+            <Dato icono={<HardDrive className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.spaceTitle} cuerpo={c.space} />
             <Dato icono={<Download className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.usbTitle} cuerpo={c.usb} />
             <Dato icono={<RefreshCw className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.updateTitle} cuerpo={c.update} />
             <Dato icono={<Trash2 className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.removeTitle} cuerpo={c.remove} />
-            <Dato icono={<ShieldAlert className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.brandsTitle} cuerpo={c.brands} />
+            <Dato icono={<ShieldAlert className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />} titulo={c.brandsTitle} cuerpo={c.brands} ancho />
           </motion.div>
 
           <div className="mt-14">
@@ -170,9 +175,9 @@ export default function AndroidTv() {
   );
 }
 
-function Dato({ icono, titulo, cuerpo }: { icono: React.ReactNode; titulo: string; cuerpo: string }) {
+function Dato({ icono, titulo, cuerpo, ancho = false }: { icono: React.ReactNode; titulo: string; cuerpo: string; ancho?: boolean }) {
   return (
-    <div className="surface rounded-2xl px-6 py-5">
+    <div className={`surface rounded-2xl px-6 py-5 ${ancho ? 'lg:col-span-2' : ''}`}>
       <div className="mb-2 flex items-center gap-2">
         {icono}
         <h2 className="font-[family-name:var(--font-display)] text-sm font-semibold">{titulo}</h2>

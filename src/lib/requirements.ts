@@ -24,11 +24,11 @@ const windows = {
  * puede instalar (minSdk 24) y 1 GB es la memoria para la que se diseñó. */
 const tv = {
   es: {
-    min: { os: 'Android TV / Fire OS con Android 7', ram: '1 GB', cpu: '4 núcleos (32 o 64 bits)', storage: '~400 MB libres' },
+    min: { os: 'Android TV / Fire OS con Android 7', ram: '1 GB', cpu: '4 núcleos (32 o 64 bits)', storage: '~700 MB libres' },
     rec: { os: 'Android 9 o más nuevo', ram: '2 GB o más', cpu: '4 núcleos de 64 bits', storage: '1 GB libre, para descargas' },
   },
   en: {
-    min: { os: 'Android TV / Fire OS based on Android 7', ram: '1 GB', cpu: '4 cores (32 or 64-bit)', storage: '~400 MB free' },
+    min: { os: 'Android TV / Fire OS based on Android 7', ram: '1 GB', cpu: '4 cores (32 or 64-bit)', storage: '~700 MB free' },
     rec: { os: 'Android 9 or newer', ram: '2 GB or more', cpu: '4 cores, 64-bit', storage: '1 GB free, for downloads' },
   },
 } as const;
