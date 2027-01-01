@@ -6,8 +6,11 @@ export const REPO = 'Litdemonick/PrismHub';
 // hasta que llegue la primera acá, esto es lo único que hay para mostrar.
 // Actualizar a mano cada vez que cambie la última versión real publicada.
 // Cada plataforma va por su lado: esta es la de Windows.
-export const APP_VERSION = 'v2.0.3';
-export const TV_VERSION = 'v2.0.6';
+export const APP_VERSION = 'v2.0.4';
+export const TV_VERSION = 'v2.0.8';
+/** Cómo se llama esa versión de Windows en la lista de publicaciones: lleva
+ * «-pc» porque v2.0.4, a secas, ya es una de televisor. */
+const ETIQUETA_WINDOWS = `${APP_VERSION}-pc`;
 
 export type ReleaseAsset = { name: string; browser_download_url: string; size: number };
 export type ReleaseInfo = {
@@ -36,7 +39,7 @@ export type DownloadPlatform = 'windows' | 'linux' | 'android';
 export type AndroidVariant = 'auto' | 'arm64-v8a' | 'armeabi-v7a' | 'x86_64';
 
 const fallbackAssetNames = {
-  windows: `PrismHub-setup-${APP_VERSION}.exe`,
+  windows: `PrismHub-setup-${ETIQUETA_WINDOWS}.exe`,
   linux: `PrismHub-${APP_VERSION}-linux-x64.tar.gz`,
   // Sin la version adentro: estos son el respaldo para cuando no se puede
   // consultar la API de GitHub, y con la version clavada apuntaban a una
@@ -54,7 +57,7 @@ function latestDownloadUrl(assetName: string) {
 
 export const fallbackDownloads = {
   // A SU versión y no a «latest»: la última puede ser solo de televisor.
-  windows: `https://github.com/${REPO}/releases/download/${APP_VERSION}/${fallbackAssetNames.windows}`,
+  windows: `https://github.com/${REPO}/releases/download/${ETIQUETA_WINDOWS}/${fallbackAssetNames.windows}`,
   linux: latestDownloadUrl(fallbackAssetNames.linux),
   androidUniversal: latestDownloadUrl(fallbackAssetNames.androidUniversal),
   androidArm64: latestDownloadUrl(fallbackAssetNames.androidArm64),
@@ -101,7 +104,8 @@ function assetsToRelease(data: {
   // saber que procesador tiene quien descarga.
   const androidUniversal = buscarApk(/android-universal\.apk$/i);
   return {
-    tag: data.tag_name,
+    // Sin el «-pc» con que se publica la de Windows: eso es para la lista.
+    tag: data.tag_name.replace(/-pc$/, ''),
     htmlUrl: data.html_url,
     body: data.body,
     publishedAt: data.published_at,
