@@ -7,7 +7,7 @@ export const REPO = 'Litdemonick/PrismHub';
 // Actualizar a mano cada vez que cambie la última versión real publicada.
 // Cada plataforma va por su lado: esta es la de Windows.
 export const APP_VERSION = 'v2.0.4';
-export const TV_VERSION = 'v2.0.14';
+export const TV_VERSION = 'v2.0.15';
 /** Cómo se llama esa versión de Windows en la lista de publicaciones: lleva
  * «-pc» porque v2.0.4, a secas, ya es una de televisor. */
 const ETIQUETA_WINDOWS = `${APP_VERSION}-pc`;
